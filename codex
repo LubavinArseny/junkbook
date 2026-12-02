@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#090909">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="JUNKBOOK">
+<title>JUNKBOOK</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090909;color:#f2f2f2;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:25px 20px 18px;border-bottom:1px solid #252525;
+ display:flex;justify-content:space-between;align-items:center;
+}
+.logo{font-size:27px;font-weight:900;letter-spacing:-1.5px}
+.logo span{color:#777}
+.sub{font-size:9px;color:#777;letter-spacing:3px;margin-top:5px}
+main{max-width:760px;margin:auto;padding:20px}
+button{
+ background:#eee;color:#111;border:0;border-radius:7px;
+ padding:12px 16px;font-weight:bold;cursor:pointer;
+}
+button.dark{background:#222;color:white}
+button.danger{background:#321818;color:#ff9999}
+input,textarea,select{
+ width:100%;background:#151515;color:white;
+ border:1px solid #303030;border-radius:7px;
+ padding:13px;font:inherit;outline:none;
+}
+input:focus,textarea:focus{border-color:#888}
+textarea{resize:vertical;min-height:180px;line-height:1.6}
+.section{margin:20px 0}
+.label{
+ color:#888;font-size:10px;letter-spacing:2px;
+ margin-bottom:9px;display:block;font-weight:bold;
+}
+.topline{display:flex;justify-content:space-between;align-items:center}
+.note{
+ border:1px solid #292929;background:#121212;
+ border-radius:9px;padding:15px;margin-top:12px;
+ cursor:pointer;
+}
+.note h3{margin:0 0 7px;font-size:16px}
+.note p{margin:0;color:#888;font-size:12px}
+.actions{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.hidden{display:none!important}
+.muted{color:#777;font-size:12px}
+.tabs{display:flex;gap:8px;margin:12px 0}
+.tabs button{flex:1}
+.tabs button.active{background:#eee;color:#111}
+footer{text-align:center;color:#555;font-size:10px;padding:35px}
+#editor{padding-top:10px}
+</style>
+</head>
+
+<body>
+<header>
+ <div>
+  <div class="logo">JUNK<span>BOOK</span></div>
+  <div class="sub">YOUR WORDS. YOUR WORLD.</div>
+ </div>
+ <button onclick="newNote()">+ NEW</button>
+</header>
+
+<main>
+ <div id="home">
+  <div class="section">
+   <div class="topline">
+    <h2>Мои тексты</h2>
+    <span class="muted" id="count">0 записей</span>
+   </div>
+   <input id="search" placeholder="Поиск по текстам..." oninput="render()">
+  </div>
+
+  <div id="notes"></div>
+  <div id="empty" class="muted hidden" style="text-align:center;padding:45px 0">
+   Здесь пока пусто.<br><br>
+   Создай свой первый текст.
+  </div>
+ </div>
+
+ <div id="editor" class="hidden">
+  <div class="section">
+   <span class="label">НАЗВАНИЕ ТРЕКА</span>
+   <input id="title" placeholder="Например: No Sleep">
+  </div>
+
+  <div class="section">
+   <span class="label">ТИП ТЕКСТА</span>
+   <select id="type">
+    <option>Трек</option>
+    <option>Идея</option>
+    <option>Фристайл</option>
+    <option>Черновик</option>
+   </select>
+  </div>
+
+  <div class="section">
+   <span class="label">ТЕКСТ</span>
+   <div class="tabs">
+    <button class="active" onclick="setPart('verse',this)">Куплет</button>
+    <button class="dark" onclick="setPart('chorus',this)">Припев</button>
+    <button class="dark" onclick="setPart('ideas',this)">Идеи</button>
+   </div>
+   <textarea id="content" placeholder="Начни писать свои строки..."></textarea>
+  </div>
+
+  <div class="muted" id="saveStatus">Сохранение автоматически</div>
+
+  <div class="actions">
+   <button onclick="saveNote()">СОХРАНИТЬ</button>
+   <button class="dark" onclick="goHome()">НАЗАД</button>
+   <button class="danger" id="deleteBtn" onclick="deleteNote()">УДАЛИТЬ</button>
+  </div>
+ </div>
+</main>
+
+<footer>JUNKBOOK © 2026 — INDEPENDENT WORDS</footer>
+
+<script>
+let notes = JSON.parse(localStorage.getItem('junkbook_notes') || '[]');
+let currentId = null;
+let currentPart = 'verse';
+let parts = {};
+
+function persist(){
+ localStorage.setItem('junkbook_notes',JSON.stringify(notes));
+ document.getElementById('saveStatus').textContent='Сохранено автоматически ✓';
+}
+
+function render(){
+ const query=document.getElementById('search').value.toLowerCase();
+ const list=document.getElementById('notes');
+ list.innerHTML='';
+ const filtered=notes.filter(n=>
+  (n.title+n.type+Object.values(n.parts).join(' ')).toLowerCase().includes(query)
+ );
+ document.getElementById('count').textContent=notes.length+' записей';
+ document.getElementById('empty').classList.toggle('hidden',filtered.length>0);
+ filtered.forEach(n=>{
+  const card=document.createElement('div');
+  card.className='note';
+  const heading=document.createElement('h3');
+  heading.textContent=n.title||'Без названия';
+  const description=document.createElement('p');
+  description.textContent=n.type+' · '+new Date(n.updated).toLocaleDateString('ru-RU');
+  card.append(heading,description);
+  card.onclick=()=>openNote(n.id);
+  list.appendChild(card);
+ });
+}
+
+function newNote(){
+ currentId=null;
+ parts={verse:'',chorus:'',ideas:''};
+ document.getElementById('title').value='';
+ document.getElementById('type').value='Трек';
+ document.getElementById('deleteBtn').classList.add('hidden');
+ setPart('verse');
+ showEditor();
+}
+
+function openNote(id){
+ const n=notes.find(x=>x.id===id);
+ if(!n)return;
+ currentId=id;
+ parts={...n.parts};
+ document.getElementById('title').value=n.title;
+ document.getElementById('type').value=n.type;
+ document.getElementById('deleteBtn').classList.remove('hidden');
+ setPart('verse');
+ showEditor();
+}
+
+function showEditor(){
+ document.getElementById('home').classList.add('hidden');
+ document.getElementById('editor').classList.remove('hidden');
+}
+
+function setPart(part,btn){
+ currentPart=part;
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ else document.querySelectorAll('.tabs button')[0].classList.add('active');
+ document.getElementById('content').value=parts[part]||'';
+ document.getElementById('content').placeholder=
+  part==='verse'?'Пиши куплет здесь...':
+  part==='chorus'?'Пиши припев здесь...':'Записывай идеи и панчи...';
+}
+
+function saveNote(){
+ parts[currentPart]=document.getElementById('content').value;
+ const title=document.getElementById('title').value.trim()||'Без названия';
+ const type=document.getElementById('type').value;
+ const now=Date.now();
+ if(currentId){
+  const n=notes.find(x=>x.id===currentId);
+  n.title=title;n.type=type;n.parts={...parts};n.updated=now;
+ }else{
+  currentId=String(now);
+  notes.unshift({id:currentId,title,type,parts:{...parts},updated:now});
+ }
+ persist();
+ document.getElementById('deleteBtn').classList.remove('hidden');
+}
+
+function deleteNote(){
+ if(!currentId)return;
+ if(!confirm('Удалить этот текст?'))return;
+ notes=notes.filter(n=>n.id!==currentId);
+ persist();
+ goHome();
+}
+
+function goHome(){
+ saveCurrentPart();
+ document.getElementById('editor').classList.add('hidden');
+ document.getElementById('home').classList.remove('hidden');
+ render();
+}
+
+function saveCurrentPart(){
+ if(document.getElementById('editor').classList.contains('hidden'))return;
+ parts[currentPart]=document.getElementById('content').value;
+ if(currentId){
+  const n=notes.find(x=>x.id===currentId);
+  if(n){
+   n.title=document.getElementById('title').value.trim()||'Без названия';
+   n.type=document.getElementById('type').value;
+   n.parts={...parts};
+   n.updated=Date.now();
+   persist();
+  }
+ }
+}
+
+document.getElementById('content').addEventListener('input',()=>{
+ parts[currentPart]=document.getElementById('content').value;
+ if(currentId){
+  const n=notes.find(x=>x.id===currentId);
+  if(n){
+   n.parts={...parts};
+   n.title=document.getElementById('title').value.trim()||'Без названия';
+   n.type=document.getElementById('type').value;
+   n.updated=Date.now();
+   persist();
+  }
+ }
+});
+
+document.getElementById('title').addEventListener('input',saveCurrentPart);
+document.getElementById('type').addEventListener('change',saveCurrentPart);
+
+render();
+</script>
+</body>
+</html>
