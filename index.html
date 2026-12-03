@@ -3,947 +3,915 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#09080e">
 <title>JUNKDOIT</title>
 <link rel="apple-touch-icon" href="icon.png">
 
 <style>
-:root{
-  --bg:#09080e;--panel:#15121f;--panel2:#1d1929;
-  --purple:#9b63ff;--purple2:#7139d8;
-  --text:#f5f1ff;--muted:#9992a9;--line:#30283e;
-  --green:#58d99b;--red:#ff667d;
+:root {
+  --bg:#09080e;
+  --panel:#14121d;
+  --panel2:#1c1928;
+  --purple:#a56bff;
+  --purple2:#7b3fe4;
+  --text:#f4f0fb;
+  --muted:#898397;
+  --green:#6ee7a0;
+  --border:#292536;
 }
-*{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  min-height:100vh;padding-bottom:100px;
 }
-button,input,textarea,select{font:inherit}
-button{cursor:pointer;border:0;border-radius:11px;padding:11px 15px;background:var(--panel2);color:var(--text);font-weight:650}
-button.primary{background:var(--purple2);color:white}
-button.danger{color:var(--red)}
-button:disabled{opacity:.4;cursor:not-allowed}
-header{
-  padding:28px 20px 20px;text-align:center;
-  background:radial-gradient(ellipse at 50% 0%,#39205d 0%,transparent 65%);
+button,input,textarea,select {font:inherit}
+button {cursor:pointer}
+.app {
+  max-width:900px;
+  margin:auto;
+  padding:22px 18px 60px;
 }
-.logo{font-size:35px;font-weight:950;letter-spacing:-2px}
-.logo span{color:var(--purple)}
-.slogan{font-size:10px;letter-spacing:3px;color:var(--muted);margin-top:5px}
-.equalizer{height:25px;display:flex;justify-content:center;align-items:center;gap:4px;margin-top:17px}
-.equalizer i{display:block;width:4px;border-radius:5px;background:var(--purple);animation:eq .7s ease-in-out infinite alternate}
-.equalizer i:nth-child(3n){animation-delay:.2s}
-.equalizer i:nth-child(2n){animation-delay:.4s}
-@keyframes eq{to{height:4px;opacity:.5}}
-main{max-width:850px;margin:auto;padding:0 15px}
-.page{display:none;animation:appear .25s ease}
-.page.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-h2{font-size:23px;margin:12px 0 5px}
-.subtitle{color:var(--muted);font-size:13px;margin:0 0 20px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
-.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
-.between{justify-content:space-between}
-input,textarea,select{
-  width:100%;background:#0e0c14;color:var(--text);
-  border:1px solid var(--line);border-radius:11px;
-  padding:12px;outline:none;
+header {text-align:center;padding:22px 0 28px}
+.logo {
+  font-size:42px;
+  font-weight:950;
+  letter-spacing:-2px;
+  margin:0;
 }
-input:focus,textarea:focus{border-color:var(--purple)}
-.item{padding:13px;background:var(--panel2);border-radius:12px;margin-top:9px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.item-title{font-weight:700;overflow-wrap:anywhere}
-.item-actions{display:flex;gap:6px;flex-shrink:0}
-.item-actions button{padding:8px 10px}
-.small{font-size:12px;color:var(--muted)}
-.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-.toolbar button{padding:9px 11px}
-#noteBody{min-height:45vh;outline:none;line-height:1.65;font-size:18px;overflow-wrap:anywhere;padding:10px 2px}
-#noteBody:empty:before{content:"Начни писать...";color:#716a7e}
-#noteTitle{font-size:22px;font-weight:800;border:0;background:transparent;padding:10px 0}
-.stat{font-size:11px;color:var(--muted);margin-top:10px}
-.file-label{display:block;border:1px dashed #7653a7;border-radius:14px;padding:20px;text-align:center;color:#cbb6ff;cursor:pointer}
-.file-label input{display:none}
-audio{width:100%;margin-top:12px}
-.timer{font-size:43px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;margin:18px}
-.status{text-align:center;color:var(--muted);font-size:12px;margin:10px}
-.status.live{color:var(--green)}
-.studio-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.studio-actions button{padding:15px}
-.wave{height:48px;display:flex;align-items:center;justify-content:center;gap:4px;overflow:hidden;margin:12px 0}
-.wave i{width:4px;height:12px;border-radius:5px;background:var(--purple);opacity:.8}
-.wave.playing i{animation:eq .5s ease-in-out infinite alternate}
-.wave.playing i:nth-child(3n){animation-delay:.2s}
-.wave.playing i:nth-child(2n){animation-delay:.35s}
-.track-editor{background:#0e0c14;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:14px;overflow:hidden}
-.track-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;letter-spacing:1px;margin-bottom:8px}
-.track-head span:last-child{color:var(--muted);font-weight:500;letter-spacing:0}
-.track-canvas{display:block;width:100%;height:65px;background:#171321;border-radius:8px}
-.track-beat{border-left:3px solid #a477ff}
-.track-voice{border-left:3px solid var(--green)}
-.track-timeline{height:5px;background:#30283e;border-radius:5px;margin-top:10px;overflow:hidden}
-.track-progress{height:100%;width:0%;background:var(--purple);transition:width .1s linear}
-.track-legend{display:flex;gap:15px;flex-wrap:wrap;margin-top:10px;font-size:11px;color:var(--muted)}
-.track-legend span:first-child{color:#b995ff}
-.track-legend span:last-child{color:var(--green)}
-.notice{color:var(--muted);font-size:12px;line-height:1.5;margin-top:12px}
-nav{
-  position:fixed;bottom:0;left:0;right:0;z-index:5;
-  display:flex;justify-content:space-around;gap:4px;
-  padding:10px 6px calc(10px + env(safe-area-inset-bottom));
-  background:#100d18ed;backdrop-filter:blur(18px);
-  border-top:1px solid var(--line);
+.logo span {color:var(--purple)}
+.slogan {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:4px;
+  margin-top:8px;
 }
-nav button{background:transparent;color:var(--muted);font-size:11px;padding:8px 5px;flex:1}
-nav button.active{color:#c6a5ff}
-nav b{display:block;font-size:19px;margin-bottom:3px}
-@media(min-width:650px){main{padding:0 25px}.panel{padding:22px}}
+.equalizer {
+  height:24px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:4px;
+  margin-top:17px;
+}
+.equalizer i {
+  display:block;
+  width:3px;
+  height:8px;
+  background:var(--purple);
+  border-radius:5px;
+  animation:eq .7s infinite alternate ease-in-out;
+}
+.equalizer i:nth-child(2n){animation-delay:.2s}
+.equalizer i:nth-child(3n){animation-delay:.4s}
+@keyframes eq {to{height:22px}}
+.tabs {
+  display:flex;
+  gap:8px;
+  margin-bottom:22px;
+}
+.tab {
+  flex:1;
+  padding:13px 5px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--muted);
+  border-radius:13px;
+  font-size:13px;
+  font-weight:700;
+}
+.tab.active {
+  color:white;
+  background:var(--purple2);
+  border-color:var(--purple2);
+}
+.section {display:none}
+.section.active {display:block}
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:17px;
+  margin-bottom:15px;
+}
+h2 {font-size:20px;margin:0 0 15px}
+h3 {font-size:14px;margin:0 0 12px}
+.small {font-size:12px;color:var(--muted)}
+input,textarea {
+  width:100%;
+  color:var(--text);
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:13px;
+  outline:none;
+}
+input:focus,textarea:focus {border-color:var(--purple)}
+textarea {resize:vertical;min-height:250px;line-height:1.6}
+button.primary {
+  background:var(--purple2);
+  color:white;
+  border:0;
+  border-radius:11px;
+  padding:12px 16px;
+  font-weight:750;
+}
+button.secondary {
+  background:var(--panel2);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:11px 14px;
+}
+button.danger {
+  color:#ff8585;
+  background:#28171d;
+  border:1px solid #49232c;
+  border-radius:10px;
+  padding:9px 12px;
+}
+.toolbar {
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin:12px 0;
+}
+.toolbar button {
+  background:var(--panel2);
+  color:white;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:8px 11px;
+}
+.toolbar select {
+  color:white;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:7px;
+}
+.note-item,.beat-item,.track-item {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:13px;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin-top:9px;
+}
+.note-item {cursor:pointer}
+.note-item.selected {border-color:var(--purple)}
+.item-info {min-width:0;flex:1}
+.item-info strong {display:block;font-size:13px}
+.item-info small {
+  display:block;
+  color:var(--muted);
+  margin-top:4px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.row {display:flex;gap:9px;align-items:center}
+.row > * {min-width:0}
+.row input {flex:1}
+.spacer {height:12px}
+.file-label {
+  display:block;
+  padding:14px;
+  border:1px dashed var(--purple);
+  color:#d5baff;
+  border-radius:12px;
+  text-align:center;
+  cursor:pointer;
+  background:#1b1428;
+}
+input[type=file] {
+  position:absolute;
+  width:1px;
+  height:1px;
+  opacity:0;
+  overflow:hidden;
+}
+audio {width:100%;margin-top:12px}
+.status {color:var(--muted);font-size:12px;margin-top:10px}
+.wave-wrap {
+  background:#100e18;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:10px;
+  margin-top:10px;
+}
+.wave-title {
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  margin-bottom:7px;
+}
+canvas {width:100%;height:75px;display:block}
+.purple {color:var(--purple)}
+.green {color:var(--green)}
+.studio-controls {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+.studio-controls button {flex:1}
+.record-dot {
+  display:inline-block;
+  width:8px;height:8px;
+  background:#ff5252;
+  border-radius:50%;
+  margin-right:6px;
+}
+footer {
+  text-align:center;
+  color:#5f596c;
+  font-size:11px;
+  padding:25px 0;
+  letter-spacing:3px;
+}
+@media(max-width:500px) {
+  .app {padding:12px 13px 45px}
+  .logo {font-size:37px}
+  .tabs {gap:5px}
+  .tab {font-size:12px;padding:12px 3px}
+  .panel {padding:14px}
+}
 </style>
 </head>
 
 <body>
+<div class="app">
+
 <header>
-  <div class="logo">JUNK<span>DOIT</span></div>
+  <h1 class="logo">JUNK<span>DOIT</span></h1>
   <div class="slogan">WRITE DIRTY. SOUND CLEAN.</div>
-  <div class="equalizer" aria-hidden="true">
-    <i style="height:12px"></i><i style="height:20px"></i>
-    <i style="height:9px"></i><i style="height:23px"></i>
-    <i style="height:14px"></i><i style="height:19px"></i>
-    <i style="height:8px"></i><i style="height:22px"></i>
-    <i style="height:13px"></i><i style="height:18px"></i>
+  <div class="equalizer">
+    <i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i>
   </div>
 </header>
 
-<main>
+<nav class="tabs">
+  <button class="tab active" data-tab="texts">Тексты</button>
+  <button class="tab" data-tab="studio">Студия</button>
+  <button class="tab" data-tab="beats">Биты</button>
+</nav>
 
 <!-- ТЕКСТЫ -->
-<section class="page active" id="notesPage">
-  <h2>Мои тексты</h2>
-  <p class="subtitle">Твои строки. Твои мысли. Твои треки.</p>
-  <div class="row">
-    <input id="searchNotes" placeholder="Поиск по текстам..." oninput="renderNotes()">
-    <button class="primary" onclick="newNote()">＋ Новый</button>
-  </div>
-  <div id="notesList"></div>
-
-  <div class="panel" id="editor" style="display:none;margin-top:14px">
-    <div class="row between">
-      <span class="small">РЕДАКТОР</span>
-      <button onclick="closeEditor()">Готово</button>
+<section class="section active" id="texts">
+  <div class="panel">
+    <div class="row">
+      <h2 style="flex:1">Мои тексты</h2>
+      <button class="primary" id="newNote">＋ Новый</button>
     </div>
+    <input id="searchNotes" placeholder="Поиск по текстам...">
+    <div id="notesList"></div>
+  </div>
+
+  <div class="panel">
     <input id="noteTitle" placeholder="Название текста">
     <div class="toolbar">
-      <button onclick="format('bold')"><b>B</b></button>
-      <button onclick="format('italic')"><i>I</i></button>
-      <button onclick="format('underline')"><u>U</u></button>
-      <select id="fontSize" style="width:auto" onchange="setFontSize(this.value)">
-        <option value="16px">Маленький</option>
-        <option value="20px" selected>Обычный</option>
-        <option value="26px">Большой</option>
-        <option value="34px">Заголовок</option>
+      <button onclick="formatText('bold')"><b>B</b></button>
+      <button onclick="formatText('italic')"><i>I</i></button>
+      <button onclick="formatText('underline')"><u>U</u></button>
+      <button onclick="formatText('insertUnorderedList')">• Список</button>
+      <select id="fontSize" onchange="setFontSize(this.value)">
+        <option value="3">Размер текста</option>
+        <option value="2">Маленький</option>
+        <option value="3">Обычный</option>
+        <option value="4">Большой</option>
+        <option value="5">Очень большой</option>
+        <option value="6">Заголовок</option>
       </select>
-      <button onclick="format('justifyLeft')">≡</button>
-      <button onclick="format('justifyCenter')">☰</button>
-      <button onclick="format('insertUnorderedList')">• Список</button>
-      <button onclick="format('undo')">↶</button>
-      <button onclick="format('redo')">↷</button>
     </div>
-    <div id="noteBody" contenteditable="true"></div>
-    <div class="stat" id="noteStats">0 слов · 0 символов</div>
-    <div class="row between" style="margin-top:15px">
-      <span class="small" id="saveStatus">Автосохранение включено</span>
-      <button class="danger" onclick="deleteNote()">Удалить текст</button>
+    <div id="noteBody" contenteditable="true"
+      style="min-height:270px;padding:15px;background:var(--panel2);border:1px solid var(--border);border-radius:12px;line-height:1.65;outline:none"
+      data-placeholder="Начни писать..."></div>
+    <div class="row" style="margin-top:13px">
+      <button class="primary" id="saveNote">Сохранить</button>
+      <button class="danger" id="deleteNote">Удалить</button>
+      <span class="small" id="saveStatus">Автосохранение</span>
     </div>
   </div>
 </section>
 
 <!-- СТУДИЯ -->
-<section class="page" id="studioPage">
-  <h2>Студия</h2>
-  <p class="subtitle">Записывай голос поверх бита и создавай свой трек.</p>
-
+<section class="section" id="studio">
   <div class="panel">
-    <div class="row between">
-      <b>01 / ЗАГРУЗИ БИТ</b>
-      <span class="small">MP3 · WAV · M4A</span>
-    </div>
-    <label class="file-label" style="margin-top:14px">
-      ＋ Выбрать аудиофайл
-      <input type="file" id="beatFile" accept="audio/*">
+    <h2>Домашняя студия</h2>
+    <p class="small">Загрузи бит, включи его и записывай голос поверх музыки.</p>
+
+    <label class="file-label" for="beatFile">
+      ＋ Выбрать бит из файлов
     </label>
-    <div id="beatName" class="small" style="margin-top:12px">Бит не загружен</div>
+    <input type="file" id="beatFile"
+      accept="audio/*,.mp3,.wav,.m4a,.aac,.caf">
+
+    <div id="beatName" class="small" style="margin-top:12px">
+      Бит не загружен
+    </div>
+
     <audio id="beatPlayer" controls></audio>
-    <div class="notice">Загрузи аудиофайл с устройства. Бит будет звучать во время записи вокала.</div>
+
+    <div class="wave-wrap">
+      <div class="wave-title">
+        <strong class="purple">ДОРОЖКА БИТА</strong>
+        <span class="small">Аудиофайл</span>
+      </div>
+      <canvas id="beatCanvas" width="800" height="100"></canvas>
+    </div>
+
+    <div class="wave-wrap">
+      <div class="wave-title">
+        <strong class="green">ДОРОЖКА ГОЛОСА</strong>
+        <span class="small" id="micStatus">Ожидание записи</span>
+      </div>
+      <canvas id="voiceCanvas" width="800" height="100"></canvas>
+    </div>
+
+    <div class="studio-controls">
+      <button class="primary" id="startRecord">● Записать микс</button>
+      <button class="secondary" id="stopRecord" disabled>■ Стоп</button>
+    </div>
+
+    <div class="status" id="studioStatus">
+      Подключи наушники для записи без эха.
+    </div>
   </div>
 
   <div class="panel">
-    <b>02 / ЗАПИСЬ ТРЕКА</b>
-
-    <div class="track-editor">
-      <div class="track-head">
-        <span>BEAT / ИНСТРУМЕНТАЛ</span>
-        <span id="beatTrackTime">00:00</span>
-      </div>
-      <canvas id="beatCanvas" class="track-canvas track-beat"></canvas>
-
-      <div class="track-head" style="margin-top:15px">
-        <span>VOICE / ВОКАЛ</span>
-        <span id="voiceTrackStatus">ОЖИДАНИЕ</span>
-      </div>
-      <canvas id="voiceCanvas" class="track-canvas track-voice"></canvas>
-
-      <div class="track-timeline">
-        <div class="track-progress" id="trackProgress"></div>
-      </div>
-      <div class="track-legend">
-        <span>■ Бит</span>
-        <span>■ Голос</span>
-      </div>
+    <h3>Готовые треки</h3>
+    <div id="tracksList">
+      <div class="small">Здесь будут твои записанные треки.</div>
     </div>
-
-    <div class="wave" id="wave">
-      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-    </div>
-
-    <div class="timer" id="timer">00:00</div>
-    <div class="status" id="studioStatus">Готов к записи</div>
-
-    <div class="studio-actions">
-      <button class="primary" id="startBtn" onclick="startRecording()">● Запись</button>
-      <button id="stopBtn" onclick="stopRecording()" disabled>■ Стоп</button>
-    </div>
-
-    <p class="notice">
-      Нажми «Запись»: бит начнёт играть, а микрофон запишет голос.
-      На выходе получится один общий аудиофайл. Используй наушники,
-      чтобы бит не попадал обратно в микрофон.
-    </p>
-  </div>
-
-  <div class="panel">
-    <b>03 / ГОТОВЫЕ ТРЕКИ</b>
-    <div id="tracksList"><p class="small">Пока нет записанных треков.</p></div>
-  </div>
-</section>
-
-<!-- ДИКТОФОН -->
-<section class="page" id="recPage">
-  <h2>Диктофон</h2>
-  <p class="subtitle">Записывай идеи, флоу и голосовые заметки.</p>
-  <div class="panel">
-    <div class="timer" id="voiceTimer">00:00</div>
-    <div class="status" id="voiceStatus">Ожидание записи</div>
-    <div class="studio-actions">
-      <button class="primary" id="voiceStart" onclick="startVoice()">● Записать</button>
-      <button id="voiceStop" onclick="stopVoice()" disabled>■ Стоп</button>
-    </div>
-  </div>
-  <div class="panel">
-    <b>Мои записи</b>
-    <div id="voiceList"></div>
   </div>
 </section>
 
 <!-- БИТЫ -->
-<section class="page" id="beatsPage">
-  <h2>Мои биты</h2>
-  <p class="subtitle">Сохраняй ссылки на инструменталы.</p>
+<section class="section" id="beats">
   <div class="panel">
+    <h2>Моя коллекция битов</h2>
+    <p class="small">Сохраняй ссылки на инструменталы.</p>
     <input id="beatTitle" placeholder="Название бита">
-    <input id="beatUrl" placeholder="Ссылка на бит" style="margin-top:9px">
-    <input id="beatBpm" type="number" placeholder="BPM (необязательно)" style="margin-top:9px">
-    <button class="primary" style="width:100%;margin-top:10px" onclick="addBeat()">＋ Сохранить бит</button>
+    <div class="spacer"></div>
+    <input id="beatUrl" placeholder="Ссылка на бит">
+    <div class="spacer"></div>
+    <input id="beatBpm" type="number" placeholder="BPM (необязательно)">
+    <div class="spacer"></div>
+    <button class="primary" id="addBeat">＋ Добавить бит</button>
+    <div id="beatsList" style="margin-top:15px"></div>
   </div>
-  <div id="savedBeats"></div>
 </section>
 
-</main>
-
-<nav>
-  <button class="active" onclick="showPage('notesPage',this)"><b>✎</b>Тексты</button>
-  <button onclick="showPage('studioPage',this)"><b>🎙</b>Студия</button>
-  <button onclick="showPage('recPage',this)"><b>◉</b>Диктофон</button>
-  <button onclick="showPage('beatsPage',this)"><b>♫</b>Биты</button>
-</nav>
+<footer>JUNK RECORDS</footer>
+</div>
 
 <script>
 const $ = id => document.getElementById(id);
-const read = key => {
-  try{return JSON.parse(localStorage.getItem(key))||[]}
-  catch{return []}
-};
-const write = (key,value) => localStorage.setItem(key,JSON.stringify(value));
 
-let notes=read('junkbook_notes');
-let currentNote=null;
-let saveDelay=null;
-
-function showPage(id,btn){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  $(id).classList.add('active');
-  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-}
-
-function newNote(){
-  const note={id:Date.now(),title:'Новый текст',content:'',format:'html'};
-  notes.unshift(note);
-  currentNote=note.id;
-  write('junkbook_notes',notes);
-  renderNotes();
-  openNote(note.id);
-}
-
-function renderNotes(){
-  const q=$('searchNotes').value.toLowerCase();
-  $('notesList').innerHTML='';
-  notes.filter(n=>(n.title+n.content).toLowerCase().includes(q)).forEach(n=>{
-    const div=document.createElement('div');div.className='item';
-    const left=document.createElement('div');left.style.flex='1';left.style.minWidth='0';
-    const title=document.createElement('div');title.className='item-title';
-    title.textContent=n.title||'Без названия';
-    const preview=document.createElement('div');preview.className='small';
-    preview.textContent=(n.content||'').replace(/<[^>]*>/g,' ').slice(0,75)||'Пустая заметка';
-    left.append(title,preview);
-    const btn=document.createElement('button');btn.textContent='Открыть';
-    btn.onclick=()=>openNote(n.id);
-    div.append(left,btn);$('notesList').append(div);
+/* НАВИГАЦИЯ */
+document.querySelectorAll('.tab').forEach(button => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    button.classList.add('active');
+    $(button.dataset.tab).classList.add('active');
   });
-}
-
-function openNote(id){
-  const n=notes.find(x=>x.id===id);if(!n)return;
-  currentNote=id;
-  $('editor').style.display='block';
-  $('noteTitle').value=n.title||'';
-  $('noteBody').innerHTML=n.content||'';
-  updateStats();
-  $('editor').scrollIntoView({behavior:'smooth',block:'start'});
-}
-function closeEditor(){
-  saveNote();$('editor').style.display='none';currentNote=null;
-}
-function saveNote(){
-  if(!currentNote)return;
-  const n=notes.find(x=>x.id===currentNote);if(!n)return;
-  n.title=$('noteTitle').value;
-  n.content=$('noteBody').innerHTML;
-  write('junkbook_notes',notes);
-  $('saveStatus').textContent='Сохранено';
-  renderNotes();
-}
-function scheduleSave(){
-  $('saveStatus').textContent='Сохранение...';
-  clearTimeout(saveDelay);
-  saveDelay=setTimeout(saveNote,300);
-}
-function deleteNote(){
-  if(!currentNote)return;
-  if(!confirm('Удалить этот текст?'))return;
-  notes=notes.filter(n=>n.id!==currentNote);
-  write('junkbook_notes',notes);
-  currentNote=null;
-  $('editor').style.display='none';
-  renderNotes();
-}
-function format(cmd){
-  $('noteBody').focus();
-  document.execCommand(cmd,false,null);
-  scheduleSave();
-}
-function setFontSize(size){
-  $('noteBody').focus();
-  document.execCommand('styleWithCSS',false,true);
-  document.execCommand('fontSize',false,'7');
-  $('noteBody').querySelectorAll('font[size="7"]').forEach(el=>{
-    const span=document.createElement('span');
-    span.style.fontSize=size;
-    span.innerHTML=el.innerHTML;
-    el.replaceWith(span);
-  });
-  scheduleSave();
-}
-function updateStats(){
-  const text=$('noteBody').innerText||'';
-  const words=text.trim()?text.trim().split(/\s+/).length:0;
-  $('noteStats').textContent=words+' слов · '+text.length+' символов';
-}
-$('noteTitle').addEventListener('input',scheduleSave);
-$('noteBody').addEventListener('input',()=>{updateStats();scheduleSave()});
-
-// Локальная база аудиозаписей
-let db;
-function openDB(){
-  return new Promise((resolve,reject)=>{
-    const req=indexedDB.open('JUNKDOIT_AUDIO',1);
-    req.onupgradeneeded=()=>{
-      const d=req.result;
-      if(!d.objectStoreNames.contains('recordings')){
-        d.createObjectStore('recordings',{keyPath:'id',autoIncrement:true});
-      }
-    };
-    req.onsuccess=()=>{db=req.result;resolve(db)};
-    req.onerror=()=>reject(req.error);
-  });
-}
-async function storeAudio(blob,name,type){
-  await openDB();
-  return new Promise((resolve,reject)=>{
-    const tx=db.transaction('recordings','readwrite');
-    tx.objectStore('recordings').add({blob,name,type,date:Date.now()});
-    tx.oncomplete=resolve;
-    tx.onerror=()=>reject(tx.error);
-  });
-}
-async function getAudio(){
-  await openDB();
-  return new Promise((resolve,reject)=>{
-    const req=db.transaction('recordings').objectStore('recordings').getAll();
-    req.onsuccess=()=>resolve(req.result||[]);
-    req.onerror=()=>reject(req.error);
-  });
-}
-async function deleteAudio(id){
-  await openDB();
-  return new Promise((resolve,reject)=>{
-    const tx=db.transaction('recordings','readwrite');
-    tx.objectStore('recordings').delete(id);
-    tx.oncomplete=resolve;
-    tx.onerror=()=>reject(tx.error);
-  });
-}
-function clock(sec){
-  return String(Math.floor(sec/60)).padStart(2,'0')+':'+
-    String(sec%60).padStart(2,'0');
-}
-function startClock(element){
-  const start=Date.now();
-  $(element).textContent='00:00';
-  return setInterval(()=>{
-    $(element).textContent=clock(Math.floor((Date.now()-start)/1000));
-  },500);
-}
-
-// ВИЗУАЛЬНЫЕ АУДИОДОРОЖКИ
-let voiceAnalyser=null;
-let voiceAnimation=null;
-let beatWaveData=null;
-let voiceHistory=[];
-let recordingStartedAt=0;
-
-function drawLane(canvasId,values,color){
-  const canvas=$(canvasId);
-  if(!canvas)return;
-  const rect=canvas.getBoundingClientRect();
-  const dpr=window.devicePixelRatio||1;
-  canvas.width=Math.max(1,Math.floor(rect.width*dpr));
-  canvas.height=Math.max(1,Math.floor(rect.height*dpr));
-  const ctx=canvas.getContext('2d');
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-
-  const w=rect.width,h=rect.height;
-  ctx.clearRect(0,0,w,h);
-  ctx.strokeStyle='#30283e';
-  ctx.lineWidth=1;
-  ctx.beginPath();
-  ctx.moveTo(0,h/2);
-  ctx.lineTo(w,h/2);
-  ctx.stroke();
-
-  if(!values||!values.length)return;
-
-  const step=w/values.length;
-  ctx.fillStyle=color;
-  values.forEach((v,i)=>{
-    const bar=Math.max(2,Math.min(h,Math.abs(v)*h));
-    ctx.fillRect(i*step,(h-bar)/2,Math.max(1,step-1),bar);
-  });
-}
-
-function drawBeatWave(file){
-  const AC=window.AudioContext||window.webkitAudioContext;
-  if(!AC)return;
-
-  if(!audioContext)audioContext=new AC();
-
-  file.arrayBuffer()
-    .then(buffer=>audioContext.decodeAudioData(buffer))
-    .then(audio=>{
-      const channel=audio.getChannelData(0);
-      const count=180;
-      const block=Math.max(1,Math.floor(channel.length/count));
-      beatWaveData=[];
-
-      for(let i=0;i<count;i++){
-        let max=0;
-        for(let j=0;j<block&&i*block+j<channel.length;j++){
-          max=Math.max(max,Math.abs(channel[i*block+j]));
-        }
-        beatWaveData.push(max);
-      }
-      drawLane('beatCanvas',beatWaveData,'#a477ff');
-      $('beatTrackTime').textContent=clock(Math.floor(audio.duration));
-    })
-    .catch(()=>{$('beatTrackTime').textContent='Бит загружен'});
-}
-
-function drawVoiceHistory(){
-  drawLane('voiceCanvas',voiceHistory,'#58d99b');
-}
-
-function animateVoiceTrack(){
-  if(!voiceAnalyser||!studioRecording)return;
-
-  const data=new Uint8Array(voiceAnalyser.fftSize);
-  voiceAnalyser.getByteTimeDomainData(data);
-
-  let sum=0;
-  for(let i=0;i<data.length;i++){
-    const v=(data[i]-128)/128;
-    sum+=v*v;
-  }
-  const rms=Math.sqrt(sum/data.length);
-
-  // Каждое измерение добавляется к дорожке по мере записи.
-  voiceHistory.push(Math.min(1,rms*3.5));
-  if(voiceHistory.length>180)voiceHistory.shift();
-
-  drawVoiceHistory();
-
-  const duration=$('beatPlayer').duration||0;
-  const current=$('beatPlayer').currentTime||0;
-  $('beatTrackTime').textContent=clock(Math.floor(current))+' / '+
-    (duration?clock(Math.floor(duration)):'--:--');
-
-  $('trackProgress').style.width=
-    (duration?Math.min(100,current/duration*100):0)+'%';
-
-  $('timer').textContent=clock(Math.floor((Date.now()-recordingStartedAt)/1000));
-
-  voiceAnimation=requestAnimationFrame(animateVoiceTrack);
-}
-
-// СТУДИЯ: запись голоса и бита в один файл
-let audioContext=null;
-let beatSource=null;
-let beatGain=null;
-let recordDestination=null;
-let studioMic=null;
-let studioRecorder=null;
-let studioChunks=[];
-let beatObjectURL=null;
-let studioClock=null;
-let studioRecording=false;
-let micSource=null;
-
-$('beatFile').addEventListener('change',e=>{
-  const file=e.target.files[0];
-  if(!file)return;
-
-  if(beatObjectURL)URL.revokeObjectURL(beatObjectURL);
-  beatObjectURL=URL.createObjectURL(file);
-  $('beatPlayer').src=beatObjectURL;
-  $('beatName').textContent=file.name;
-  $('studioStatus').textContent='Бит загружен. Можно записывать.';
-
-  $('voiceCanvas').getContext('2d').clearRect(
-    0,0,$('voiceCanvas').width,$('voiceCanvas').height
-  );
-  drawBeatWave(file);
 });
 
-async function setupAudio(){
-  const AC=window.AudioContext||window.webkitAudioContext;
-  if(!AC)throw Error('Браузер не поддерживает Web Audio API.');
+/* ТЕКСТЫ */
+let notes = JSON.parse(localStorage.getItem('junkdoit_notes') || '[]');
+let currentNote = null;
+let saveTimer;
 
-  if(!audioContext){
-    audioContext=new AC();
-    recordDestination=audioContext.createMediaStreamDestination();
-    beatSource=audioContext.createMediaElementSource($('beatPlayer'));
-    beatGain=audioContext.createGain();
-    beatSource.connect(beatGain);
-    beatGain.connect(audioContext.destination);
-    beatGain.connect(recordDestination);
-  }
-
-  if(audioContext.state==='suspended')await audioContext.resume();
+function saveNotesData() {
+  localStorage.setItem('junkdoit_notes', JSON.stringify(notes));
 }
 
-async function startRecording(){
-  if(studioRecording)return;
-  if(!window.MediaRecorder){
-    alert('Запись аудио не поддерживается этим браузером. Попробуй Safari.');
-    return;
-  }
-  if(!$('beatPlayer').src){
-    alert('Сначала загрузи бит MP3 или WAV.');
-    return;
-  }
-  if(!navigator.mediaDevices?.getUserMedia){
-    alert('Открой сайт через Safari и разреши доступ к микрофону.');
-    return;
-  }
+function renderNotes() {
+  const query = $('searchNotes').value.toLowerCase();
+  $('notesList').innerHTML = '';
 
-  try{
-    await setupAudio();
+  notes.filter(n =>
+    (n.title + ' ' + n.body).toLowerCase().includes(query)
+  ).forEach(note => {
+    const item = document.createElement('div');
+    item.className = 'note-item' + (note.id === currentNote ? ' selected' : '');
 
-    studioMic=await navigator.mediaDevices.getUserMedia({
-      audio:{
-        echoCancellation:false,
-        noiseSuppression:false,
-        autoGainControl:false
-      }
-    });
+    const info = document.createElement('div');
+    info.className = 'item-info';
 
-    micSource=audioContext.createMediaStreamSource(studioMic);
-    voiceAnalyser=audioContext.createAnalyser();
-    voiceAnalyser.fftSize=512;
+    const title = document.createElement('strong');
+    title.textContent = note.title || 'Без названия';
 
-    micSource.connect(voiceAnalyser);
-    micSource.connect(recordDestination);
+    const preview = document.createElement('small');
+    preview.textContent = note.body.replace(/<[^>]*>/g, ' ').slice(0,90);
 
-    studioChunks=[];
-    voiceHistory=[];
-    drawVoiceHistory();
-
-    let options={};
-    if(MediaRecorder.isTypeSupported('audio/mp4')){
-      options.mimeType='audio/mp4';
-    }else if(MediaRecorder.isTypeSupported('audio/webm;codecs=opus')){
-      options.mimeType='audio/webm;codecs=opus';
-    }
-
-    studioRecorder=new MediaRecorder(recordDestination.stream,options);
-
-    studioRecorder.ondataavailable=e=>{
-      if(e.data.size)studioChunks.push(e.data);
-    };
-
-    studioRecorder.onstop=async()=>{
-      const blob=new Blob(studioChunks,{
-        type:studioRecorder.mimeType||'audio/webm'
-      });
-
-      try{
-        await storeAudio(blob,'JUNKDOIT TRACK '+new Date().toLocaleString(),'track');
-        $('studioStatus').textContent='Трек сохранён на устройстве';
-        renderTracks();
-      }catch(err){
-        alert('Не удалось сохранить аудио: '+err.message);
-      }
-
-      studioMic?.getTracks().forEach(t=>t.stop());
-      studioMic=null;
-      micSource?.disconnect();
-      micSource=null;
-      voiceAnalyser=null;
-      $('wave').classList.remove('playing');
-      $('voiceTrackStatus').textContent='ЗАПИСЬ ЗАВЕРШЕНА';
-      $('startBtn').disabled=false;
-      $('stopBtn').disabled=true;
-    };
-
-    studioRecorder.start(500);
-    studioRecording=true;
-    recordingStartedAt=Date.now();
-
-    $('startBtn').disabled=true;
-    $('stopBtn').disabled=false;
-    $('studioStatus').textContent='● Идёт запись голоса и бита';
-    $('studioStatus').classList.add('live');
-    $('voiceTrackStatus').textContent='ЗАПИСЬ';
-    $('wave').classList.add('playing');
-
-    $('beatPlayer').currentTime=0;
-    await $('beatPlayer').play();
-
-    studioClock=startClock('timer');
-    animateVoiceTrack();
-
-  }catch(err){
-    studioRecording=false;
-    studioMic?.getTracks().forEach(t=>t.stop());
-    $('startBtn').disabled=false;
-    $('stopBtn').disabled=true;
-    $('studioStatus').textContent='Не удалось начать запись';
-    alert('Проверь разрешение на микрофон и попробуй ещё раз. '+err.message);
-  }
+    info.append(title, preview);
+    item.append(info);
+    item.addEventListener('click', () => openNote(note.id));
+    $('notesList').append(item);
+  });
 }
 
-function stopRecording(){
-  if(!studioRecording)return;
-  studioRecording=false;
-
-  clearInterval(studioClock);
-  cancelAnimationFrame(voiceAnimation);
-  $('beatPlayer').pause();
-
-  if(studioRecorder&&studioRecorder.state!=='inactive'){
-    studioRecorder.stop();
-  }
-
-  $('startBtn').disabled=true;
-  $('stopBtn').disabled=true;
-  $('studioStatus').textContent='Обработка записи...';
-  $('studioStatus').classList.remove('live');
+function openNote(id) {
+  const note = notes.find(n => n.id === id);
+  if (!note) return;
+  currentNote = id;
+  $('noteTitle').value = note.title;
+  $('noteBody').innerHTML = note.body;
+  renderNotes();
 }
 
-// СПИСОК ГОТОВЫХ ТРЕКОВ
-async function renderTracks(){
-  const list=$('tracksList');
-  list.innerHTML='';
-
-  try{
-    const items=(await getAudio()).filter(x=>x.type==='track').reverse();
-
-    if(!items.length){
-      list.innerHTML='<p class="small">Пока нет записанных треков.</p>';
-      return;
-    }
-
-    items.forEach(item=>{
-      const url=URL.createObjectURL(item.blob);
-      const box=document.createElement('div');
-      box.className='item';
-      box.style.display='block';
-
-      const top=document.createElement('div');
-      top.className='row between';
-
-      const title=document.createElement('b');
-      title.textContent=item.name;
-
-      const actions=document.createElement('div');
-      actions.className='item-actions';
-
-      const download=document.createElement('button');
-      download.textContent='↓ Скачать';
-      download.onclick=()=>downloadBlob(item.blob,'JUNKDOIT-TRACK-'+item.id);
-
-      const del=document.createElement('button');
-      del.className='danger';
-      del.textContent='Удалить';
-      del.onclick=async()=>{
-        if(confirm('Удалить трек?')){
-          await deleteAudio(item.id);
-          renderTracks();
-        }
-      };
-
-      actions.append(download,del);
-      top.append(title,actions);
-
-      const player=document.createElement('audio');
-      player.controls=true;
-      player.src=url;
-
-      box.append(top,player);
-      list.append(box);
-    });
-  }catch(e){
-    list.textContent='Не удалось загрузить записи.';
-  }
+function createNote() {
+  const note = {
+    id: Date.now(),
+    title: '',
+    body: ''
+  };
+  notes.unshift(note);
+  currentNote = note.id;
+  $('noteTitle').value = '';
+  $('noteBody').innerHTML = '';
+  saveNotesData();
+  renderNotes();
+  $('noteTitle').focus();
 }
 
-function downloadBlob(blob,name){
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;
-  a.download=name+(blob.type.includes('mp4')?'.m4a':'.webm');
-  a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),2000);
+function saveCurrentNote() {
+  if (currentNote === null) return;
+  const note = notes.find(n => n.id === currentNote);
+  if (!note) return;
+
+  note.title = $('noteTitle').value;
+  note.body = $('noteBody').innerHTML;
+  note.updated = Date.now();
+
+  saveNotesData();
+  renderNotes();
+  $('saveStatus').textContent = 'Сохранено';
 }
 
-// ДИКТОФОН
-let voiceRecorder=null;
-let voiceChunks=[];
-let voiceMic=null;
-let voiceClock=null;
-
-async function startVoice(){
-  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){
-    alert('Запись недоступна. Открой сайт через Safari и разреши микрофон.');
-    return;
-  }
-
-  try{
-    voiceMic=await navigator.mediaDevices.getUserMedia({audio:true});
-    voiceChunks=[];
-    voiceRecorder=new MediaRecorder(voiceMic);
-
-    voiceRecorder.ondataavailable=e=>{
-      if(e.data.size)voiceChunks.push(e.data);
-    };
-
-    voiceRecorder.onstop=async()=>{
-      const blob=new Blob(voiceChunks,{
-        type:voiceRecorder.mimeType||'audio/webm'
-      });
-      try{
-        await storeAudio(blob,'Голосовая заметка '+new Date().toLocaleString(),'voice');
-        renderVoice();
-      }catch(e){
-        alert('Не удалось сохранить запись: '+e.message);
-      }
-      voiceMic?.getTracks().forEach(t=>t.stop());
-      voiceMic=null;
-    };
-
-    voiceRecorder.start();
-    $('voiceStart').disabled=true;
-    $('voiceStop').disabled=false;
-    $('voiceStatus').textContent='● Идёт запись';
-    $('voiceStatus').classList.add('live');
-    voiceClock=startClock('voiceTimer');
-
-  }catch(e){
-    alert('Разреши доступ к микрофону в настройках браузера. '+e.message);
-  }
+function scheduleSave() {
+  $('saveStatus').textContent = 'Сохранение...';
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveCurrentNote, 500);
 }
 
-function stopVoice(){
-  if(!voiceRecorder||voiceRecorder.state==='inactive')return;
-  clearInterval(voiceClock);
-  voiceRecorder.stop();
-  $('voiceStart').disabled=false;
-  $('voiceStop').disabled=true;
-  $('voiceStatus').textContent='Сохраняем запись...';
-  $('voiceStatus').classList.remove('live');
+$('newNote').onclick = createNote;
+$('saveNote').onclick = saveCurrentNote;
+$('searchNotes').oninput = renderNotes;
+$('noteTitle').oninput = scheduleSave;
+$('noteBody').oninput = scheduleSave;
+
+$('deleteNote').onclick = () => {
+  if (currentNote === null) return;
+  if (!confirm('Удалить этот текст?')) return;
+
+  notes = notes.filter(n => n.id !== currentNote);
+  currentNote = null;
+  $('noteTitle').value = '';
+  $('noteBody').innerHTML = '';
+  saveNotesData();
+  renderNotes();
+};
+
+function formatText(command) {
+  document.execCommand(command, false, null);
+  $('noteBody').focus();
 }
 
-async function renderVoice(){
-  const list=$('voiceList');
-  list.innerHTML='';
-
-  try{
-    const items=(await getAudio()).filter(x=>x.type==='voice').reverse();
-
-    if(!items.length){
-      list.innerHTML='<p class="small">Записей пока нет.</p>';
-      return;
-    }
-
-    items.forEach(item=>{
-      const box=document.createElement('div');
-      box.className='item';
-      box.style.display='block';
-
-      const row=document.createElement('div');
-      row.className='row between';
-
-      const title=document.createElement('span');
-      title.className='item-title';
-      title.textContent=item.name;
-
-      const del=document.createElement('button');
-      del.className='danger';
-      del.textContent='Удалить';
-      del.onclick=async()=>{
-        if(confirm('Удалить запись?')){
-          await deleteAudio(item.id);
-          renderVoice();
-        }
-      };
-
-      row.append(title,del);
-
-      const player=document.createElement('audio');
-      player.controls=true;
-      player.src=URL.createObjectURL(item.blob);
-
-      box.append(row,player);
-      list.append(box);
-    });
-  }catch(e){
-    list.textContent='Не удалось загрузить записи.';
-  }
+function setFontSize(size) {
+  $('noteBody').focus();
+  document.execCommand('fontSize', false, size);
 }
 
-// СОХРАНЁННЫЕ БИТЫ
-let beats=read('junkdoit_beats');
+renderNotes();
+if (notes.length) openNote(notes[0].id);
+else createNote();
 
-function renderBeats(){
-  const list=$('savedBeats');
-  list.innerHTML='';
+/* БИТЫ — ССЫЛКИ */
+let beats = JSON.parse(localStorage.getItem('junkdoit_beats') || '[]');
 
-  beats.forEach((b,i)=>{
-    const box=document.createElement('div');
-    box.className='item';
+function renderBeats() {
+  $('beatsList').innerHTML = '';
+  beats.forEach((beat, index) => {
+    const item = document.createElement('div');
+    item.className = 'beat-item';
 
-    const info=document.createElement('div');
-    info.style.minWidth='0';
+    const info = document.createElement('div');
+    info.className = 'item-info';
 
-    const title=document.createElement('div');
-    title.className='item-title';
-    title.textContent=b.title;
+    const title = document.createElement('strong');
+    title.textContent = beat.title;
 
-    const sub=document.createElement('div');
-    sub.className='small';
-    sub.textContent=b.bpm?b.bpm+' BPM':'Бит';
+    const meta = document.createElement('small');
+    meta.textContent = beat.bpm ? beat.bpm + ' BPM' : beat.url;
 
-    info.append(title,sub);
+    info.append(title, meta);
 
-    const actions=document.createElement('div');
-    actions.className='item-actions';
+    const open = document.createElement('button');
+    open.className = 'secondary';
+    open.textContent = 'Открыть';
+    open.onclick = () => window.open(beat.url, '_blank', 'noopener');
 
-    const open=document.createElement('button');
-    open.textContent='Открыть';
-    open.onclick=()=>window.open(b.url,'_blank','noopener');
-
-    const del=document.createElement('button');
-    del.className='danger';
-    del.textContent='×';
-    del.onclick=()=>{
-      beats.splice(i,1);
-      write('junkdoit_beats',beats);
+    const remove = document.createElement('button');
+    remove.className = 'danger';
+    remove.textContent = '×';
+    remove.onclick = () => {
+      beats.splice(index, 1);
+      localStorage.setItem('junkdoit_beats', JSON.stringify(beats));
       renderBeats();
     };
 
-    actions.append(open,del);
-    box.append(info,actions);
-    list.append(box);
+    item.append(info, open, remove);
+    $('beatsList').append(item);
   });
 }
 
-function addBeat(){
-  const title=$('beatTitle').value.trim();
-  const url=$('beatUrl').value.trim();
-  const bpm=$('beatBpm').value;
+$('addBeat').onclick = () => {
+  const title = $('beatTitle').value.trim();
+  const url = $('beatUrl').value.trim();
+  const bpm = $('beatBpm').value.trim();
 
-  if(!title||!url){
-    alert('Введи название и ссылку на бит.');
+  if (!title || !url) {
+    alert('Укажи название и ссылку на бит.');
     return;
   }
 
-  try{
-    const parsed=new URL(url);
-    if(!['http:','https:'].includes(parsed.protocol))throw Error();
-  }catch{
-    alert('Проверь ссылку.');
+  try {
+    const parsed = new URL(url);
+    if (!['http:', 'https:'].includes(parsed.protocol)) throw new Error();
+  } catch {
+    alert('Проверь ссылку на бит.');
     return;
   }
 
-  beats.unshift({title,url,bpm});
-  write('junkdoit_beats',beats);
-  $('beatTitle').value='';
-  $('beatUrl').value='';
-  $('beatBpm').value='';
+  beats.unshift({title, url, bpm});
+  localStorage.setItem('junkdoit_beats', JSON.stringify(beats));
+  $('beatTitle').value = '';
+  $('beatUrl').value = '';
+  $('beatBpm').value = '';
   renderBeats();
+};
+
+renderBeats();
+
+/* ЛОКАЛЬНАЯ БАЗА АУДИО */
+let db;
+
+const dbRequest = indexedDB.open('JUNKDOIT_AUDIO', 1);
+
+dbRequest.onupgradeneeded = event => {
+  const database = event.target.result;
+  if (!database.objectStoreNames.contains('recordings')) {
+    database.createObjectStore('recordings', {keyPath:'id'});
+  }
+};
+
+dbRequest.onsuccess = event => {
+  db = event.target.result;
+  renderTracks();
+};
+
+dbRequest.onerror = () => {
+  $('studioStatus').textContent = 'Не удалось открыть хранилище аудио.';
+};
+
+function saveAudio(blob, name, mime) {
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction('recordings', 'readwrite');
+    transaction.objectStore('recordings').put({
+      id: Date.now(),
+      name,
+      blob,
+      mime,
+      date: new Date().toLocaleString('ru-RU')
+    });
+    transaction.oncomplete = resolve;
+    transaction.onerror = () => reject(transaction.error);
+  });
 }
 
-// ПЕРВЫЙ ЗАПУСК
-renderNotes();
-renderBeats();
-renderTracks();
-renderVoice();
+function getTracks() {
+  return new Promise((resolve, reject) => {
+    const request = db.transaction('recordings', 'readonly')
+      .objectStore('recordings').getAll();
+    request.onsuccess = () => resolve(request.result || []);
+    request.onerror = () => reject(request.error);
+  });
+}
 
-window.addEventListener('resize',()=>{
-  if(beatWaveData)drawLane('beatCanvas',beatWaveData,'#a477ff');
-  if(voiceHistory.length)drawVoiceHistory();
+async function renderTracks() {
+  if (!db) return;
+  const tracks = await getTracks();
+  $('tracksList').innerHTML = '';
+
+  if (!tracks.length) {
+    $('tracksList').innerHTML = '<div class="small">Пока нет записанных треков.</div>';
+    return;
+  }
+
+  tracks.sort((a,b) => b.id - a.id).forEach(track => {
+    const item = document.createElement('div');
+    item.className = 'track-item';
+
+    const info = document.createElement('div');
+    info.className = 'item-info';
+    const title = document.createElement('strong');
+    title.textContent = track.name;
+    const date = document.createElement('small');
+    date.textContent = track.date;
+    info.append(title, date);
+
+    const play = document.createElement('button');
+    play.className = 'secondary';
+    play.textContent = 'Слушать';
+    play.onclick = () => {
+      const url = URL.createObjectURL(track.blob);
+      const audio = new Audio(url);
+      audio.play();
+      audio.onended = () => URL.revokeObjectURL(url);
+    };
+
+    const download = document.createElement('button');
+    download.className = 'secondary';
+    download.textContent = '↓';
+    download.onclick = () => {
+      const url = URL.createObjectURL(track.blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = track.name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+
+    const remove = document.createElement('button');
+    remove.className = 'danger';
+    remove.textContent = '×';
+    remove.onclick = () => {
+      if (!confirm('Удалить этот трек?')) return;
+      const tx = db.transaction('recordings', 'readwrite');
+      tx.objectStore('recordings').delete(track.id);
+      tx.oncomplete = renderTracks;
+    };
+
+    item.append(info, play, download, remove);
+    $('tracksList').append(item);
+  });
+}
+
+/* СТУДИЯ */
+let audioContext;
+let beatSource;
+let micSource;
+let analyser;
+let mediaRecorder;
+let recordDestination;
+let chunks = [];
+let beatObjectURL = null;
+let voiceAnimation = null;
+let voiceHistory = [];
+
+const beatPlayer = $('beatPlayer');
+const beatCanvas = $('beatCanvas');
+const voiceCanvas = $('voiceCanvas');
+
+function drawEmpty(canvas, color) {
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, canvas.height/2);
+  ctx.lineTo(canvas.width, canvas.height/2);
+  ctx.stroke();
+}
+
+drawEmpty(beatCanvas, '#a56bff');
+drawEmpty(voiceCanvas, '#6ee7a0');
+
+function drawBeatWave(file) {
+  const reader = new FileReader();
+
+  reader.onload = async () => {
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      const context = new AudioContextClass();
+      const buffer = await context.decodeAudioData(reader.result);
+      const data = buffer.getChannelData(0);
+      const ctx = beatCanvas.getContext('2d');
+      const width = beatCanvas.width;
+      const height = beatCanvas.height;
+      const step = Math.ceil(data.length / width);
+
+      ctx.clearRect(0,0,width,height);
+      ctx.strokeStyle = '#a56bff';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+
+      for (let x=0; x<width; x++) {
+        let max = 0;
+        for (let j=0; j<step; j++) {
+          const value = Math.abs(data[x*step+j] || 0);
+          if (value > max) max = value;
+        }
+        const y = max * height * .42;
+        ctx.moveTo(x, height/2-y);
+        ctx.lineTo(x, height/2+y);
+      }
+      ctx.stroke();
+      await context.close();
+    } catch (error) {
+      drawEmpty(beatCanvas, '#a56bff');
+      $('studioStatus').textContent = 'Файл загружен, но волну не удалось построить.';
+    }
+  };
+
+  reader.readAsArrayBuffer(file);
+}
+
+$('beatFile').addEventListener('change', event => {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+
+  const allowed = /\.(mp3|wav|m4a|aac|caf)$/i.test(file.name);
+  if (!allowed && !file.type.startsWith('audio/')) {
+    alert('Выбери аудиофайл MP3, WAV или M4A.');
+    event.target.value = '';
+    return;
+  }
+
+  if (beatObjectURL) URL.revokeObjectURL(beatObjectURL);
+  beatObjectURL = URL.createObjectURL(file);
+
+  beatPlayer.src = beatObjectURL;
+  beatPlayer.load();
+
+  $('beatName').textContent = 'Загружен: ' + file.name;
+  $('studioStatus').textContent = 'Бит готов к записи.';
+  drawBeatWave(file);
+});
+
+function drawVoice() {
+  if (!analyser) return;
+
+  const data = new Uint8Array(analyser.fftSize);
+  analyser.getByteTimeDomainData(data);
+
+  const ctx = voiceCanvas.getContext('2d');
+  const width = voiceCanvas.width;
+  const height = voiceCanvas.height;
+
+  ctx.clearRect(0,0,width,height);
+  ctx.strokeStyle = '#6ee7a0';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+
+  for (let i=0; i<data.length; i++) {
+    const x = i / (data.length-1) * width;
+    const y = data[i] / 255 * height;
+    if (i===0) ctx.moveTo(x,y);
+    else ctx.lineTo(x,y);
+  }
+  ctx.stroke();
+
+  voiceAnimation = requestAnimationFrame(drawVoice);
+}
+
+async function startRecording() {
+  if (!beatPlayer.src) {
+    alert('Сначала загрузи бит.');
+    return;
+  }
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    alert('Запись микрофона недоступна. Открой сайт через HTTPS.');
+    return;
+  }
+
+  if (!window.MediaRecorder) {
+    alert('Браузер не поддерживает запись аудио.');
+    return;
+  }
+
+  try {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    audioContext = new AudioContextClass();
+    await audioContext.resume();
+
+    const micStream = await navigator.mediaDevices.getUserMedia({
+      audio: {
+        echoCancellation: false,
+        noiseSuppression: false,
+        autoGainControl: false
+      }
+    });
+
+    recordDestination = audioContext.createMediaStreamDestination();
+
+    beatSource = audioContext.createMediaElementSource(beatPlayer);
+    micSource = audioContext.createMediaStreamSource(micStream);
+    analyser = audioContext.createAnalyser();
+    analyser.fftSize = 2048;
+
+    beatSource.connect(recordDestination);
+    beatSource.connect(audioContext.destination);
+
+    micSource.connect(analyser);
+    micSource.connect(recordDestination);
+
+    chunks = [];
+    voiceHistory = [];
+
+    const types = [
+      'audio/mp4',
+      'audio/webm;codecs=opus',
+      'audio/webm'
+    ];
+
+    const mime = types.find(type => MediaRecorder.isTypeSupported(type));
+    mediaRecorder = mime
+      ? new MediaRecorder(recordDestination.stream, {mimeType:mime})
+      : new MediaRecorder(recordDestination.stream);
+
+    mediaRecorder.ondataavailable = event => {
+      if (event.data && event.data.size) chunks.push(event.data);
+    };
+
+    mediaRecorder.onstop = async () => {
+      const blob = new Blob(chunks, {
+        type: mediaRecorder.mimeType || 'audio/webm'
+      });
+
+      const extension = blob.type.includes('mp4') ? 'm4a' : 'webm';
+      const name = 'JUNKDOIT_' + new Date().toISOString().replace(/[:.]/g,'-') + '.' + extension;
+
+      try {
+        await saveAudio(blob, name, blob.type);
+        $('studioStatus').textContent = 'Микс сохранён в готовые треки.';
+        renderTracks();
+      } catch {
+        $('studioStatus').textContent = 'Не удалось сохранить запись.';
+      }
+
+      micStream.getTracks().forEach(track => track.stop());
+      if (voiceAnimation) cancelAnimationFrame(voiceAnimation);
+      $('micStatus').textContent = 'Ожидание записи';
+      drawEmpty(voiceCanvas, '#6ee7a0');
+
+      if (audioContext && audioContext.state !== 'closed') {
+        await audioContext.close();
+      }
+    };
+
+    beatPlayer.currentTime = 0;
+    await beatPlayer.play();
+
+    mediaRecorder.start(250);
+    drawVoice();
+
+    $('startRecord').disabled = true;
+    $('stopRecord').disabled = false;
+    $('micStatus').textContent = 'Идёт запись';
+    $('studioStatus').innerHTML = '<span class="record-dot"></span> Запись микса идёт...';
+
+  } catch (error) {
+    alert('Не удалось начать запись: ' + error.message);
+    beatPlayer.pause();
+    if (mediaRecorder && mediaRecorder.state === 'recording') {
+      mediaRecorder.stop();
+    }
+    $('startRecord').disabled = false;
+    $('stopRecord').disabled = true;
+  }
+}
+
+function stopRecording() {
+  if (mediaRecorder && mediaRecorder.state === 'recording') {
+    mediaRecorder.stop();
+  }
+
+  beatPlayer.pause();
+  $('startRecord').disabled = false;
+  $('stopRecord').disabled = true;
+  $('studioStatus').textContent = 'Обработка и сохранение микса...';
+}
+
+$('startRecord').onclick = startRecording;
+$('stopRecord').onclick = stopRecording;
+
+beatPlayer.addEventListener('ended', () => {
+  if (mediaRecorder && mediaRecorder.state === 'recording') {
+    stopRecording();
+  }
 });
 </script>
 </body>
