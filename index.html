@@ -14,7 +14,7 @@
 <style>
 :root {
   --bg:#090710;
-  --panel:#14111e;
+  --panel:#15121f;
   --panel2:#1d1929;
   --purple:#ad7aff;
   --purple2:#803df0;
@@ -22,6 +22,7 @@
   --muted:#898397;
   --green:#6ee7a0;
   --border:#30283e;
+  --ease:cubic-bezier(.2,.8,.2,1);
 }
 * {
   box-sizing:border-box;
@@ -44,6 +45,23 @@ body {
   -webkit-text-size-adjust:100%;
   overscroll-behavior-y:none;
 }
+body:before {
+  content:"";
+  position:fixed;
+  z-index:-1;
+  width:600px;
+  height:600px;
+  top:-300px;
+  left:50%;
+  transform:translateX(-50%);
+  background:radial-gradient(circle,rgba(117,57,204,.16),transparent 68%);
+  animation:bgGlow 9s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+@keyframes bgGlow {
+  from {opacity:.45;transform:translateX(-55%) scale(.85)}
+  to {opacity:1;transform:translateX(-45%) scale(1.15)}
+}
 button,input,textarea,select {
   font:inherit;
   font-size:16px;
@@ -52,44 +70,44 @@ button {cursor:pointer}
 .app {
   max-width:900px;
   margin:auto;
-  padding:15px 16px calc(120px + env(safe-area-inset-bottom));
+  padding:15px 16px calc(125px + env(safe-area-inset-bottom));
 }
 
-/* ШАПКА И ЛОГОТИП */
+/* ЛОГОТИП */
 header {
   text-align:center;
-  padding:34px 0 30px;
+  padding:36px 0 30px;
   position:relative;
   overflow:hidden;
 }
 .logo {
-  font-size:clamp(54px,13vw,88px);
+  font-size:clamp(58px,14vw,92px);
   font-weight:1000;
   letter-spacing:-5px;
   line-height:1;
   margin:0;
-  animation:logoAppear 1s cubic-bezier(.2,.8,.2,1) both;
+  animation:logoEnter 1s var(--ease) both;
   text-shadow:0 0 35px rgba(173,122,255,.25);
 }
 .logo span {
   color:var(--purple);
   display:inline-block;
-  animation:purplePulse 3s ease-in-out infinite;
+  animation:logoPulse 3s ease-in-out infinite;
 }
 .slogan {
-  color:#a49bb4;
+  color:#aaa0ba;
   font-size:10px;
   letter-spacing:5px;
-  margin-top:13px;
-  animation:fadeUp 1s .3s both;
+  margin-top:15px;
+  animation:fadeUp .8s .25s both;
 }
 .equalizer {
-  height:31px;
+  height:32px;
   display:flex;
   justify-content:center;
   align-items:center;
   gap:4px;
-  margin-top:20px;
+  margin-top:19px;
 }
 .equalizer i {
   display:block;
@@ -97,61 +115,132 @@ header {
   height:8px;
   border-radius:8px;
   background:var(--purple);
-  box-shadow:0 0 10px rgba(173,122,255,.5);
+  box-shadow:0 0 12px rgba(173,122,255,.6);
   animation:eq .65s infinite alternate ease-in-out;
 }
 .equalizer i:nth-child(2n){animation-delay:.2s}
 .equalizer i:nth-child(3n){animation-delay:.4s}
 .equalizer i:nth-child(4n){animation-delay:.1s}
-@keyframes eq {to{height:28px}}
-@keyframes logoAppear {
-  from {opacity:0;transform:translateY(25px) scale(.92);filter:blur(8px)}
+@keyframes eq {to{height:29px}}
+@keyframes logoEnter {
+  from {opacity:0;transform:translateY(25px) scale(.9);filter:blur(10px)}
   to {opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
 }
-@keyframes purplePulse {
+@keyframes logoPulse {
   0%,100% {text-shadow:0 0 10px rgba(173,122,255,.2)}
-  50% {text-shadow:0 0 28px rgba(173,122,255,.75)}
+  50% {text-shadow:0 0 32px rgba(173,122,255,.8)}
 }
 @keyframes fadeUp {
   from {opacity:0;transform:translateY(12px)}
   to {opacity:1;transform:translateY(0)}
 }
-@keyframes screenIn {
-  from {opacity:0;transform:translateY(12px)}
-  to {opacity:1;transform:translateY(0)}
+@keyframes screenEnter {
+  from {opacity:0;transform:translateY(15px) scale(.99);filter:blur(3px)}
+  to {opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
 }
 
-/* ЭКРАНЫ */
+/* ЭКРАНЫ И КАРТОЧКИ */
 .section {display:none}
 .section.active {
   display:block;
-  animation:screenIn .3s ease both;
+  animation:screenEnter .35s var(--ease) both;
 }
 .panel {
-  background:linear-gradient(145deg,#171321,#110f19);
+  background:linear-gradient(145deg,rgba(25,21,35,.98),rgba(17,15,25,.98));
   border:1px solid var(--border);
   border-radius:20px;
   padding:17px;
   margin-bottom:15px;
-  box-shadow:0 8px 30px rgba(0,0,0,.15);
+  box-shadow:0 9px 30px rgba(0,0,0,.18);
+  transition:border-color .25s,transform .25s,box-shadow .25s;
+}
+.panel:focus-within {
+  border-color:rgba(173,122,255,.45);
+  box-shadow:0 10px 35px rgba(117,57,204,.1);
 }
 h2 {font-size:21px;margin:0 0 15px}
 h3 {font-size:14px;margin:0 0 12px}
 .small {font-size:12px;color:var(--muted)}
-.row {display:flex;gap:9px;align-items:center}
+.row {display:flex;gap:10px;align-items:center}
 .row > * {min-width:0}
 .row input {flex:1}
 .spacer {height:12px}
+
+/* ЕДИНЫЙ СТИЛЬ КНОПОК */
+button {
+  min-height:44px;
+  border-radius:12px;
+  font-weight:650;
+  transition:
+    transform .2s var(--ease),
+    background .2s,
+    border-color .2s,
+    box-shadow .2s,
+    filter .2s;
+}
+button:active {
+  transform:scale(.95);
+  filter:brightness(1.2);
+}
+button:focus-visible {
+  outline:2px solid var(--purple);
+  outline-offset:3px;
+}
+button.primary {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(110deg,#a76cff,#7438df,#9857f4);
+  background-size:200% 100%;
+  color:white;
+  border:1px solid rgba(255,255,255,.12);
+  padding:0 17px;
+  min-height:46px;
+  box-shadow:0 5px 20px rgba(128,61,240,.2);
+  animation:buttonShimmer 5s ease infinite;
+}
+@keyframes buttonShimmer {
+  0%,100% {background-position:0% 50%}
+  50% {background-position:100% 50%}
+}
+button.primary:active {
+  box-shadow:0 0 25px rgba(173,122,255,.5);
+}
+button.secondary {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(145deg,#211c2e,#191623);
+  color:var(--text);
+  border:1px solid #393147;
+  padding:0 14px;
+  min-height:44px;
+}
+button.secondary:active {
+  border-color:var(--purple);
+}
+button.danger {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:#ff9292;
+  background:#28171d;
+  border:1px solid #49232c;
+  padding:0 13px;
+  min-height:42px;
+}
+button:disabled {opacity:.4;cursor:default}
 
 /* ПОЛЯ */
 input,textarea {
   width:100%;
   color:var(--text);
-  background:var(--panel2);
+  background:linear-gradient(145deg,#211c2e,#191623);
   border:1px solid var(--border);
   border-radius:12px;
   padding:14px;
   outline:none;
+  transition:border-color .2s,box-shadow .2s;
 }
 input:focus,textarea:focus {
   border-color:var(--purple);
@@ -162,46 +251,29 @@ textarea {
   resize:vertical;
   line-height:1.6;
 }
-button.primary {
-  background:linear-gradient(135deg,#a36aff,#7135dd);
-  color:white;
-  border:0;
-  border-radius:12px;
-  padding:13px 17px;
-  font-weight:750;
-  box-shadow:0 5px 18px rgba(128,61,240,.2);
-  transition:transform .2s,filter .2s;
-}
-button.primary:active {transform:scale(.96);filter:brightness(1.2)}
-button.secondary {
-  background:var(--panel2);
-  color:var(--text);
-  border:1px solid var(--border);
-  border-radius:11px;
-  padding:11px 14px;
-}
-button.danger {
-  color:#ff8585;
-  background:#28171d;
-  border:1px solid #49232c;
-  border-radius:10px;
-  padding:9px 12px;
-}
-button:disabled {opacity:.4;cursor:default}
 
 /* ТЕКСТОВЫЙ РЕДАКТОР */
 .toolbar {
-  display:flex;
-  gap:7px;
-  flex-wrap:wrap;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
   margin:12px 0;
 }
 .toolbar button,.toolbar select {
+  width:100%;
+  min-width:0;
+  min-height:43px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   background:var(--panel2);
   color:white;
   border:1px solid var(--border);
-  border-radius:9px;
-  padding:9px 11px;
+  border-radius:10px;
+  padding:7px;
+}
+.toolbar select {
+  grid-column:span 2;
 }
 #noteBody {
   min-height:280px;
@@ -223,14 +295,25 @@ button:disabled {opacity:.4;cursor:default}
   align-items:center;
   justify-content:space-between;
   gap:10px;
-  padding:13px;
+  padding:12px;
   background:var(--panel2);
   border:1px solid var(--border);
-  border-radius:12px;
+  border-radius:13px;
   margin-top:9px;
+  min-height:62px;
+  transition:transform .2s,border-color .2s,background .2s;
+  animation:itemEnter .3s var(--ease) both;
+}
+.note-item:active,.beat-item:active,.track-item:active {
+  transform:scale(.985);
+  border-color:var(--purple);
+}
+@keyframes itemEnter {
+  from {opacity:0;transform:translateY(8px)}
+  to {opacity:1;transform:translateY(0)}
 }
 .note-item {cursor:pointer}
-.note-item.selected {border-color:var(--purple)}
+.note-item.selected {border-color:var(--purple);background:#241b35}
 .item-info {min-width:0;flex:1}
 .item-info strong {display:block;font-size:13px}
 .item-info small {
@@ -244,15 +327,19 @@ button:disabled {opacity:.4;cursor:default}
 
 /* СТУДИЯ */
 .file-label {
-  display:block;
-  padding:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:50px;
+  padding:12px;
   border:1px dashed var(--purple);
   color:#d5baff;
   border-radius:13px;
-  text-align:center;
   cursor:pointer;
-  background:#1b1428;
+  background:linear-gradient(120deg,#1b1428,#251936);
+  transition:background .2s,transform .2s;
 }
+.file-label:active {transform:scale(.98)}
 input[type=file] {
   position:absolute;
   width:1px;
@@ -278,22 +365,25 @@ canvas {width:100%;height:75px;display:block}
 .purple {color:var(--purple)}
 .green {color:var(--green)}
 .studio-controls {
-  display:flex;
-  gap:9px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
   margin-top:15px;
 }
-.studio-controls button {flex:1}
+.studio-controls button {width:100%;min-height:48px}
 .status {color:var(--muted);font-size:12px;margin-top:12px}
 .record-dot {
   display:inline-block;
-  width:8px;
-  height:8px;
+  width:9px;
+  height:9px;
   background:#ff5252;
   border-radius:50%;
   margin-right:6px;
-  animation:blink .8s infinite alternate;
+  animation:recordPulse .7s infinite alternate;
 }
-@keyframes blink {to{opacity:.2;transform:scale(.7)}}
+@keyframes recordPulse {
+  to {opacity:.3;transform:scale(.7);box-shadow:0 0 12px #ff5252}
+}
 
 /* ИНСТРУМЕНТЫ */
 .tool-grid {
@@ -302,15 +392,23 @@ canvas {width:100%;height:75px;display:block}
   gap:10px;
 }
 .tool-button {
-  background:var(--panel2);
+  width:100%;
+  min-height:58px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:linear-gradient(145deg,#241e33,#191623);
   color:var(--text);
   border:1px solid var(--border);
   border-radius:13px;
-  padding:17px 10px;
-  min-height:68px;
+  padding:10px;
   font-weight:650;
 }
-.tool-button:active {border-color:var(--purple);background:#292039}
+.tool-button:active {
+  border-color:var(--purple);
+  box-shadow:0 0 18px rgba(173,122,255,.15);
+}
 
 /* НИЖНЕЕ МЕНЮ */
 .bottom-nav {
@@ -319,40 +417,46 @@ canvas {width:100%;height:75px;display:block}
   left:0;
   right:0;
   z-index:999;
-  display:flex;
-  justify-content:space-around;
-  padding:11px 5px calc(11px + env(safe-area-inset-bottom));
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:4px;
+  padding:9px 8px calc(10px + env(safe-area-inset-bottom));
   background:rgba(15,13,23,.94);
   border-top:1px solid #30283e;
   backdrop-filter:blur(24px);
   -webkit-backdrop-filter:blur(24px);
+  box-shadow:0 -10px 35px rgba(0,0,0,.2);
 }
 .bottom-tab {
-  flex:1;
-  border:0;
+  width:100%;
+  min-width:0;
+  min-height:55px;
+  border:1px solid transparent;
   background:transparent;
   color:#898397;
   font-size:10px;
-  font-weight:600;
+  font-weight:650;
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:5px;
-  padding:3px 1px;
+  gap:4px;
+  padding:4px 1px;
   touch-action:manipulation;
-  transition:color .2s,transform .2s;
 }
 .bottom-tab span {
   font-size:22px;
-  line-height:1.2;
+  line-height:1.1;
+  transition:transform .25s var(--ease),filter .25s;
 }
 .bottom-tab.active {
-  color:var(--purple);
-  transform:translateY(-2px);
+  color:#d2b5ff;
+  background:rgba(139,76,230,.12);
+  border-color:rgba(173,122,255,.18);
 }
 .bottom-tab.active span {
-  filter:drop-shadow(0 0 8px rgba(173,122,255,.7));
+  transform:translateY(-2px) scale(1.13);
+  filter:drop-shadow(0 0 8px rgba(173,122,255,.75));
 }
 footer {
   text-align:center;
@@ -363,9 +467,17 @@ footer {
 }
 @media(max-width:500px) {
   .app {padding-left:13px;padding-right:13px}
-  header {padding-top:35px}
+  header {padding-top:36px}
   .logo {letter-spacing:-4px}
   .panel {padding:14px}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
 }
 </style>
 </head>
@@ -383,7 +495,6 @@ footer {
   </div>
 </header>
 
-<!-- ТЕКСТЫ -->
 <section class="section active" id="texts">
   <div class="panel">
     <div class="row">
@@ -410,9 +521,7 @@ footer {
         <option value="6">Заголовок</option>
       </select>
     </div>
-
     <div id="noteBody" contenteditable="true"></div>
-
     <div class="row" style="margin-top:13px">
       <button class="primary" id="saveNote">Сохранить</button>
       <button class="danger" id="deleteNote">Удалить</button>
@@ -421,21 +530,15 @@ footer {
   </div>
 </section>
 
-<!-- СТУДИЯ -->
 <section class="section" id="studio">
   <div class="panel">
     <h2>Домашняя студия</h2>
     <p class="small">Бит и голос записываются вместе в один готовый микс.</p>
 
-    <label class="file-label" for="beatFile">
-      ＋ Выбрать бит из файлов
-    </label>
-    <input type="file" id="beatFile"
-      accept="audio/*,.mp3,.wav,.m4a,.aac,.caf">
+    <label class="file-label" for="beatFile">＋ Выбрать бит из файлов</label>
+    <input type="file" id="beatFile" accept="audio/*,.mp3,.wav,.m4a,.aac,.caf">
 
-    <div id="beatName" class="small" style="margin-top:12px">
-      Бит не загружен
-    </div>
+    <div id="beatName" class="small" style="margin-top:12px">Бит не загружен</div>
     <audio id="beatPlayer" controls></audio>
 
     <div class="wave-wrap">
@@ -458,21 +561,15 @@ footer {
       <button class="primary" id="startRecord">● Записать микс</button>
       <button class="secondary" id="stopRecord" disabled>■ Стоп</button>
     </div>
-
-    <div class="status" id="studioStatus">
-      Подключи наушники для записи без эха.
-    </div>
+    <div class="status" id="studioStatus">Подключи наушники для записи без эха.</div>
   </div>
 
   <div class="panel">
     <h3>Готовые треки</h3>
-    <div id="tracksList">
-      <div class="small">Здесь будут твои записанные треки.</div>
-    </div>
+    <div id="tracksList"><div class="small">Здесь будут твои записанные треки.</div></div>
   </div>
 </section>
 
-<!-- БИТЫ -->
 <section class="section" id="beats">
   <div class="panel">
     <h2>Моя коллекция битов</h2>
@@ -488,7 +585,6 @@ footer {
   </div>
 </section>
 
-<!-- ИНСТРУМЕНТЫ -->
 <section class="section" id="tools">
   <div class="panel">
     <h2>Инструменты</h2>
@@ -523,20 +619,11 @@ footer {
 <footer>JUNK RECORDS</footer>
 </div>
 
-<!-- НИЖНЯЯ ПАНЕЛЬ -->
 <nav class="bottom-nav">
-  <button class="bottom-tab active" data-tab="texts">
-    <span>▤</span>Тексты
-  </button>
-  <button class="bottom-tab" data-tab="studio">
-    <span>♫</span>Студия
-  </button>
-  <button class="bottom-tab" data-tab="beats">
-    <span>◉</span>Биты
-  </button>
-  <button class="bottom-tab" data-tab="tools">
-    <span>⌘</span>Инструменты
-  </button>
+  <button class="bottom-tab active" data-tab="texts"><span>▤</span>Тексты</button>
+  <button class="bottom-tab" data-tab="studio"><span>♫</span>Студия</button>
+  <button class="bottom-tab" data-tab="beats"><span>◉</span>Биты</button>
+  <button class="bottom-tab" data-tab="tools"><span>⌘</span>Инструменты</button>
 </nav>
 
 <script>
@@ -545,13 +632,8 @@ const $ = id => document.getElementById(id);
 /* НАВИГАЦИЯ */
 document.querySelectorAll('.bottom-tab').forEach(button => {
   button.addEventListener('click', () => {
-    document.querySelectorAll('.bottom-tab').forEach(b =>
-      b.classList.remove('active')
-    );
-    document.querySelectorAll('.section').forEach(s =>
-      s.classList.remove('active')
-    );
-
+    document.querySelectorAll('.bottom-tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
     button.classList.add('active');
     $(button.dataset.tab).classList.add('active');
     window.scrollTo({top:0,behavior:'smooth'});
@@ -564,46 +646,34 @@ let currentNote = null;
 let saveTimer;
 
 function saveNotesData() {
-  localStorage.setItem('junkdoit_notes', JSON.stringify(notes));
+  localStorage.setItem('junkdoit_notes',JSON.stringify(notes));
 }
-
 function renderNotes() {
   const query = $('searchNotes').value.toLowerCase();
   $('notesList').innerHTML = '';
-
-  notes.filter(n =>
-    (n.title + ' ' + n.body).toLowerCase().includes(query)
-  ).forEach(note => {
+  notes.filter(n => (n.title+' '+n.body).toLowerCase().includes(query)).forEach(note => {
     const item = document.createElement('div');
-    item.className = 'note-item' +
-      (note.id === currentNote ? ' selected' : '');
-
+    item.className = 'note-item'+(note.id===currentNote?' selected':'');
     const info = document.createElement('div');
     info.className = 'item-info';
-
     const title = document.createElement('strong');
     title.textContent = note.title || 'Без названия';
-
     const preview = document.createElement('small');
     preview.textContent = note.body.replace(/<[^>]*>/g,' ').slice(0,90);
-
     info.append(title,preview);
     item.append(info);
     item.addEventListener('click',() => openNote(note.id));
     $('notesList').append(item);
   });
 }
-
 function openNote(id) {
-  const note = notes.find(n => n.id === id);
+  const note = notes.find(n => n.id===id);
   if (!note) return;
-
   currentNote = id;
   $('noteTitle').value = note.title;
   $('noteBody').innerHTML = note.body;
   renderNotes();
 }
-
 function createNote() {
   const note = {id:Date.now(),title:'',body:''};
   notes.unshift(note);
@@ -614,91 +684,69 @@ function createNote() {
   renderNotes();
   $('noteTitle').focus();
 }
-
 function saveCurrentNote() {
-  if (currentNote === null) return;
-
-  const note = notes.find(n => n.id === currentNote);
+  if (currentNote===null) return;
+  const note = notes.find(n => n.id===currentNote);
   if (!note) return;
-
   note.title = $('noteTitle').value;
   note.body = $('noteBody').innerHTML;
   note.updated = Date.now();
-
   saveNotesData();
   renderNotes();
   $('saveStatus').textContent = 'Сохранено';
 }
-
 function scheduleSave() {
   $('saveStatus').textContent = 'Сохранение...';
   clearTimeout(saveTimer);
   saveTimer = setTimeout(saveCurrentNote,500);
 }
-
 $('newNote').onclick = createNote;
 $('saveNote').onclick = saveCurrentNote;
 $('searchNotes').oninput = renderNotes;
 $('noteTitle').oninput = scheduleSave;
 $('noteBody').oninput = scheduleSave;
-
 $('deleteNote').onclick = () => {
-  if (currentNote === null) return;
+  if (currentNote===null) return;
   if (!confirm('Удалить этот текст?')) return;
-
-  notes = notes.filter(n => n.id !== currentNote);
+  notes = notes.filter(n => n.id!==currentNote);
   currentNote = null;
   $('noteTitle').value = '';
   $('noteBody').innerHTML = '';
   saveNotesData();
   renderNotes();
 };
-
 function formatText(command,value=null) {
   $('noteBody').focus();
   document.execCommand(command,false,value);
   scheduleSave();
 }
-
-function setFontSize(size) {
-  formatText('fontSize',size);
-}
-
+function setFontSize(size) {formatText('fontSize',size)}
 function useTool(command,value=null) {
   document.querySelector('.bottom-tab[data-tab="texts"]').click();
   setTimeout(() => formatText(command,value),100);
 }
-
 renderNotes();
 if (notes.length) openNote(notes[0].id);
 else createNote();
 
 /* БИТЫ */
 let beats = JSON.parse(localStorage.getItem('junkdoit_beats') || '[]');
-
 function renderBeats() {
   $('beatsList').innerHTML = '';
-
   beats.forEach((beat,index) => {
     const item = document.createElement('div');
     item.className = 'beat-item';
-
     const info = document.createElement('div');
     info.className = 'item-info';
-
     const title = document.createElement('strong');
     title.textContent = beat.title;
-
     const meta = document.createElement('small');
     meta.textContent = beat.bpm ? beat.bpm+' BPM' : beat.url;
-
     info.append(title,meta);
-
     const open = document.createElement('button');
     open.className = 'secondary';
     open.textContent = 'Открыть';
     open.onclick = () => window.open(beat.url,'_blank','noopener');
-
     const remove = document.createElement('button');
     remove.className = 'danger';
     remove.textContent = '×';
@@ -707,22 +755,18 @@ function renderBeats() {
       localStorage.setItem('junkdoit_beats',JSON.stringify(beats));
       renderBeats();
     };
-
     item.append(info,open,remove);
     $('beatsList').append(item);
   });
 }
-
 $('addBeat').onclick = () => {
   const title = $('beatTitle').value.trim();
   const url = $('beatUrl').value.trim();
   const bpm = $('beatBpm').value.trim();
-
   if (!title || !url) {
     alert('Укажи название и ссылку на бит.');
     return;
   }
-
   try {
     const parsed = new URL(url);
     if (!['http:','https:'].includes(parsed.protocol)) throw new Error();
@@ -730,89 +774,66 @@ $('addBeat').onclick = () => {
     alert('Проверь ссылку на бит.');
     return;
   }
-
   beats.unshift({title,url,bpm});
   localStorage.setItem('junkdoit_beats',JSON.stringify(beats));
-
   $('beatTitle').value = '';
   $('beatUrl').value = '';
   $('beatBpm').value = '';
   renderBeats();
 };
-
 renderBeats();
 
 /* БАЗА АУДИО */
 let db = null;
-
 const dbRequest = indexedDB.open('JUNKDOIT_AUDIO',1);
-
 dbRequest.onupgradeneeded = event => {
   const database = event.target.result;
   if (!database.objectStoreNames.contains('recordings')) {
     database.createObjectStore('recordings',{keyPath:'id'});
   }
 };
-
 dbRequest.onsuccess = event => {
   db = event.target.result;
   renderTracks();
 };
-
 dbRequest.onerror = () => {
   $('studioStatus').textContent = 'Не удалось открыть хранилище аудио.';
 };
-
 function saveAudio(blob,name) {
   return new Promise((resolve,reject) => {
     const tx = db.transaction('recordings','readwrite');
     tx.objectStore('recordings').put({
-      id:Date.now(),
-      name,
-      blob,
-      date:new Date().toLocaleString('ru-RU')
+      id:Date.now(),name,blob,date:new Date().toLocaleString('ru-RU')
     });
     tx.oncomplete = resolve;
     tx.onerror = () => reject(tx.error);
   });
 }
-
 function getTracks() {
   return new Promise((resolve,reject) => {
-    const request = db.transaction('recordings','readonly')
-      .objectStore('recordings').getAll();
+    const request = db.transaction('recordings','readonly').objectStore('recordings').getAll();
     request.onsuccess = () => resolve(request.result || []);
     request.onerror = () => reject(request.error);
   });
 }
-
 async function renderTracks() {
   if (!db) return;
-
   const tracks = await getTracks();
   $('tracksList').innerHTML = '';
-
   if (!tracks.length) {
-    $('tracksList').innerHTML =
-      '<div class="small">Пока нет записанных треков.</div>';
+    $('tracksList').innerHTML = '<div class="small">Пока нет записанных треков.</div>';
     return;
   }
-
   tracks.sort((a,b) => b.id-a.id).forEach(track => {
     const item = document.createElement('div');
     item.className = 'track-item';
-
     const info = document.createElement('div');
     info.className = 'item-info';
-
     const title = document.createElement('strong');
     title.textContent = track.name;
-
     const date = document.createElement('small');
     date.textContent = track.date;
-
     info.append(title,date);
-
     const play = document.createElement('button');
     play.className = 'secondary';
     play.textContent = 'Слушать';
@@ -822,7 +843,6 @@ async function renderTracks() {
       audio.play();
       audio.onended = () => URL.revokeObjectURL(url);
     };
-
     const download = document.createElement('button');
     download.className = 'secondary';
     download.textContent = '↓';
@@ -834,7 +854,6 @@ async function renderTracks() {
       a.click();
       setTimeout(() => URL.revokeObjectURL(url),2000);
     };
-
     const remove = document.createElement('button');
     remove.className = 'danger';
     remove.textContent = '×';
@@ -844,7 +863,6 @@ async function renderTracks() {
       tx.objectStore('recordings').delete(track.id);
       tx.oncomplete = renderTracks;
     };
-
     item.append(info,play,download,remove);
     $('tracksList').append(item);
   });
@@ -876,13 +894,11 @@ function drawEmpty(canvas,color) {
   ctx.lineTo(canvas.width,canvas.height/2);
   ctx.stroke();
 }
-
 drawEmpty(beatCanvas,'#ad7aff');
 drawEmpty(voiceCanvas,'#6ee7a0');
 
 function drawBeatWave(file) {
   const reader = new FileReader();
-
   reader.onload = async () => {
     let context;
     try {
@@ -894,12 +910,10 @@ function drawBeatWave(file) {
       const width = beatCanvas.width;
       const height = beatCanvas.height;
       const step = Math.ceil(data.length/width);
-
       ctx.clearRect(0,0,width,height);
       ctx.strokeStyle = '#ad7aff';
       ctx.lineWidth = 2;
       ctx.beginPath();
-
       for (let x=0;x<width;x++) {
         let max = 0;
         for (let j=0;j<step;j++) {
@@ -914,30 +928,24 @@ function drawBeatWave(file) {
     } catch(error) {
       drawEmpty(beatCanvas,'#ad7aff');
     } finally {
-      if (context && context.state !== 'closed') await context.close();
+      if (context && context.state!=='closed') await context.close();
     }
   };
-
   reader.readAsArrayBuffer(file);
 }
-
 $('beatFile').addEventListener('change',event => {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
-
   const allowed = /\.(mp3|wav|m4a|aac|caf)$/i.test(file.name);
   if (!allowed && !file.type.startsWith('audio/')) {
     alert('Выбери аудиофайл MP3, WAV или M4A.');
     event.target.value = '';
     return;
   }
-
   if (beatObjectURL) URL.revokeObjectURL(beatObjectURL);
   beatObjectURL = URL.createObjectURL(file);
-
   beatPlayer.src = beatObjectURL;
   beatPlayer.load();
-
   $('beatName').textContent = 'Загружен: '+file.name;
   $('studioStatus').textContent = 'Бит готов к записи.';
   drawBeatWave(file);
@@ -945,26 +953,21 @@ $('beatFile').addEventListener('change',event => {
 
 function drawVoice() {
   if (!analyser) return;
-
   const data = new Uint8Array(analyser.fftSize);
   analyser.getByteTimeDomainData(data);
-
   const ctx = voiceCanvas.getContext('2d');
   const width = voiceCanvas.width;
   const height = voiceCanvas.height;
-
   ctx.clearRect(0,0,width,height);
   ctx.strokeStyle = '#6ee7a0';
   ctx.lineWidth = 2;
   ctx.beginPath();
-
   for (let i=0;i<data.length;i++) {
     const x = i/(data.length-1)*width;
     const y = data[i]/255*height;
     if (i===0) ctx.moveTo(x,y);
     else ctx.lineTo(x,y);
   }
-
   ctx.stroke();
   voiceAnimation = requestAnimationFrame(drawVoice);
 }
@@ -974,12 +977,10 @@ async function startRecording() {
     alert('Сначала загрузи бит.');
     return;
   }
-
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
     alert('Микрофон недоступен. Открой сайт через HTTPS.');
     return;
   }
-
   if (!window.MediaRecorder) {
     alert('Браузер не поддерживает запись аудио.');
     return;
@@ -987,12 +988,10 @@ async function startRecording() {
 
   try {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-
-    if (!audioContext || audioContext.state === 'closed') {
+    if (!audioContext || audioContext.state==='closed') {
       audioContext = new AudioContextClass();
       beatSource = null;
     }
-
     await audioContext.resume();
 
     micStream = await navigator.mediaDevices.getUserMedia({
@@ -1009,26 +1008,17 @@ async function startRecording() {
       beatSource = audioContext.createMediaElementSource(beatPlayer);
       beatSource.connect(audioContext.destination);
     }
-
     beatSource.connect(recordDestination);
 
     micSource = audioContext.createMediaStreamSource(micStream);
     analyser = audioContext.createAnalyser();
     analyser.fftSize = 2048;
-
     micSource.connect(analyser);
     micSource.connect(recordDestination);
 
     chunks = [];
-
-    const types = [
-      'audio/mp4',
-      'audio/webm;codecs=opus',
-      'audio/webm'
-    ];
-
+    const types = ['audio/mp4','audio/webm;codecs=opus','audio/webm'];
     const mime = types.find(type => MediaRecorder.isTypeSupported(type));
-
     mediaRecorder = mime
       ? new MediaRecorder(recordDestination.stream,{mimeType:mime})
       : new MediaRecorder(recordDestination.stream);
@@ -1038,13 +1028,9 @@ async function startRecording() {
     };
 
     mediaRecorder.onstop = async () => {
-      const blob = new Blob(chunks,{
-        type:mediaRecorder.mimeType || 'audio/webm'
-      });
-
+      const blob = new Blob(chunks,{type:mediaRecorder.mimeType || 'audio/webm'});
       const extension = blob.type.includes('mp4') ? 'm4a' : 'webm';
-      const name = 'JUNKDOIT_'+
-        new Date().toISOString().replace(/[:.]/g,'-')+'.'+extension;
+      const name = 'JUNKDOIT_'+new Date().toISOString().replace(/[:.]/g,'-')+'.'+extension;
 
       try {
         await saveAudio(blob,name);
@@ -1058,21 +1044,17 @@ async function startRecording() {
         micStream.getTracks().forEach(track => track.stop());
         micStream = null;
       }
-
       if (micSource) {
         micSource.disconnect();
         micSource = null;
       }
-
       if (analyser) {
         analyser.disconnect();
         analyser = null;
       }
-
       if (beatSource && recordDestination) {
         beatSource.disconnect(recordDestination);
       }
-
       if (voiceAnimation) cancelAnimationFrame(voiceAnimation);
       $('micStatus').textContent = 'Ожидание записи';
       drawEmpty(voiceCanvas,'#6ee7a0');
@@ -1080,38 +1062,33 @@ async function startRecording() {
 
     beatPlayer.currentTime = 0;
     await beatPlayer.play();
-
     mediaRecorder.start(250);
     drawVoice();
 
     $('startRecord').disabled = true;
     $('stopRecord').disabled = false;
     $('micStatus').textContent = 'Идёт запись';
-    $('studioStatus').innerHTML =
-      '<span class="record-dot"></span> Запись микса идёт...';
+    $('studioStatus').innerHTML = '<span class="record-dot"></span> Запись микса идёт...';
 
   } catch(error) {
     alert('Не удалось начать запись: '+error.message);
     beatPlayer.pause();
-
-    if (mediaRecorder && mediaRecorder.state === 'recording') {
+    if (mediaRecorder && mediaRecorder.state==='recording') {
       mediaRecorder.stop();
     } else {
       if (micStream) micStream.getTracks().forEach(t => t.stop());
       if (micSource) micSource.disconnect();
       if (beatSource && recordDestination) beatSource.disconnect(recordDestination);
     }
-
     $('startRecord').disabled = false;
     $('stopRecord').disabled = true;
   }
 }
 
 function stopRecording() {
-  if (mediaRecorder && mediaRecorder.state === 'recording') {
+  if (mediaRecorder && mediaRecorder.state==='recording') {
     mediaRecorder.stop();
   }
-
   beatPlayer.pause();
   $('startRecord').disabled = false;
   $('stopRecord').disabled = true;
@@ -1120,11 +1097,8 @@ function stopRecording() {
 
 $('startRecord').onclick = startRecording;
 $('stopRecord').onclick = stopRecording;
-
 beatPlayer.addEventListener('ended',() => {
-  if (mediaRecorder && mediaRecorder.state === 'recording') {
-    stopRecording();
-  }
+  if (mediaRecorder && mediaRecorder.state==='recording') stopRecording();
 });
 </script>
 </body>
