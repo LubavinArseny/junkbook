@@ -3,263 +3,349 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="JUNKBOOK">
-<title>JUNKBOOK</title>
-
+<title>JUNKDOIT</title>
 <style>
+:root{--bg:#090909;--panel:#141414;--line:#292929;--muted:#858585;--white:#f4f4f4;--accent:#d7ff35}
 *{box-sizing:border-box}
-body{
- margin:0;background:#090909;color:#f2f2f2;
- font-family:Arial,sans-serif;
-}
-header{
- padding:25px 20px 18px;border-bottom:1px solid #252525;
- display:flex;justify-content:space-between;align-items:center;
-}
-.logo{font-size:27px;font-weight:900;letter-spacing:-1.5px}
-.logo span{color:#777}
-.sub{font-size:9px;color:#777;letter-spacing:3px;margin-top:5px}
-main{max-width:760px;margin:auto;padding:20px}
-button{
- background:#eee;color:#111;border:0;border-radius:7px;
- padding:12px 16px;font-weight:bold;cursor:pointer;
-}
-button.dark{background:#222;color:white}
-button.danger{background:#321818;color:#ff9999}
-input,textarea,select{
- width:100%;background:#151515;color:white;
- border:1px solid #303030;border-radius:7px;
- padding:13px;font:inherit;outline:none;
-}
-input:focus,textarea:focus{border-color:#888}
-textarea{resize:vertical;min-height:180px;line-height:1.6}
-.section{margin:20px 0}
-.label{
- color:#888;font-size:10px;letter-spacing:2px;
- margin-bottom:9px;display:block;font-weight:bold;
-}
-.topline{display:flex;justify-content:space-between;align-items:center}
-.note{
- border:1px solid #292929;background:#121212;
- border-radius:9px;padding:15px;margin-top:12px;
- cursor:pointer;
-}
-.note h3{margin:0 0 7px;font-size:16px}
-.note p{margin:0;color:#888;font-size:12px}
-.actions{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:1000px;margin:auto;padding:24px 20px 60px}
+header{padding:24px 0 30px;border-bottom:1px solid var(--line)}
+.logo{font-size:clamp(38px,9vw,66px);font-weight:1000;letter-spacing:-4px;line-height:1}
+.tagline{font-size:11px;letter-spacing:3px;color:var(--accent);margin-top:12px;font-weight:bold}
+.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.status{font-size:10px;color:var(--muted);letter-spacing:2px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:18px 0}
+nav button{background:transparent;color:var(--muted);border:1px solid var(--line);padding:11px 15px;font-size:11px;font-weight:bold;letter-spacing:1px;white-space:nowrap}
+nav button.active{background:var(--accent);color:#090909;border-color:var(--accent)}
+h2{font-size:25px;letter-spacing:-1px;margin:18px 0 6px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:22px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.primary{background:var(--accent);color:#090909;border:0;padding:13px 18px;font-size:11px;font-weight:900;letter-spacing:1px}
+.secondary{background:var(--panel);color:var(--white);border:1px solid var(--line);padding:12px 15px;font-size:11px}
+input,textarea,select{width:100%;background:#101010;color:var(--white);border:1px solid var(--line);padding:14px;outline:none;border-radius:0}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+textarea{min-height:180px;resize:vertical;line-height:1.6}
+.field{margin:13px 0}
+.field label{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.item{background:var(--panel);border:1px solid var(--line);padding:17px;min-width:0}
+.item h3{margin:0 0 10px;font-size:17px;overflow-wrap:anywhere}
+.item p{font-size:13px;color:#aaa;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-height:100px;overflow:hidden}
+.meta{font-size:10px;color:var(--accent);letter-spacing:1px;margin-bottom:10px}
+.actions{display:flex;gap:8px;margin-top:14px}
+.actions button{background:transparent;border:1px solid var(--line);color:#bbb;padding:8px 10px;font-size:10px}
+.empty{border:1px dashed #333;padding:35px 20px;text-align:center;color:var(--muted);font-size:13px}
 .hidden{display:none!important}
-.muted{color:#777;font-size:12px}
-.tabs{display:flex;gap:8px;margin:12px 0}
-.tabs button{flex:1}
-.tabs button.active{background:#eee;color:#111}
-footer{text-align:center;color:#555;font-size:10px;padding:35px}
-#editor{padding-top:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.stat{background:var(--panel);padding:16px;border:1px solid var(--line)}
+.stat strong{font-size:25px;display:block}
+.stat span{font-size:9px;color:var(--muted);letter-spacing:1px}
+.formbox{background:var(--panel);border:1px solid var(--line);padding:18px;margin:18px 0}
+footer{border-top:1px solid var(--line);margin-top:50px;padding-top:20px;color:#555;font-size:10px;letter-spacing:2px}
+@media(max-width:500px){.app{padding:15px 14px 40px}.stats{gap:6px}.stat{padding:12px}.stat strong{font-size:21px}}
 </style>
 </head>
-
 <body>
+<div class="app">
 <header>
- <div>
-  <div class="logo">JUNK<span>BOOK</span></div>
-  <div class="sub">YOUR WORDS. YOUR WORLD.</div>
+ <div class="topline">
+  <div class="status">INDEPENDENT HIP-HOP WORKSPACE</div>
+  <div class="status">VOL. 001</div>
  </div>
- <button onclick="newNote()">+ NEW</button>
+ <div class="logo">JUNKDOIT<span style="color:var(--accent)">.</span></div>
+ <div class="tagline">WRITE DIRTY. SOUND CLEAN.</div>
 </header>
 
+<nav id="nav">
+ <button class="active" data-page="home">HOME</button>
+ <button data-page="tracks">TRACKS</button>
+ <button data-page="rhymes">RHYMES</button>
+ <button data-page="beats">BEATNOT</button>
+ <button data-page="voice">VOICE</button>
+</nav>
+
 <main>
- <div id="home">
-  <div class="section">
-   <div class="topline">
-    <h2>Мои тексты</h2>
-    <span class="muted" id="count">0 записей</span>
-   </div>
-   <input id="search" placeholder="Поиск по текстам..." oninput="render()">
-  </div>
+<section id="home">
+ <h2>YOUR CREATIVE SPACE.</h2>
+ <div class="sub">Все твои идеи. Все твои тексты. В одном месте.</div>
+ <div class="stats">
+  <div class="stat"><strong id="trackCount">0</strong><span>TRACKS</span></div>
+  <div class="stat"><strong id="rhymeCount">0</strong><span>RHYMES</span></div>
+  <div class="stat"><strong id="beatCount">0</strong><span>BEATS</span></div>
+ </div>
+ <div class="toolbar">
+  <button class="primary" onclick="newTrack()">+ NEW TRACK</button>
+  <button class="secondary" onclick="newRhyme()">+ NEW RHYME</button>
+ </div>
+ <div class="sub">RECENT WORK</div>
+ <div id="recent" class="grid"></div>
+</section>
 
-  <div id="notes"></div>
-  <div id="empty" class="muted hidden" style="text-align:center;padding:45px 0">
-   Здесь пока пусто.<br><br>
-   Создай свой первый текст.
+<section id="tracks" class="hidden">
+ <h2>TRACKS.</h2>
+ <div class="sub">Треки, альбомы, фристайлы и черновики.</div>
+ <div class="toolbar">
+  <button class="primary" onclick="newTrack()">+ NEW TRACK</button>
+  <input id="trackSearch" placeholder="Поиск..." oninput="renderTracks()" style="max-width:230px">
+ </div>
+ <div id="trackList" class="grid"></div>
+</section>
+
+<section id="rhymes" class="hidden">
+ <h2>RHYMES.</h2>
+ <div class="sub">Рифмы, панчи, отдельные строки и идеи.</div>
+ <div class="toolbar"><button class="primary" onclick="newRhyme()">+ SAVE RHYME</button></div>
+ <div id="rhymeList" class="grid"></div>
+</section>
+
+<section id="beats" class="hidden">
+ <h2>BEATNOT.</h2>
+ <div class="sub">Биты, BPM, тональность и заметки.</div>
+ <div class="toolbar"><button class="primary" onclick="newBeat()">+ ADD BEAT</button></div>
+ <div id="beatList" class="grid"></div>
+</section>
+
+<section id="voice" class="hidden">
+ <h2>VOICE.</h2>
+ <div class="sub">Записывай фристайлы и голосовые идеи прямо здесь.</div>
+ <div class="formbox">
+  <div class="meta">VOICE RECORDER</div>
+  <div id="recordStatus" class="sub">Готов к записи.</div>
+  <div class="toolbar">
+   <button class="primary" id="recordButton" onclick="toggleRecording()">● RECORD</button>
+   <button class="secondary" id="stopButton" onclick="stopRecording()" disabled>STOP</button>
+  </div>
+  <div id="recordings"></div>
+  <div class="sub" style="margin-top:15px">Запись требует разрешения на использование микрофона. На опубликованном HTTPS-сайте функция работает в поддерживаемом браузере.</div>
+ </div>
+</section>
+
+<section id="editor" class="hidden">
+ <h2 id="editorTitle">NEW TRACK.</h2>
+ <div class="sub">Твоя работа — твои правила.</div>
+ <div class="formbox">
+  <div class="field"><label>TITLE</label><input id="editTitle" placeholder="Название"></div>
+  <div class="field" id="typeField"><label>TYPE</label>
+   <select id="editType"><option>Трек</option><option>Идея</option><option>Фристайл</option><option>Черновик</option></select>
+  </div>
+  <div class="field" id="albumField"><label>ALBUM / PROJECT</label><input id="editAlbum" placeholder="Название альбома (необязательно)"></div>
+  <div class="field" id="contentField"><label>LYRICS / NOTES</label><textarea id="editContent" placeholder="Пиши здесь..."></textarea></div>
+  <div class="field hidden" id="bpmField"><label>BPM</label><input id="editBpm" type="number" placeholder="Например, 92"></div>
+  <div class="field hidden" id="keyField"><label>KEY / ТОНАЛЬНОСТЬ</label><input id="editKey" placeholder="Например, Am"></div>
+  <div class="field hidden" id="urlField"><label>BEAT LINK</label><input id="editUrl" placeholder="Ссылка на бит"></div>
+  <div class="toolbar">
+   <button class="primary" onclick="saveEditor()">SAVE</button>
+   <button class="secondary" onclick="goBack()">CANCEL</button>
   </div>
  </div>
-
- <div id="editor" class="hidden">
-  <div class="section">
-   <span class="label">НАЗВАНИЕ ТРЕКА</span>
-   <input id="title" placeholder="Например: No Sleep">
-  </div>
-
-  <div class="section">
-   <span class="label">ТИП ТЕКСТА</span>
-   <select id="type">
-    <option>Трек</option>
-    <option>Идея</option>
-    <option>Фристайл</option>
-    <option>Черновик</option>
-   </select>
-  </div>
-
-  <div class="section">
-   <span class="label">ТЕКСТ</span>
-   <div class="tabs">
-    <button class="active" onclick="setPart('verse',this)">Куплет</button>
-    <button class="dark" onclick="setPart('chorus',this)">Припев</button>
-    <button class="dark" onclick="setPart('ideas',this)">Идеи</button>
-   </div>
-   <textarea id="content" placeholder="Начни писать свои строки..."></textarea>
-  </div>
-
-  <div class="muted" id="saveStatus">Сохранение автоматически</div>
-
-  <div class="actions">
-   <button onclick="saveNote()">СОХРАНИТЬ</button>
-   <button class="dark" onclick="goHome()">НАЗАД</button>
-   <button class="danger" id="deleteBtn" onclick="deleteNote()">УДАЛИТЬ</button>
-  </div>
- </div>
+</section>
 </main>
 
-<footer>JUNKBOOK © 2026 — INDEPENDENT WORDS</footer>
+<footer>JUNKDOIT © WRITE DIRTY. SOUND CLEAN.</footer>
+</div>
 
 <script>
-let notes = JSON.parse(localStorage.getItem('junkbook_notes') || '[]');
-let currentId = null;
-let currentPart = 'verse';
-let parts = {};
+const STORAGE_KEY = "junkdoit_data";
+const LEGACY_KEY = "junkbook_notes";
+let data = {tracks:[],rhymes:[],beats:[],recordings:[]};
+let currentPage = "home";
+let editing = null;
+let editorKind = "track";
+let recorder = null;
+let audioChunks = [];
 
-function persist(){
- localStorage.setItem('junkbook_notes',JSON.stringify(notes));
- document.getElementById('saveStatus').textContent='Сохранено автоматически ✓';
+function safeParse(value){
+ try{return JSON.parse(value)}catch(e){return null}
 }
-
-function render(){
- const query=document.getElementById('search').value.toLowerCase();
- const list=document.getElementById('notes');
- list.innerHTML='';
- const filtered=notes.filter(n=>
-  (n.title+n.type+Object.values(n.parts).join(' ')).toLowerCase().includes(query)
- );
- document.getElementById('count').textContent=notes.length+' записей';
- document.getElementById('empty').classList.toggle('hidden',filtered.length>0);
- filtered.forEach(n=>{
-  const card=document.createElement('div');
-  card.className='note';
-  const heading=document.createElement('h3');
-  heading.textContent=n.title||'Без названия';
-  const description=document.createElement('p');
-  description.textContent=n.type+' · '+new Date(n.updated).toLocaleDateString('ru-RU');
-  card.append(heading,description);
-  card.onclick=()=>openNote(n.id);
-  list.appendChild(card);
- });
+function makeId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function normalizeOldNotes(raw){
+ if(!raw)return [];
+ let list = Array.isArray(raw) ? raw :
+  Array.isArray(raw.notes) ? raw.notes :
+  Array.isArray(raw.tracks) ? raw.tracks :
+  Array.isArray(raw.items) ? raw.items : [];
+ return list.map(n=>({
+  id:n.id || makeId(),
+  title:n.title || n.name || "Без названия",
+  type:n.type || n.category || "Трек",
+  album:n.album || "",
+  content:n.content || n.text || n.body || n.lyrics || "",
+  created:n.created || n.date || new Date().toISOString(),
+  updated:n.updated || n.created || new Date().toISOString()
+ }));
 }
-
-function newNote(){
- currentId=null;
- parts={verse:'',chorus:'',ideas:''};
- document.getElementById('title').value='';
- document.getElementById('type').value='Трек';
- document.getElementById('deleteBtn').classList.add('hidden');
- setPart('verse');
- showEditor();
-}
-
-function openNote(id){
- const n=notes.find(x=>x.id===id);
- if(!n)return;
- currentId=id;
- parts={...n.parts};
- document.getElementById('title').value=n.title;
- document.getElementById('type').value=n.type;
- document.getElementById('deleteBtn').classList.remove('hidden');
- setPart('verse');
- showEditor();
-}
-
-function showEditor(){
- document.getElementById('home').classList.add('hidden');
- document.getElementById('editor').classList.remove('hidden');
-}
-
-function setPart(part,btn){
- currentPart=part;
- document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
- if(btn)btn.classList.add('active');
- else document.querySelectorAll('.tabs button')[0].classList.add('active');
- document.getElementById('content').value=parts[part]||'';
- document.getElementById('content').placeholder=
-  part==='verse'?'Пиши куплет здесь...':
-  part==='chorus'?'Пиши припев здесь...':'Записывай идеи и панчи...';
-}
-
-function saveNote(){
- parts[currentPart]=document.getElementById('content').value;
- const title=document.getElementById('title').value.trim()||'Без названия';
- const type=document.getElementById('type').value;
- const now=Date.now();
- if(currentId){
-  const n=notes.find(x=>x.id===currentId);
-  n.title=title;n.type=type;n.parts={...parts};n.updated=now;
+function loadData(){
+ const saved=safeParse(localStorage.getItem(STORAGE_KEY));
+ if(saved && typeof saved==="object"){
+  data={...data,...saved};
  }else{
-  currentId=String(now);
-  notes.unshift({id:currentId,title,type,parts:{...parts},updated:now});
- }
- persist();
- document.getElementById('deleteBtn').classList.remove('hidden');
-}
-
-function deleteNote(){
- if(!currentId)return;
- if(!confirm('Удалить этот текст?'))return;
- notes=notes.filter(n=>n.id!==currentId);
- persist();
- goHome();
-}
-
-function goHome(){
- saveCurrentPart();
- document.getElementById('editor').classList.add('hidden');
- document.getElementById('home').classList.remove('hidden');
- render();
-}
-
-function saveCurrentPart(){
- if(document.getElementById('editor').classList.contains('hidden'))return;
- parts[currentPart]=document.getElementById('content').value;
- if(currentId){
-  const n=notes.find(x=>x.id===currentId);
-  if(n){
-   n.title=document.getElementById('title').value.trim()||'Без названия';
-   n.type=document.getElementById('type').value;
-   n.parts={...parts};
-   n.updated=Date.now();
-   persist();
+  const old=safeParse(localStorage.getItem(LEGACY_KEY));
+  data.tracks=normalizeOldNotes(old);
+  if(data.tracks.length){
+   localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
   }
  }
+ ["tracks","rhymes","beats","recordings"].forEach(k=>{if(!Array.isArray(data[k]))data[k]=[]});
 }
-
-document.getElementById('content').addEventListener('input',()=>{
- parts[currentPart]=document.getElementById('content').value;
- if(currentId){
-  const n=notes.find(x=>x.id===currentId);
-  if(n){
-   n.parts={...parts};
-   n.title=document.getElementById('title').value.trim()||'Без названия';
-   n.type=document.getElementById('type').value;
-   n.updated=Date.now();
-   persist();
-  }
- }
+function persist(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+  updateStats();
+ }catch(e){alert("Не удалось сохранить данные. Возможно, память браузера заполнена.");}
+}
+function updateStats(){
+ document.getElementById("trackCount").textContent=data.tracks.length;
+ document.getElementById("rhymeCount").textContent=data.rhymes.length;
+ document.getElementById("beatCount").textContent=data.beats.length;
+}
+function escapeHTML(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function showPage(page){
+ currentPage=page;
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(page).classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ if(page==="home")renderHome();
+ if(page==="tracks")renderTracks();
+ if(page==="rhymes")renderRhymes();
+ if(page==="beats")renderBeats();
+ if(page==="voice")renderRecordings();
+}
+document.getElementById("nav").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-page]");
+ if(b)showPage(b.dataset.page);
 });
-
-document.getElementById('title').addEventListener('input',saveCurrentPart);
-document.getElementById('type').addEventListener('change',saveCurrentPart);
-
-render();
+function card(item,kind){
+ const text=item.content||item.text||item.url||"";
+ return `<article class="item">
+  <div class="meta">${escapeHTML(item.type||kind.toUpperCase())}</div>
+  <h3>${escapeHTML(item.title)}</h3>
+  <p>${escapeHTML(text)}</p>
+  <div class="actions">
+   <button onclick="editItem('${kind}','${item.id}')">OPEN / EDIT</button>
+   <button onclick="deleteItem('${kind}','${item.id}')">DELETE</button>
+  </div></article>`;
+}
+function renderHome(){
+ updateStats();
+ const recent=[...data.tracks].sort((a,b)=>(b.updated||"").localeCompare(a.updated||"")).slice(0,4);
+ document.getElementById("recent").innerHTML=recent.length?recent.map(x=>card(x,"track")).join(""):'<div class="empty">Пока пусто. Создай свой первый трек.</div>';
+}
+function renderTracks(){
+ const q=(document.getElementById("trackSearch").value||"").toLowerCase();
+ const list=data.tracks.filter(x=>(x.title+" "+x.content+" "+x.album).toLowerCase().includes(q));
+ document.getElementById("trackList").innerHTML=list.length?list.map(x=>card(x,"track")).join(""):'<div class="empty">Треков пока нет.</div>';
+}
+function renderRhymes(){
+ document.getElementById("rhymeList").innerHTML=data.rhymes.length?data.rhymes.map(x=>card(x,"rhyme")).join(""):'<div class="empty">Сохраняй сюда рифмы и панчи.</div>';
+}
+function renderBeats(){
+ document.getElementById("beatList").innerHTML=data.beats.length?data.beats.map(x=>`<article class="item">
+ <div class="meta">BEAT / ${escapeHTML(x.bpm||"—")} BPM / ${escapeHTML(x.key||"—")}</div>
+ <h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.content||"")}</p>
+ ${x.url?`<p><a style="color:var(--accent)" href="${escapeHTML(x.url)}" target="_blank" rel="noopener">OPEN BEAT LINK ↗</a></p>`:""}
+ <div class="actions"><button onclick="editItem('beat','${x.id}')">EDIT</button><button onclick="deleteItem('beat','${x.id}')">DELETE</button></div>
+ </article>`).join(""):'<div class="empty">Добавь первый бит.</div>';
+}
+function clearEditor(){
+ ["editTitle","editAlbum","editContent","editBpm","editKey","editUrl"].forEach(id=>document.getElementById(id).value="");
+}
+function openEditor(kind,item){
+ editorKind=kind;editing=item?item.id:null;clearEditor();
+ document.getElementById("typeField").classList.toggle("hidden",kind!=="track");
+ document.getElementById("albumField").classList.toggle("hidden",kind!=="track");
+ document.getElementById("contentField").classList.toggle("hidden",kind==="beat");
+ ["bpmField","keyField","urlField"].forEach(id=>document.getElementById(id).classList.toggle("hidden",kind!=="beat"));
+ document.getElementById("editorTitle").textContent=editing?"EDIT.":kind==="track"?"NEW TRACK.":kind==="rhyme"?"NEW RHYME.":"NEW BEAT.";
+ if(item){
+  document.getElementById("editTitle").value=item.title||"";
+  document.getElementById("editAlbum").value=item.album||"";
+  document.getElementById("editContent").value=item.content||"";
+  document.getElementById("editType").value=item.type||"Трек";
+  document.getElementById("editBpm").value=item.bpm||"";
+  document.getElementById("editKey").value=item.key||"";
+  document.getElementById("editUrl").value=item.url||"";
+ }
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById("editor").classList.remove("hidden");
+}
+function newTrack(){openEditor("track")}
+function newRhyme(){openEditor("rhyme")}
+function newBeat(){openEditor("beat")}
+function editItem(kind,id){
+ const key=kind==="track"?"tracks":kind==="rhyme"?"rhymes":"beats";
+ const item=data[key].find(x=>x.id===id);
+ if(item)openEditor(kind,item);
+}
+function saveEditor(){
+ const title=document.getElementById("editTitle").value.trim();
+ if(!title){alert("Добавь название.");return}
+ const key=editorKind==="track"?"tracks":editorKind==="rhyme"?"rhymes":"beats";
+ const old=editing?data[key].find(x=>x.id===editing):null;
+ const item={
+  ...(old||{}),id:editing||makeId(),title,
+  content:editorKind==="beat"?"":document.getElementById("editContent").value,
+  updated:new Date().toISOString(),created:old?.created||new Date().toISOString()
+ };
+ if(editorKind==="track"){item.type=document.getElementById("editType").value;item.album=document.getElementById("editAlbum").value.trim()}
+ if(editorKind==="beat"){
+  item.bpm=document.getElementById("editBpm").value;
+  item.key=document.getElementById("editKey").value.trim();
+  item.url=document.getElementById("editUrl").value.trim();
+  item.content=document.getElementById("editContent").value;
+ }
+ if(editorKind==="rhyme")item.type="Рифма / панч";
+ if(old)data[key]=data[key].map(x=>x.id===editing?item:x);else data[key].unshift(item);
+ persist();showPage(key==="tracks"?"tracks":key==="rhymes"?"rhymes":"beats");
+}
+function goBack(){showPage(currentPage==="editor"?"home":currentPage)}
+function deleteItem(kind,id){
+ if(!confirm("Удалить эту запись?"))return;
+ const key=kind==="track"?"tracks":kind==="rhyme"?"rhymes":"beats";
+ data[key]=data[key].filter(x=>x.id!==id);persist();
+ if(currentPage==="home")renderHome();else if(kind==="track")renderTracks();else if(kind==="rhyme")renderRhymes();else renderBeats();
+}
+async function toggleRecording(){
+ if(recorder&&recorder.state==="recording"){stopRecording();return}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){
+  alert("Запись не поддерживается этим браузером. Открой сайт по HTTPS в актуальном браузере.");return;
+ }
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  audioChunks=[];
+  recorder=new MediaRecorder(stream);
+  recorder.ondataavailable=e=>{if(e.data.size)audioChunks.push(e.data)};
+  recorder.onstop=()=>{
+   const blob=new Blob(audioChunks,{type:recorder.mimeType||"audio/webm"});
+   const url=URL.createObjectURL(blob);
+   const name="Freestyle "+new Date().toLocaleString();
+   data.recordings.unshift({id:makeId(),name,url,blob});
+   stream.getTracks().forEach(t=>t.stop());
+   document.getElementById("recordStatus").textContent="Запись готова.";
+   document.getElementById("recordButton").disabled=false;
+   document.getElementById("stopButton").disabled=true;
+   renderRecordings();
+  };
+  recorder.start();
+  document.getElementById("recordStatus").textContent="● Идёт запись...";
+  document.getElementById("recordButton").disabled=true;
+  document.getElementById("stopButton").disabled=false;
+ }catch(e){alert("Нет доступа к микрофону. Разреши его в настройках браузера.");}
+}
+function stopRecording(){if(recorder&&recorder.state==="recording")recorder.stop()}
+function renderRecordings(){
+ const el=document.getElementById("recordings");
+ el.innerHTML=data.recordings.length?data.recordings.map(r=>`<div class="item" style="margin:10px 0"><div class="meta">VOICE NOTE</div><p>${escapeHTML(r.name)}</p><audio controls src="${r.url}" style="width:100%"></audio></div>`).join(""):'<div class="empty">Записей пока нет.</div>';
+}
+loadData();
+updateStats();
+renderHome();
 </script>
 </body>
 </html>
