@@ -7,17 +7,18 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#09090d">
-<title>JUNKDOIT</title>
 <link rel="apple-touch-icon" href="icon.png">
+<title>JUNKDOIT</title>
+
 <style>
 :root {
-  color-scheme: dark;
+  color-scheme:dark;
   --bg:#09090d;
   --panel:#121218;
-  --panel2:#191920;
-  --purple:#a56bff;
-  --muted:#85838f;
+  --panel2:#1b1a23;
   --line:#292832;
+  --purple:#a56bff;
+  --muted:#898692;
 }
 * {box-sizing:border-box}
 body {
@@ -25,151 +26,168 @@ body {
   background:var(--bg);
   color:#f5f3fa;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  min-height:100vh;
 }
 button,input,textarea {font:inherit}
 button {cursor:pointer}
 .app {
   max-width:1100px;
-  margin:auto;
   min-height:100vh;
-  padding:28px 24px;
+  margin:auto;
+  padding:24px;
 }
 header {
   display:flex;
   align-items:center;
   justify-content:space-between;
-  margin-bottom:30px;
+  margin-bottom:25px;
 }
 .logo {
-  font-size:23px;
+  font-size:25px;
   font-weight:950;
   letter-spacing:-1.5px;
 }
 .logo span {color:var(--purple)}
 .subtitle {
   color:var(--muted);
-  font-size:12px;
+  font-size:10px;
   letter-spacing:2px;
-  margin-top:5px;
+  margin-top:4px;
 }
-.header-actions {display:flex;gap:10px}
-.btn {
+.nav {
+  display:flex;
+  gap:7px;
+  background:var(--panel);
   border:1px solid var(--line);
+  padding:5px;
+  border-radius:14px;
+}
+.nav button {
+  background:transparent;
+  color:var(--muted);
+  border:0;
+  border-radius:10px;
+  padding:11px 17px;
+}
+.nav button.active {
+  background:#302442;
+  color:#fff;
+}
+.btn {
   background:var(--panel2);
-  color:white;
+  border:1px solid var(--line);
+  color:#fff;
   padding:11px 15px;
   border-radius:12px;
 }
 .btn.primary {
   background:var(--purple);
-  color:#10091a;
+  color:#12091e;
   border-color:var(--purple);
   font-weight:750;
 }
-.btn:hover {filter:brightness(1.13)}
+.btn.danger {color:#ff8585}
+.btn:disabled {opacity:.4;cursor:not-allowed}
+.page {display:none}
+.page.active {display:block}
 .layout {
   display:grid;
-  grid-template-columns:320px 1fr;
-  gap:20px;
-  min-height:calc(100vh - 130px);
+  grid-template-columns:310px 1fr;
+  gap:16px;
+  min-height:650px;
 }
-.sidebar,.editor {
+.panel {
   background:var(--panel);
   border:1px solid var(--line);
-  border-radius:20px;
+  border-radius:19px;
+  padding:18px;
 }
-.sidebar {padding:18px}
-.sidebar-top {
+.side-head {
   display:flex;
   align-items:center;
   justify-content:space-between;
-  margin-bottom:16px;
+  margin-bottom:15px;
 }
-h2 {font-size:20px;margin:0}
-.count {color:var(--muted);font-size:12px}
-.search {
+h2 {font-size:21px;margin:0}
+.muted {color:var(--muted)}
+.search,.field {
   width:100%;
-  border:1px solid var(--line);
   background:#0b0b10;
+  border:1px solid var(--line);
   border-radius:12px;
   padding:13px;
   color:white;
   outline:none;
-  margin-bottom:15px;
 }
-.search:focus,.title-input:focus,.body-input:focus {
+.search {margin-bottom:13px}
+.search:focus,.field:focus,.title-input:focus,.body-input:focus {
   border-color:var(--purple);
 }
-.notes-list {
+.items {
   display:flex;
   flex-direction:column;
   gap:7px;
-  max-height:65vh;
+  max-height:68vh;
   overflow:auto;
 }
-.note-item {
+.item {
   padding:14px;
   border-radius:13px;
-  cursor:pointer;
   border:1px solid transparent;
-  background:transparent;
+  cursor:pointer;
 }
-.note-item:hover {background:#1b1a23}
-.note-item.active {
-  background:#252033;
+.item:hover {background:#1b1a23}
+.item.active {
+  background:#292036;
   border-color:#49366c;
 }
-.note-title {
+.item-title {
   font-weight:700;
   font-size:14px;
   overflow:hidden;
-  text-overflow:ellipsis;
   white-space:nowrap;
+  text-overflow:ellipsis;
 }
-.note-preview {
+.item-preview {
   color:var(--muted);
   font-size:12px;
   margin-top:6px;
   overflow:hidden;
-  text-overflow:ellipsis;
   white-space:nowrap;
+  text-overflow:ellipsis;
 }
-.note-date {font-size:10px;color:#777481;margin-top:8px}
-.empty-list {
+.item-date {font-size:10px;color:#777481;margin-top:8px}
+.empty {
   color:var(--muted);
   text-align:center;
   padding:35px 10px;
   font-size:13px;
 }
 .editor {
-  padding:26px;
+  min-height:650px;
   display:flex;
   flex-direction:column;
-  min-height:600px;
 }
 .editor-top {
   display:flex;
-  align-items:center;
   justify-content:space-between;
+  align-items:center;
   gap:10px;
-  margin-bottom:22px;
+  margin-bottom:20px;
 }
-.status {color:var(--muted);font-size:12px}
 .title-input {
   width:100%;
   border:0;
+  border-bottom:1px solid var(--line);
   outline:0;
   background:transparent;
   color:white;
-  font-size:30px;
+  font-size:29px;
   font-weight:750;
-  letter-spacing:-1px;
-  padding:8px 0 15px;
+  padding:10px 0 17px;
 }
 .body-input {
-  width:100%;
   flex:1;
+  width:100%;
   min-height:420px;
   resize:none;
   border:0;
@@ -178,236 +196,512 @@ h2 {font-size:20px;margin:0}
   color:#e7e4ed;
   font-size:17px;
   line-height:1.75;
-  padding:5px 0;
+  padding:17px 0;
 }
-.body-input::placeholder,.title-input::placeholder {
-  color:#65616e;
-}
+.body-input::placeholder,.title-input::placeholder {color:#65616e}
 .footer {
   display:flex;
   justify-content:space-between;
+  border-top:1px solid var(--line);
+  padding-top:14px;
   color:var(--muted);
   font-size:11px;
-  padding-top:15px;
-  border-top:1px solid var(--line);
 }
 .welcome {
   margin:auto;
   text-align:center;
   color:var(--muted);
+  line-height:1.7;
 }
-.welcome .symbol {
-  font-size:45px;
+.symbol {font-size:45px;color:var(--purple)}
+.welcome h2 {color:white;margin:10px 0}
+.section-title {font-size:25px;font-weight:800;margin:8px 0}
+.section-sub {color:var(--muted);margin:7px 0 24px}
+.voice-box {
+  max-width:650px;
+  margin:35px auto;
+  text-align:center;
+  padding:35px 22px;
+}
+.mic {
+  width:105px;height:105px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  margin:25px auto;
+  background:#261b36;
+  border:1px solid #553b7c;
+  font-size:39px;
   color:var(--purple);
-  margin-bottom:15px;
 }
-.welcome h2 {color:white;margin-bottom:10px}
+.mic.recording {
+  animation:pulse 1.4s infinite;
+  background:#49202e;
+  color:#ff8585;
+}
+@keyframes pulse {
+  50% {box-shadow:0 0 0 15px #ff85851a}
+}
+.timer {font-size:29px;font-weight:750;font-variant-numeric:tabular-nums}
+.voice-actions {display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px}
+.recordings {max-width:720px;margin:25px auto}
+.recording-item,.beat-item {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:15px;
+  margin-bottom:9px;
+}
+.recording-item audio {width:100%;max-width:280px}
+.recording-name {font-weight:700;font-size:14px}
+.recording-date {font-size:11px;color:var(--muted);margin-top:5px}
+.beats-wrap {max-width:760px;margin:0 auto}
+.form-card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:20px;
+  margin:22px 0;
+}
+.form-card label {
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  margin:14px 0 7px;
+}
+.beat-link {
+  color:var(--purple);
+  text-decoration:none;
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
 .mobile-back {display:none}
 @media(max-width:700px) {
-  .app {padding:20px 14px calc(20px + env(safe-area-inset-bottom))}
-  header {margin-bottom:20px}
-  .logo {font-size:21px}
-  .header-actions .btn {padding:10px 12px}
+  .app {padding:17px 13px calc(90px + env(safe-area-inset-bottom))}
+  header {align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .logo {font-size:22px}
+  .nav {
+    position:fixed;
+    z-index:10;
+    bottom:calc(10px + env(safe-area-inset-bottom));
+    left:12px;right:12px;
+    justify-content:space-around;
+    box-shadow:0 8px 35px #000b;
+  }
+  .nav button {flex:1;padding:12px 5px;font-size:12px}
   .layout {display:block;min-height:0}
-  .sidebar {padding:15px}
-  .notes-list {max-height:42vh}
-  .editor {display:none;margin-top:12px;min-height:70vh;padding:18px}
+  .panel {padding:15px}
+  .items {max-height:48vh}
+  .editor {display:none;margin-top:10px;min-height:70vh}
   .layout.editing .sidebar {display:none}
   .layout.editing .editor {display:flex}
   .mobile-back {display:inline-flex}
-  .title-input {font-size:26px}
-  .body-input {min-height:45vh;font-size:17px}
+  .title-input {font-size:25px}
+  .body-input {min-height:48vh}
+  .voice-box {padding:25px 12px;margin:15px auto}
+  .recording-item {align-items:flex-start;flex-direction:column}
+  .recording-item audio {max-width:none}
 }
 </style>
 </head>
+
 <body>
 <div class="app">
-  <header>
-    <div>
-      <div class="logo">JUNK<span>DOIT</span></div>
-      <div class="subtitle">WRITE DIRTY. SOUND CLEAN.</div>
-    </div>
-    <div class="header-actions">
-      <button class="btn primary" onclick="createNote()">＋ Новая</button>
-    </div>
-  </header>
+<header>
+  <div>
+    <div class="logo">JUNK<span>DOIT</span></div>
+    <div class="subtitle">WRITE DIRTY. SOUND CLEAN.</div>
+  </div>
+  <nav class="nav">
+    <button class="active" data-page="notes" onclick="showPage('notes',this)">✎ Тексты</button>
+    <button data-page="voice" onclick="showPage('voice',this)">● Диктофон</button>
+    <button data-page="beats" onclick="showPage('beats',this)">♫ Биты</button>
+  </nav>
+</header>
 
-  <main class="layout" id="layout">
-    <aside class="sidebar">
-      <div class="sidebar-top">
+<!-- ТЕКСТЫ -->
+<section class="page active" id="notes">
+  <main class="layout" id="noteLayout">
+    <aside class="panel sidebar">
+      <div class="side-head">
         <h2>Тексты</h2>
-        <span class="count" id="count">0 заметок</span>
+        <span class="muted" id="noteCount">0</span>
       </div>
-      <input class="search" id="search" placeholder="Поиск заметок..." oninput="renderNotes()">
-      <div class="notes-list" id="notesList"></div>
+      <input class="search" id="noteSearch" placeholder="Поиск..." oninput="renderNotes()">
+      <div class="items" id="noteList"></div>
+      <button class="btn primary" style="width:100%;margin-top:15px" onclick="createNote()">＋ Новая заметка</button>
     </aside>
-
-    <section class="editor" id="editor">
+    <section class="panel editor" id="noteEditor">
       <div class="welcome">
         <div class="symbol">✳</div>
         <h2>Твои мысли. Твои тексты.</h2>
-        <p>Создай первую заметку или выбери существующую.</p>
+        <p>Создай заметку и начинай писать.</p>
         <button class="btn primary" onclick="createNote()">＋ Новая заметка</button>
       </div>
     </section>
   </main>
+</section>
+
+<!-- ДИКТОФОН -->
+<section class="page" id="voice">
+  <div class="voice-box panel">
+    <div class="section-title">Диктофон</div>
+    <div class="section-sub">Записывай идеи, флоу и новые строки</div>
+    <div class="mic" id="micIcon">●</div>
+    <div class="timer" id="timer">00:00</div>
+    <div class="voice-actions">
+      <button class="btn primary" id="recordBtn" onclick="startRecording()">● Начать запись</button>
+      <button class="btn" id="stopBtn" onclick="stopRecording()" disabled>■ Стоп</button>
+    </div>
+    <div class="muted" id="recordStatus">Записи сохраняются в этом браузере</div>
+  </div>
+  <div class="recordings">
+    <div class="side-head">
+      <h2>Мои записи</h2>
+      <span class="muted" id="audioCount">0</span>
+    </div>
+    <div id="audioList"></div>
+  </div>
+</section>
+
+<!-- БИТЫ -->
+<section class="page" id="beats">
+  <div class="beats-wrap">
+    <div class="section-title">Мои биты</div>
+    <div class="section-sub">Сохраняй ссылки на инструменталы из интернета</div>
+    <div class="form-card">
+      <h2>＋ Сохранить бит</h2>
+      <label for="beatName">Название бита</label>
+      <input class="field" id="beatName" placeholder="Например: Dark Detroit Type Beat">
+      <label for="beatUrl">Ссылка на страницу с битом</label>
+      <input class="field" id="beatUrl" type="url" placeholder="https://youtube.com/...">
+      <label for="beatBpm">BPM (необязательно)</label>
+      <input class="field" id="beatBpm" type="number" placeholder="140">
+      <button class="btn primary" style="width:100%;margin-top:17px" onclick="saveBeat()">Сохранить бит</button>
+      <div class="muted" id="beatStatus" style="font-size:12px;margin-top:10px"></div>
+    </div>
+    <div class="side-head">
+      <h2>Сохранённые биты</h2>
+      <span class="muted" id="beatCount">0</span>
+    </div>
+    <div id="beatList"></div>
+  </div>
+</section>
 </div>
 
 <script>
-const STORAGE_KEY = "junkbook_notes";
-let notes = [];
-let activeId = null;
-let saveTimer = null;
+/* ХРАНИЛИЩЕ ТЕКСТОВ */
+const NOTE_KEY = "junkbook_notes";
+const BEAT_KEY = "junkdoit_beats";
+let notes = readStore(NOTE_KEY,[]);
+let beats = readStore(BEAT_KEY,[]);
+let activeNote = null;
+let saveTimeout;
 
-try {
-  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-  if (Array.isArray(saved)) notes = saved;
-} catch(e) {
-  notes = [];
+function readStore(key,fallback) {
+  try {
+    const value=JSON.parse(localStorage.getItem(key)||"null");
+    return Array.isArray(value)?value:fallback;
+  } catch(e) {return fallback}
 }
-
-function saveNotes() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
-  document.getElementById("status").textContent = "Сохранено";
-  renderNotes();
+function writeStore(key,value) {
+  localStorage.setItem(key,JSON.stringify(value));
 }
-
-function formatDate(date) {
-  return new Date(date || Date.now()).toLocaleDateString("ru-RU", {
-    day:"numeric", month:"short", year:"numeric"
+function safe(s) {
+  return String(s??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+function dateText(date) {
+  return new Date(date||Date.now()).toLocaleDateString("ru-RU",{
+    day:"numeric",month:"short",year:"numeric"
   });
 }
-
+function showPage(id,button) {
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  if(id==="voice") loadAudioList();
+  if(id==="beats") renderBeats();
+}
 function createNote() {
-  const note = {
-    id:Date.now().toString(),
-    title:"",
-    content:"",
-    updatedAt:new Date().toISOString()
-  };
+  const note={id:Date.now().toString(),title:"",content:"",updatedAt:new Date().toISOString()};
   notes.unshift(note);
-  activeId = note.id;
-  saveNotes();
+  activeNote=note.id;
+  writeStore(NOTE_KEY,notes);
   openNote(note.id);
   document.getElementById("noteTitle").focus();
 }
-
 function renderNotes() {
-  const list = document.getElementById("notesList");
-  const query = document.getElementById("search").value.toLowerCase().trim();
-  const filtered = notes.filter(n =>
-    (n.title || "").toLowerCase().includes(query) ||
-    (n.content || "").toLowerCase().includes(query)
+  const q=document.getElementById("noteSearch").value.toLowerCase().trim();
+  const found=notes.filter(n=>
+    (n.title||"").toLowerCase().includes(q)||
+    (n.content||"").toLowerCase().includes(q)
   );
-  document.getElementById("count").textContent =
-    notes.length + " " + plural(notes.length);
-
-  if (!filtered.length) {
-    list.innerHTML = '<div class="empty-list">Заметок пока нет</div>';
-    return;
-  }
-
-  list.innerHTML = filtered.map(n => `
-    <div class="note-item ${n.id === activeId ? "active" : ""}"
-         onclick="openNote('${n.id}')">
-      <div class="note-title">${escapeHTML(n.title || "Новая заметка")}</div>
-      <div class="note-preview">${escapeHTML((n.content || "").replace(/\n/g," ") || "Пустая заметка")}</div>
-      <div class="note-date">${formatDate(n.updatedAt)}</div>
-    </div>
-  `).join("");
+  document.getElementById("noteCount").textContent=notes.length;
+  document.getElementById("noteList").innerHTML=found.length?found.map(n=>`
+    <div class="item ${n.id===activeNote?"active":""}" onclick="openNote('${safe(n.id)}')">
+      <div class="item-title">${safe(n.title||"Новая заметка")}</div>
+      <div class="item-preview">${safe((n.content||"").replace(/\n/g," ")||"Пустая заметка")}</div>
+      <div class="item-date">${dateText(n.updatedAt)}</div>
+    </div>`).join(""):'<div class="empty">Ничего не найдено</div>';
 }
-
-function plural(n) {
-  const x = n % 10, y = n % 100;
-  if (x === 1 && y !== 11) return "заметка";
-  if (x >= 2 && x <= 4 && (y < 12 || y > 14)) return "заметки";
-  return "заметок";
-}
-
 function openNote(id) {
-  const note = notes.find(n => n.id === id);
-  if (!note) return;
-  activeId = id;
-  document.getElementById("layout").classList.add("editing");
-
-  const editor = document.getElementById("editor");
-  editor.innerHTML = `
+  const n=notes.find(x=>x.id===id);
+  if(!n)return;
+  activeNote=id;
+  document.getElementById("noteLayout").classList.add("editing");
+  document.getElementById("noteEditor").innerHTML=`
     <div class="editor-top">
-      <button class="btn mobile-back" onclick="backToList()">← Назад</button>
-      <span class="status" id="status">Все изменения сохранены</span>
-      <button class="btn" onclick="deleteNote('${id}')">Удалить</button>
+      <button class="btn mobile-back" onclick="backToNotes()">←</button>
+      <span class="muted" id="saveStatus">Сохранено</span>
+      <button class="btn danger" onclick="deleteNote('${safe(id)}')">Удалить</button>
     </div>
-    <input class="title-input" id="noteTitle"
-      placeholder="Название заметки"
-      value="${escapeHTML(note.title || "")}"
-      oninput="updateNote()">
-    <textarea class="body-input" id="noteBody"
-      placeholder="Начни писать..."
-      oninput="updateNote()">${escapeHTML(note.content || "")}</textarea>
+    <input class="title-input" id="noteTitle" placeholder="Название"
+      value="${safe(n.title)}" oninput="updateNote()">
+    <textarea class="body-input" id="noteBody" placeholder="Начни писать..."
+      oninput="updateNote()">${safe(n.content)}</textarea>
     <div class="footer">
       <span id="wordCount">0 слов</span>
-      <span id="updatedDate">${formatDate(note.updatedAt)}</span>
-    </div>
-  `;
-  updateWordCount();
-  renderNotes();
-}
-
-function updateNote() {
-  const note = notes.find(n => n.id === activeId);
-  if (!note) return;
-  note.title = document.getElementById("noteTitle").value;
-  note.content = document.getElementById("noteBody").value;
-  note.updatedAt = new Date().toISOString();
-
-  document.getElementById("status").textContent = "Сохранение...";
-  updateWordCount();
-  clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
-    document.getElementById("status").textContent = "Сохранено";
-    document.getElementById("updatedDate").textContent = formatDate(note.updatedAt);
-    renderNotes();
-  }, 250);
-}
-
-function updateWordCount() {
-  const body = document.getElementById("noteBody");
-  const output = document.getElementById("wordCount");
-  if (!body || !output) return;
-  const text = body.value.trim();
-  const words = text ? text.split(/\s+/).length : 0;
-  output.textContent = words + " слов · " + body.value.length + " символов";
-}
-
-function deleteNote(id) {
-  if (!confirm("Удалить эту заметку?")) return;
-  notes = notes.filter(n => n.id !== id);
-  activeId = null;
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
-  document.getElementById("layout").classList.remove("editing");
-  document.getElementById("editor").innerHTML = `
-    <div class="welcome">
-      <div class="symbol">✳</div>
-      <h2>Твои мысли. Твои тексты.</h2>
-      <p>Выбери заметку или создай новую.</p>
-      <button class="btn primary" onclick="createNote()">＋ Новая заметка</button>
+      <span id="noteDate">${dateText(n.updatedAt)}</span>
     </div>`;
+  updateWordCount();
   renderNotes();
 }
-
-function backToList() {
-  document.getElementById("layout").classList.remove("editing");
+function updateNote() {
+  const n=notes.find(x=>x.id===activeNote);
+  if(!n)return;
+  n.title=document.getElementById("noteTitle").value;
+  n.content=document.getElementById("noteBody").value;
+  n.updatedAt=new Date().toISOString();
+  document.getElementById("saveStatus").textContent="Сохранение...";
+  updateWordCount();
+  clearTimeout(saveTimeout);
+  saveTimeout=setTimeout(()=>{
+    writeStore(NOTE_KEY,notes);
+    document.getElementById("saveStatus").textContent="Сохранено";
+    document.getElementById("noteDate").textContent=dateText(n.updatedAt);
+    renderNotes();
+  },250);
 }
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, c => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;",
-    '"':"&quot;", "'":"&#39;"
-  })[c]);
+function updateWordCount() {
+  const body=document.getElementById("noteBody");
+  if(!body)return;
+  const text=body.value.trim();
+  document.getElementById("wordCount").textContent=
+    (text?text.split(/\s+/).length:0)+" слов · "+body.value.length+" символов";
 }
-
+function deleteNote(id) {
+  if(!confirm("Удалить эту заметку?"))return;
+  notes=notes.filter(n=>n.id!==id);
+  activeNote=null;
+  writeStore(NOTE_KEY,notes);
+  backToNotes();
+  renderNotes();
+}
+function backToNotes() {
+  document.getElementById("noteLayout").classList.remove("editing");
+}
 renderNotes();
+
+/* ДИКТОФОН: ЗАПИСИ В INDEXEDDB */
+const DB_NAME="JUNKDOIT_AUDIO";
+const DB_STORE="recordings";
+let db=null, recorder=null, chunks=[], seconds=0, timerInterval=null;
+
+function openAudioDB() {
+  return new Promise((resolve,reject)=>{
+    const request=indexedDB.open(DB_NAME,1);
+    request.onupgradeneeded=()=>{
+      const database=request.result;
+      if(!database.objectStoreNames.contains(DB_STORE))
+        database.createObjectStore(DB_STORE,{keyPath:"id"});
+    };
+    request.onsuccess=()=>{db=request.result;resolve(db)};
+    request.onerror=()=>reject(request.error);
+  });
+}
+async function audioDB() {
+  if(!db)await openAudioDB();
+  return db;
+}
+async function audioAdd(item) {
+  const database=await audioDB();
+  return new Promise((resolve,reject)=>{
+    const tx=database.transaction(DB_STORE,"readwrite");
+    tx.objectStore(DB_STORE).put(item);
+    tx.oncomplete=resolve;
+    tx.onerror=()=>reject(tx.error);
+  });
+}
+async function audioGetAll() {
+  const database=await audioDB();
+  return new Promise((resolve,reject)=>{
+    const tx=database.transaction(DB_STORE,"readonly");
+    const request=tx.objectStore(DB_STORE).getAll();
+    request.onsuccess=()=>resolve(request.result.sort((a,b)=>b.created-a.created));
+    request.onerror=()=>reject(request.error);
+  });
+}
+async function audioDelete(id) {
+  const database=await audioDB();
+  return new Promise((resolve,reject)=>{
+    const tx=database.transaction(DB_STORE,"readwrite");
+    tx.objectStore(DB_STORE).delete(id);
+    tx.oncomplete=resolve;
+    tx.onerror=()=>reject(tx.error);
+  });
+}
+function showTime(s) {
+  return String(Math.floor(s/60)).padStart(2,"0")+":"+
+         String(s%60).padStart(2,"0");
+}
+async function startRecording() {
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) {
+    alert("Диктофон требует разрешения на микрофон и защищённого соединения HTTPS.");
+    return;
+  }
+  try {
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    chunks=[];
+    const mime=["audio/webm;codecs=opus","audio/mp4","audio/webm"]
+      .find(t=>MediaRecorder.isTypeSupported(t));
+    recorder=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);
+    recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+    recorder.onstop=async()=>{
+      stream.getTracks().forEach(t=>t.stop());
+      const blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});
+      try {
+        await audioAdd({
+          id:Date.now().toString(),
+          name:"Запись "+new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}),
+          created:Date.now(),
+          blob
+        });
+        document.getElementById("recordStatus").textContent="Запись сохранена";
+        loadAudioList();
+      } catch(e) {
+        alert("Не удалось сохранить аудиозапись.");
+      }
+    };
+    recorder.start();
+    seconds=0;
+    document.getElementById("timer").textContent="00:00";
+    document.getElementById("micIcon").classList.add("recording");
+    document.getElementById("recordBtn").disabled=true;
+    document.getElementById("stopBtn").disabled=false;
+    document.getElementById("recordStatus").textContent="Идёт запись...";
+    timerInterval=setInterval(()=>{
+      seconds++;
+      document.getElementById("timer").textContent=showTime(seconds);
+    },1000);
+  } catch(e) {
+    alert("Нет доступа к микрофону. Разреши использование микрофона в браузере.");
+  }
+}
+function stopRecording() {
+  if(recorder&&recorder.state!=="inactive")recorder.stop();
+  clearInterval(timerInterval);
+  document.getElementById("micIcon").classList.remove("recording");
+  document.getElementById("recordBtn").disabled=false;
+  document.getElementById("stopBtn").disabled=true;
+}
+async function loadAudioList() {
+  const list=document.getElementById("audioList");
+  try {
+    const items=await audioGetAll();
+    document.getElementById("audioCount").textContent=items.length;
+    if(!items.length) {
+      list.innerHTML='<div class="empty">Записей пока нет. Нажми «Начать запись».</div>';
+      return;
+    }
+    list.innerHTML="";
+    items.forEach(item=>{
+      const url=URL.createObjectURL(item.blob);
+      const el=document.createElement("div");
+      el.className="recording-item";
+      const info=document.createElement("div");
+      info.innerHTML=`<div class="recording-name">${safe(item.name)}</div>
+        <div class="recording-date">${dateText(item.created)}</div>`;
+      const audio=document.createElement("audio");
+      audio.controls=true;
+      audio.src=url;
+      const del=document.createElement("button");
+      del.className="btn danger";
+      del.textContent="Удалить";
+      del.onclick=async()=>{
+        if(confirm("Удалить эту запись?")) {
+          await audioDelete(item.id);
+          URL.revokeObjectURL(url);
+          loadAudioList();
+        }
+      };
+      el.append(info,audio,del);
+      list.append(el);
+    });
+  } catch(e) {
+    list.innerHTML='<div class="empty">Не удалось открыть хранилище записей.</div>';
+  }
+}
+
+/* БИТЫ */
+function saveBeat() {
+  const name=document.getElementById("beatName").value.trim();
+  let url=document.getElementById("beatUrl").value.trim();
+  const bpm=document.getElementById("beatBpm").value.trim();
+  const status=document.getElementById("beatStatus");
+  if(!name||!url) {
+    status.textContent="Укажи название и ссылку на бит.";
+    return;
+  }
+  try {
+    const parsed=new URL(url);
+    if(!["http:","https:"].includes(parsed.protocol))throw new Error();
+    url=parsed.href;
+  } catch(e) {
+    status.textContent="Вставь правильную ссылку, начинающуюся с https://";
+    return;
+  }
+  beats.unshift({
+    id:Date.now().toString(),
+    name,url,bpm,created:Date.now()
+  });
+  writeStore(BEAT_KEY,beats);
+  document.getElementById("beatName").value="";
+  document.getElementById("beatUrl").value="";
+  document.getElementById("beatBpm").value="";
+  status.textContent="Бит сохранён!";
+  renderBeats();
+}
+function renderBeats() {
+  const list=document.getElementById("beatList");
+  document.getElementById("beatCount").textContent=beats.length;
+  if(!beats.length) {
+    list.innerHTML='<div class="empty">Здесь появятся твои биты</div>';
+    return;
+  }
+  list.innerHTML=beats.map(b=>`
+    <div class="beat-item">
+      <div style="min-width:0">
+        <div class="item-title">${safe(b.name)}</div>
+        <div class="recording-date">${b.bpm?safe(b.bpm)+" BPM · ":""}${dateText(b.created)}</div>
+        <a class="beat-link" href="${safe(b.url)}" target="_blank" rel="noopener noreferrer">Открыть бит ↗</a>
+      </div>
+      <button class="btn danger" onclick="deleteBeat('${safe(b.id)}')">Удалить</button>
+    </div>`).join("");
+}
+function deleteBeat(id) {
+  if(!confirm("Удалить этот бит из списка?"))return;
+  beats=beats.filter(b=>b.id!==id);
+  writeStore(BEAT_KEY,beats);
+  renderBeats();
+}
+renderBeats();
 </script>
 </body>
 </html>
