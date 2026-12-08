@@ -189,7 +189,7 @@ button{color:inherit;cursor:pointer}
 
 const $=id=>document.getElementById(id);
 let audioCtx=null,masterGain,lowFilter,midFilter,highFilter;
-let delayNode,delayFeedback,reverbGain,dryGain;
+let delayNode,delayFeedback,delayWet,reverbGain,dryGain;
 let tracks=[],selectedClip=null,playing=false,recording=false;
 let playStart=0,playOffset=0,raf=0,mediaRecorder=null,micStream=null;
 let recordedChunks=[],monitorOn=false,zoom=80,recordStart=0;
@@ -201,52 +201,96 @@ function uid(){return Math.random().toString(36).slice(2,10)}
 function setStatus(s){$("status").textContent="● "+s}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 
-/* AUDIO ENGINE */
+/* AUDIO ENGINE — FIXED DELAY ROUTING */
 function getAudio(){
  if(!audioCtx){
   audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+
   masterGain=audioCtx.createGain();
+
   lowFilter=audioCtx.createBiquadFilter();
-  lowFilter.type="lowshelf";lowFilter.frequency.value=180;
+  lowFilter.type="lowshelf";
+  lowFilter.frequency.value=180;
+
   midFilter=audioCtx.createBiquadFilter();
-  midFilter.type="peaking";midFilter.frequency.value=1200;midFilter.Q.value=.8;
+  midFilter.type="peaking";
+  midFilter.frequency.value=1200;
+  midFilter.Q.value=.8;
+
   highFilter=audioCtx.createBiquadFilter();
-  highFilter.type="highshelf";highFilter.frequency.value=6000;
+  highFilter.type="highshelf";
+  highFilter.frequency.value=6000;
+
   delayNode=audioCtx.createDelay(1);
   delayNode.delayTime.value=.28;
+
   delayFeedback=audioCtx.createGain();
   delayFeedback.gain.value=0;
+
+  delayWet=audioCtx.createGain();
+  delayWet.gain.value=0;
+
   reverbGain=audioCtx.createGain();
   reverbGain.gain.value=0;
+
   dryGain=audioCtx.createGain();
   dryGain.gain.value=1;
 
+  // Основной звук идёт напрямую через сухой канал
   lowFilter.connect(midFilter);
   midFilter.connect(highFilter);
   highFilter.connect(dryGain);
   dryGain.connect(masterGain);
+
+  // Повторный сигнал идёт только через управляемый Delay
   highFilter.connect(delayNode);
   delayNode.connect(delayFeedback);
   delayFeedback.connect(delayNode);
-  delayNode.connect(masterGain);
+  delayNode.connect(delayWet);
+  delayWet.connect(masterGain);
+
+  // Канал Reverb
   highFilter.connect(reverbGain);
   reverbGain.connect(masterGain);
+
   masterGain.connect(audioCtx.destination);
+
   updateEffects();
  }
- if(audioCtx.state==="suspended")audioCtx.resume();
+
+ if(audioCtx.state==="suspended"){
+  audioCtx.resume();
+ }
+
  return audioCtx;
 }
 
 function updateEffects(){
  if(!audioCtx)return;
+
  lowFilter.gain.value=+$("low").value;
  midFilter.gain.value=+$("mid").value;
  highFilter.gain.value=+$("high").value;
- delayFeedback.gain.value=+$("delay").value/100*.65;
+
+ const delayAmount=+$("delay").value/100;
+
+ // При Delay = 0 эффект полностью выключен
+ delayWet.gain.setTargetAtTime(
+  delayAmount*.55,
+  audioCtx.currentTime,
+  .015
+ );
+
+ delayFeedback.gain.setTargetAtTime(
+  delayAmount*.35,
+  audioCtx.currentTime,
+  .015
+ );
+
  reverbGain.gain.value=+$("reverb").value/100*.8;
  masterGain.gain.value=+$("master").value/100;
 }
+
 ["low","mid","high","reverb","delay","master"].forEach(id=>{
  $(id).addEventListener("input",updateEffects);
 });
@@ -301,7 +345,9 @@ function getDuration(){
  return Math.max(0,...tracks.flatMap(t=>t.clips.map(c=>c.start+c.duration)));
 }
 function updatePlayhead(){
- $("playhead").style.left=(150+playOffset*zoom)+"px";
+ const infoWidth=window.innerWidth>=1200?175:
+  (window.innerWidth<=950&&window.innerWidth>window.innerHeight?112:150);
+ $("playhead").style.left=(infoWidth+playOffset*zoom)+"px";
  $("clock").textContent=formatTime(playOffset);
 }
 
@@ -330,7 +376,10 @@ function render(){
  $("emptyMessage").style.display=tracks.length?"none":"grid";
 
  const maxTime=Math.max(30,...tracks.flatMap(t=>t.clips.map(c=>c.start+c.duration+4)));
- $("timelineInner").style.width=(150+maxTime*zoom)+"px";
+ const infoWidth=window.innerWidth>=1200?175:
+  (window.innerWidth<=950&&window.innerWidth>window.innerHeight?112:150);
+
+ $("timelineInner").style.width=(infoWidth+maxTime*zoom)+"px";
  $("ruler").innerHTML="";
  $("ruler").style.backgroundSize=(zoom*4)+"px 100%";
 
@@ -534,7 +583,7 @@ function renderMixer(){
  m.append(master);
 }
 
-/* PLAYBACK: НЕ ЗАПУСКАЕМ ОДИН И ТОТ ЖЕ BEAT ДВАЖДЫ */
+/* PLAYBACK */
 let activeSources=[];
 
 function stopPlayback(){
@@ -552,7 +601,7 @@ function stopPlayback(){
 function startPlayback(){
  const ctx=getAudio();
 
- // Сначала обязательно гасим все предыдущие источники.
+ // Перед каждым запуском полностью останавливаем старые источники
  stopPlayback();
 
  playing=true;
@@ -569,9 +618,6 @@ function startPlayback(){
   track.clips.forEach(clip=>{
    if(clip.start+clip.duration<=playOffset)return;
 
-   // Ключ не позволяет проиграть один и тот же бит
-   // дважды, если он случайно оказался на двух дорожках
-   // в одной и той же позиции.
    const isBeat=track.type==="beat"||clip.type==="beat";
    const key=isBeat
     ?[clip.audioKey||audioFingerprint(clip.buffer),clip.start.toFixed(3),clip.offset.toFixed(3),clip.duration.toFixed(3)].join(":")
@@ -668,15 +714,10 @@ async function importFile(file,trackId,start){
 
   const isBeat=track.type==="beat";
 
-  // Проверяем все beat-дорожки, а не только выбранную.
-  // Один и тот же бит в одной позиции импортировать второй раз нельзя.
   if(isBeat){
    const duplicate=tracks.some(t=>
     t.type==="beat"&&t.clips.some(c=>
-     (c.audioKey===key||(
-      c.name===file.name&&
-      Math.abs(c.buffer.duration-buffer.duration)<0.02
-     ))&&
+     c.audioKey===key&&
      Math.abs(c.start-position)<0.02
     )
    );
@@ -924,8 +965,6 @@ async function loadProject(){
     const buffer=dataToBuffer(c.buffer);
     const key=c.audioKey||audioFingerprint(buffer);
 
-    // Удаляем старые случайные копии одного бита,
-    // если они лежали на разных beat-дорожках в одной позиции.
     if(nt.type==="beat"){
      const duplicateKey=[
       key,
