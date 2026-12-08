@@ -5,125 +5,208 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#09090d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>JUNKDOIT STUDIO</title>
 
 <style>
 *{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#09090d;color:white}
 body{
- margin:0;background:#09090d;color:white;
- font-family:-apple-system,BlinkMacSystemFont,Arial;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
  padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+ overflow-x:hidden;
 }
 button,input{font:inherit}
-button{cursor:pointer;border:0}
-header{padding:22px 4px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:950;letter-spacing:-1.5px}
+button{border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.96)}
+#intro{
+ position:fixed;inset:0;z-index:9999;
+ background:#09090d;
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ animation:introExit .8s ease 4.8s forwards;
+}
+.intro-card{
+ width:180px;height:112px;
+ border:1px solid #a36aff;border-radius:15px;
+ position:absolute;
+ box-shadow:0 0 35px #713bdb55;
+ animation:cardMove 2s ease forwards;
+}
+.card-line{
+ position:absolute;top:50%;left:0;
+ height:2px;width:0;
+ background:#c9a4ff;
+ box-shadow:0 0 20px #a36aff;
+ animation:drawLine 1.3s ease .4s forwards;
+}
+.intro-logo{
+ font-size:43px;font-weight:950;
+ letter-spacing:-3px;opacity:0;
+ transform:scale(.7);
+ animation:logoAppear .9s ease 2.3s forwards;
+}
+.intro-logo span{color:#a36aff}
+.intro-slogan{
+ color:#a36aff;font-size:10px;
+ letter-spacing:3px;margin-top:12px;
+ opacity:0;
+ animation:sloganAppear .8s ease 3.1s forwards;
+}
+@keyframes drawLine{to{width:100%}}
+@keyframes cardMove{
+ 0%{transform:scale(1);opacity:1}
+ 65%{transform:scale(1.05) rotate(-5deg);opacity:1}
+ 100%{transform:scale(.05) rotate(25deg);opacity:0}
+}
+@keyframes logoAppear{to{opacity:1;transform:scale(1)}}
+@keyframes sloganAppear{to{opacity:1}}
+@keyframes introExit{to{opacity:0;visibility:hidden;pointer-events:none}}
+
+header{
+ padding:23px 4px;display:flex;
+ align-items:center;justify-content:space-between;
+}
+.logo{font-size:27px;font-weight:950;letter-spacing:-1.7px}
 .logo span{color:#a36aff}
-.status{color:#a36aff;font-size:11px}
-h2{font-size:23px;margin:12px 0 5px}
-.sub{color:#777;font-size:13px;margin-bottom:22px}
+.status{font-size:10px;color:#a36aff;letter-spacing:1px}
+h1{font-size:25px;margin:12px 0 5px}
+.subtitle{font-size:12px;color:#777;margin-bottom:23px;letter-spacing:1px}
 .panel{
  background:#15151d;border:1px solid #292532;
- border-radius:18px;padding:16px;margin-bottom:13px;
+ border-radius:19px;padding:16px;margin-bottom:13px;
 }
-.track-head{display:flex;justify-content:space-between;align-items:center}
-.track-name{font-size:13px;font-weight:800;letter-spacing:1px}
+.track-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.track-name{font-size:13px;font-weight:850;letter-spacing:1px}
 .track-name span{color:#a36aff}
-.small{font-size:11px;color:#777}
+.small{font-size:11px;color:#888}
 .wave{
  width:100%;height:72px;display:block;
- margin:12px 0;overflow:hidden;
- background:#0d0d14;border-radius:10px;
+ margin:13px 0;background:#0d0d14;
+ border-radius:10px;
 }
-.controls{display:flex;align-items:center;gap:12px}
 input[type=range]{width:100%;accent-color:#a36aff}
+.upload{
+ display:block;width:100%;padding:15px;
+ background:#24212e;border-radius:12px;
+ text-align:center;color:#d4b8ff;
+ font-size:13px;font-weight:800;
+}
+.file-input{display:none}
 .btn{
  background:#24212e;color:white;border-radius:12px;
- padding:13px 15px;font-weight:700;font-size:13px;
+ padding:13px 15px;font-weight:750;font-size:13px;
 }
-.btn.primary{background:#713bdb}
-.btn.red{background:#c32b50}
-.btn:active{transform:scale(.96)}
+.primary{background:#713bdb}
+.red{background:#c32b50}
 .full{width:100%}
-.upload{display:none}
-.upload-label{
- display:block;text-align:center;padding:15px;
- background:#24212e;border-radius:12px;
- font-size:13px;font-weight:700;color:#d4b8ff;
-}
 .transport{
- display:flex;justify-content:center;align-items:center;
- gap:17px;padding:20px 0;
+ display:flex;justify-content:center;
+ align-items:center;gap:17px;padding:19px 0;
 }
 .transport button{
- width:48px;height:48px;border-radius:50%;
- background:#24212e;color:white;font-size:19px;
+ width:49px;height:49px;border-radius:50%;
+ background:#24212e;color:white;font-size:20px;
 }
-.transport .rec{background:#d32f58;width:65px;height:65px;font-size:24px}
-.timer{text-align:center;font-size:34px;font-weight:800;
- font-variant-numeric:tabular-nums;margin:10px}
-.effects{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.effect{
- background:#211e2c;border-radius:12px;padding:13px;
- color:white;text-align:left;
+.transport .rec{width:66px;height:66px;background:#d32f58;font-size:25px}
+.timer{
+ text-align:center;font-size:36px;font-weight:850;
+ font-variant-numeric:tabular-nums;margin-top:10px;
 }
-.effect.active{border:1px solid #a36aff;color:#c7a6ff}
+.timer-label{text-align:center;color:#777;font-size:10px;letter-spacing:2px}
 .take{
- display:flex;align-items:center;justify-content:space-between;
+ display:flex;align-items:center;gap:8px;
  padding:13px 0;border-bottom:1px solid #292532;
- font-size:13px;gap:8px;
 }
 .take:last-child{border:0}
-.take button{background:#30283d;color:white;border-radius:8px;padding:8px}
-.footer{color:#555;text-align:center;font-size:11px;padding:20px}
+.take-name{flex:1;min-width:0;font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.take button{
+ background:#30283d;color:white;
+ border-radius:9px;padding:9px 11px;
+}
+.effects{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.effect{
+ background:#211e2c;border-radius:12px;
+ padding:14px;color:white;text-align:left;
+ font-size:12px;font-weight:750;
+}
+.effect.active{border:1px solid #a36aff;color:#c7a6ff}
+.footer{text-align:center;color:#555;font-size:10px;padding:22px}
+.info{
+ color:#8d82a0;font-size:11px;line-height:1.5;
+ margin-top:12px;
+}
+button:disabled{opacity:.5}
 </style>
 </head>
 
 <body>
+
+<!-- INTRO -->
+<div id="intro">
+ <div class="intro-card"><div class="card-line"></div></div>
+ <div class="intro-logo">JUNK<span>DOIT</span></div>
+ <div class="intro-slogan">WRITE DIRTY. SOUND CLEAN.</div>
+</div>
 
 <header>
  <div class="logo">JUNK<span>DOIT</span></div>
  <div class="status">● STUDIO ONLINE</div>
 </header>
 
-<h2>STUDIO</h2>
-<div class="sub">WRITE DIRTY. SOUND CLEAN.</div>
+<h1>STUDIO</h1>
+<div class="subtitle">WRITE DIRTY. SOUND CLEAN.</div>
 
+<!-- BEAT -->
 <div class="panel">
  <div class="track-head">
   <div class="track-name"><span>01</span> / BEAT</div>
   <div class="small" id="beatStatus">NO BEAT</div>
  </div>
+
  <canvas class="wave" id="beatWave"></canvas>
- <label class="upload-label" for="beatFile">＋ ЗАГРУЗИТЬ БИТ</label>
- <input class="upload" type="file" id="beatFile" accept="audio/*">
+
+ <label class="upload" for="beatFile">
+  ＋ ЗАГРУЗИТЬ БИТ (MP3 / WAV)
+ </label>
+
+ <input class="file-input" type="file" id="beatFile"
+ accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav">
+
  <div style="margin-top:16px">
   <div class="small">ГРОМКОСТЬ БИТА</div>
   <input type="range" id="beatVolume" min="0" max="1" step=".01" value=".8">
  </div>
+
+ <div class="info" id="beatInfo">Поддерживаются только MP3 и WAV.</div>
 </div>
 
+<!-- VOCAL -->
 <div class="panel">
  <div class="track-head">
   <div class="track-name"><span>02</span> / VOCAL</div>
   <div class="small" id="micStatus">MIC READY</div>
  </div>
+
  <canvas class="wave" id="vocalWave"></canvas>
- <div style="margin-top:12px">
-  <div class="small">ГРОМКОСТЬ ВОКАЛА</div>
-  <input type="range" id="vocalVolume" min="0" max="1" step=".01" value="1">
- </div>
+
+ <div class="small">ГРОМКОСТЬ ВОКАЛА В МИКСЕ</div>
+ <input type="range" id="vocalVolume" min="0" max="1" step=".01" value="1">
 </div>
 
+<!-- TIMER -->
 <div class="timer" id="timer">00:00</div>
-<div class="small" style="text-align:center">SESSION TIME</div>
+<div class="timer-label">SESSION TIME</div>
 
+<!-- CONTROLS -->
 <div class="transport">
- <button id="stopBtn">■</button>
- <button id="playBtn">▶</button>
- <button class="rec" id="recBtn">●</button>
+ <button id="stopBtn" title="Stop">■</button>
+ <button id="playBtn" title="Play">▶</button>
+ <button class="rec" id="recBtn" title="Record">●</button>
 </div>
 
+<!-- TAKES -->
 <div class="panel">
  <div class="track-head">
   <div class="track-name">VOCAL TAKES</div>
@@ -136,6 +219,7 @@ input[type=range]{width:100%;accent-color:#a36aff}
  </div>
 </div>
 
+<!-- EFFECTS -->
 <div class="panel">
  <div class="track-name" style="margin-bottom:14px">VOCAL EFFECTS</div>
  <div class="effects">
@@ -144,9 +228,7 @@ input[type=range]{width:100%;accent-color:#a36aff}
   <button class="effect" data-fx="eq">◉ EQ</button>
   <button class="effect" data-fx="compressor">◉ COMPRESSOR</button>
  </div>
- <div class="small" style="margin-top:13px">
-  Эффекты интерфейса — обработка будет добавлена в микс.
- </div>
+ <div class="info">Элементы эффектов пока являются визуальными переключателями. Обработка звука будет добавлена отдельно.</div>
 </div>
 
 <button class="btn primary full" id="exportBtn">
@@ -164,12 +246,7 @@ let beatAudio=null;
 let recorder=null;
 let micStream=null;
 let audioContext=null;
-let source=null;
-let analyser=null;
-let master=null;
 let micGain=null;
-let beatGain=null;
-let destination=null;
 let takes=[];
 let recording=false;
 let startedAt=0;
@@ -183,8 +260,9 @@ function makeWave(canvas,color){
  ctx.clearRect(0,0,w,h);
  ctx.strokeStyle=color;
  ctx.lineWidth=3;
+
  for(let x=0;x<w;x+=9){
-  let height=8+Math.random()*48;
+  const height=8+Math.random()*48;
   ctx.beginPath();
   ctx.moveTo(x,h/2-height);
   ctx.lineTo(x,h/2+height);
@@ -196,12 +274,13 @@ function resizeWaves(){
  makeWave($('beatWave'),'#a36aff');
  makeWave($('vocalWave'),'#c8a9ff');
 }
+
 window.addEventListener('resize',resizeWaves);
 resizeWaves();
 
 function formatTime(seconds){
- let m=Math.floor(seconds/60);
- let s=Math.floor(seconds%60);
+ const m=Math.floor(seconds/60);
+ const s=Math.floor(seconds%60);
  return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
 }
 
@@ -211,51 +290,109 @@ function updateTimer(){
  }
 }
 
-$('beatFile').onchange=e=>{
+// BEAT UPLOAD: MP3 AND WAV ONLY
+
+$('beatFile').onchange=async e=>{
  const file=e.target.files[0];
  if(!file)return;
 
- if(beatURL)URL.revokeObjectURL(beatURL);
- beatFile=file;
- beatURL=URL.createObjectURL(file);
+ const ext=file.name.split('.').pop().toLowerCase();
 
- if(beatAudio)beatAudio.pause();
- beatAudio=new Audio(beatURL);
- beatAudio.loop=false;
- beatAudio.volume=$('beatVolume').value;
+ if(!['mp3','wav'].includes(ext)){
+  alert('Поддерживаются только MP3 и WAV');
+  e.target.value='';
+  return;
+ }
 
- $('beatStatus').textContent=file.name.slice(0,18);
- makeWave($('beatWave'),'#a36aff');
+ $('beatInfo').textContent='Проверка аудиофайла...';
+
+ const url=URL.createObjectURL(file);
+ const test=new Audio();
+
+ test.preload='metadata';
+ test.src=url;
+
+ try{
+  await new Promise((resolve,reject)=>{
+   test.onloadedmetadata=resolve;
+   test.onerror=()=>reject(new Error('Audio format error'));
+  });
+
+  if(!isFinite(test.duration)){
+   throw new Error('Invalid duration');
+  }
+
+  if(beatAudio){
+   beatAudio.pause();
+   beatAudio.src='';
+  }
+
+  if(beatURL)URL.revokeObjectURL(beatURL);
+
+  beatFile=file;
+  beatURL=url;
+
+  beatAudio=new Audio();
+  beatAudio.src=beatURL;
+  beatAudio.preload='auto';
+  beatAudio.loop=false;
+  beatAudio.volume=Number($('beatVolume').value);
+
+  $('beatStatus').textContent='READY';
+  $('beatInfo').textContent=
+   file.name+' · '+formatTime(test.duration);
+  makeWave($('beatWave'),'#a36aff');
+
+ }catch(error){
+  URL.revokeObjectURL(url);
+  beatFile=null;
+  beatURL=null;
+  $('beatStatus').textContent='ERROR';
+  $('beatInfo').textContent='Не удалось прочитать файл.';
+  e.target.value='';
+  alert('Не удалось открыть этот аудиофайл. Попробуй другой MP3 или WAV.');
+  console.error(error);
+ }
 };
 
 $('beatVolume').oninput=e=>{
- if(beatAudio)beatAudio.volume=e.target.value;
+ if(beatAudio)beatAudio.volume=Number(e.target.value);
 };
 
 $('vocalVolume').oninput=e=>{
- if(micGain)micGain.gain.value=e.target.value;
+ if(micGain)micGain.gain.value=Number(e.target.value);
 };
 
+// MICROPHONE
+
 async function setupAudio(){
- if(audioContext)return;
+ if(audioContext){
+  if(audioContext.state==='suspended')await audioContext.resume();
+  return;
+ }
+
+ if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+  throw new Error('Microphone requires HTTPS');
+ }
 
  audioContext=new (window.AudioContext||window.webkitAudioContext)();
  await audioContext.resume();
 
- destination=audioContext.createMediaStreamDestination();
- master=audioContext.createGain();
- master.connect(audioContext.destination);
- master.connect(destination);
-
- beatGain=audioContext.createGain();
- beatGain.gain.value=$('beatVolume').value;
- beatGain.connect(master);
-
  micGain=audioContext.createGain();
- micGain.gain.value=$('vocalVolume').value;
- micGain.connect(master);
+ micGain.gain.value=Number($('vocalVolume').value);
 
- const mic=await navigator.mediaDevices.getUserMedia({
+ const supported=MediaRecorder.isTypeSupported;
+ let mimeType='';
+
+ if(supported('audio/mp4')){
+  mimeType='audio/mp4';
+ }else if(supported('audio/webm;codecs=opus')){
+  mimeType='audio/webm;codecs=opus';
+ }else if(supported('audio/webm')){
+  mimeType='audio/webm';
+ }
+
+ micStream=await navigator.mediaDevices.getUserMedia({
   audio:{
    echoCancellation:false,
    noiseSuppression:false,
@@ -263,71 +400,86 @@ async function setupAudio(){
   }
  });
 
- micStream=mic;
- source=audioContext.createMediaStreamSource(mic);
+ const source=audioContext.createMediaStreamSource(micStream);
  source.connect(micGain);
 
- analyser=audioContext.createAnalyser();
- analyser.fftSize=256;
- source.connect(analyser);
-
  $('micStatus').textContent='MIC CONNECTED';
+
+ return mimeType;
 }
 
+// RECORD VOCAL
+
 async function startRecording(){
- if(!beatFile){
-  alert('Сначала загрузи бит!');
+ if(!beatFile || !beatAudio){
+  alert('Сначала загрузи бит MP3 или WAV!');
   return;
  }
 
+ if(recording)return;
+
  try{
-  await setupAudio();
-  await audioContext.resume();
+  const mimeType=await setupAudio();
 
-  if(recorder&&recorder.state==='recording')return;
-
-  let chunks=[];
-  recorder=new MediaRecorder(micStream);
+  const chunks=[];
+  recorder=mimeType
+   ?new MediaRecorder(micStream,{mimeType})
+   :new MediaRecorder(micStream);
 
   recorder.ondataavailable=e=>{
-   if(e.data.size)chunks.push(e.data);
+   if(e.data && e.data.size>0)chunks.push(e.data);
   };
 
   recorder.onstop=()=>{
    if(!chunks.length)return;
-   const blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
-   takes.push({
+
+   const blob=new Blob(chunks,{
+    type:recorder.mimeType||'audio/webm'
+   });
+
+   const take={
     blob,
     url:URL.createObjectURL(blob),
     name:'Vocal Take '+(takes.length+1)
-   });
+   };
+
+   takes.push(take);
    renderTakes();
   };
 
   recorder.start(250);
+
   recording=true;
   startedAt=Date.now();
+  $('timer').textContent='00:00';
   timerInterval=setInterval(updateTimer,200);
 
   beatAudio.currentTime=0;
-  beatAudio.play();
+  await beatAudio.play();
 
-  $('recBtn').classList.add('red');
   $('micStatus').textContent='● RECORDING';
- }catch(err){
-  alert('Не удалось получить доступ к микрофону. Проверь разрешения браузера.');
-  console.error(err);
+  $('recBtn').style.boxShadow='0 0 25px #d32f58';
+
+ }catch(error){
+  console.error(error);
+  if(recorder && recorder.state==='recording')recorder.stop();
+  recording=false;
+  clearInterval(timerInterval);
+  alert('Не удалось начать запись. Проверь доступ к микрофону и попробуй снова.');
  }
 }
 
 function stopRecording(){
- if(recorder&&recorder.state==='recording'){
+ if(recorder && recorder.state==='recording'){
   recorder.stop();
  }
+
  recording=false;
  clearInterval(timerInterval);
+
  if(beatAudio)beatAudio.pause();
- $('recBtn').classList.remove('red');
+
+ $('recBtn').style.boxShadow='none';
  $('micStatus').textContent='MIC READY';
 }
 
@@ -341,36 +493,52 @@ $('playBtn').onclick=async()=>{
   alert('Сначала загрузи бит!');
   return;
  }
+
  if(recording)return;
 
- await beatAudio.play();
+ try{
+  await beatAudio.play();
+ }catch(e){
+  alert('Не удалось воспроизвести бит.');
+ }
 };
 
 $('stopBtn').onclick=()=>{
  if(recording)stopRecording();
+
  if(beatAudio){
   beatAudio.pause();
   beatAudio.currentTime=0;
  }
+
  $('timer').textContent='00:00';
 };
+
+// TAKES
 
 function renderTakes(){
  $('takeCount').textContent=takes.length+' TAKES';
  $('takes').innerHTML='';
+
+ if(!takes.length){
+  $('takes').innerHTML=
+   '<div class="small" style="padding:18px 0;text-align:center">Здесь появятся твои записи</div>';
+  return;
+ }
 
  takes.forEach((take,i)=>{
   const row=document.createElement('div');
   row.className='take';
 
   const name=document.createElement('span');
+  name.className='take-name';
   name.textContent=take.name;
 
   const play=document.createElement('button');
   play.textContent='▶';
   play.onclick=()=>{
    const a=new Audio(take.url);
-   a.volume=$('vocalVolume').value;
+   a.volume=Number($('vocalVolume').value);
    a.play();
   };
 
@@ -379,7 +547,8 @@ function renderTakes(){
   download.onclick=()=>{
    const a=document.createElement('a');
    a.href=take.url;
-   a.download=take.name+'.webm';
+   a.download=take.name+'.'+
+    (take.blob.type.includes('mp4')?'m4a':'webm');
    a.click();
   };
 
@@ -396,9 +565,12 @@ function renderTakes(){
  });
 }
 
+// EFFECT BUTTONS - UI PLACEHOLDERS
+
 document.querySelectorAll('[data-fx]').forEach(btn=>{
  btn.onclick=()=>{
   const fx=btn.dataset.fx;
+
   if(activeFX.has(fx)){
    activeFX.delete(fx);
    btn.classList.remove('active');
@@ -409,14 +581,21 @@ document.querySelectorAll('[data-fx]').forEach(btn=>{
  };
 });
 
-// WAV export: combines beat and all vocal takes.
+// WAV EXPORT
+
 async function exportMix(){
- if(!beatFile){
-  alert('Загрузи бит перед экспортом');
+ if(recording){
+  alert('Сначала останови запись.');
   return;
  }
+
+ if(!beatFile){
+  alert('Сначала загрузи бит.');
+  return;
+ }
+
  if(!takes.length){
-  alert('Сначала запиши вокал');
+  alert('Сначала запиши вокал.');
   return;
  }
 
@@ -425,12 +604,13 @@ async function exportMix(){
  button.textContent='RENDERING...';
 
  try{
-  const decode=async blob=>{
-   const buffer=await blob.arrayBuffer();
-   return audioContext.decodeAudioData(buffer);
-  };
-
   await setupAudio();
+
+  async function decode(blob){
+   return await audioContext.decodeAudioData(
+    await blob.arrayBuffer()
+   );
+  }
 
   const beatBuffer=await decode(beatFile);
   const vocalBuffers=await Promise.all(
@@ -442,25 +622,36 @@ async function exportMix(){
    ...vocalBuffers.map(b=>b.duration)
   );
 
+  const sampleRate=44100;
+
   const offline=new OfflineAudioContext(
    2,
-   Math.ceil(duration*44100),
-   44100
+   Math.ceil(duration*sampleRate),
+   sampleRate
   );
 
   function addBuffer(buffer,gainValue){
    const src=offline.createBufferSource();
    const gain=offline.createGain();
+
    src.buffer=buffer;
    gain.gain.value=gainValue;
+
    src.connect(gain);
    gain.connect(offline.destination);
    src.start(0);
   }
 
-  addBuffer(beatBuffer,Number($('beatVolume').value));
-  vocalBuffers.forEach(b=>{
-   addBuffer(b,Number($('vocalVolume').value));
+  addBuffer(
+   beatBuffer,
+   Number($('beatVolume').value)
+  );
+
+  vocalBuffers.forEach(buffer=>{
+   addBuffer(
+    buffer,
+    Number($('vocalVolume').value)
+   );
   });
 
   const rendered=await offline.startRendering();
@@ -472,11 +663,11 @@ async function exportMix(){
   a.download='JUNKDOIT-MIX.wav';
   a.click();
 
-  setTimeout(()=>URL.revokeObjectURL(url),10000);
+  setTimeout(()=>URL.revokeObjectURL(url),15000);
 
- }catch(err){
-  console.error(err);
-  alert('Ошибка экспорта. Попробуй ещё раз.');
+ }catch(error){
+  console.error(error);
+  alert('Ошибка экспорта. Проверь аудиофайлы и попробуй ещё раз.');
  }finally{
   button.disabled=false;
   button.textContent='↓ EXPORT MIX / WAV';
@@ -488,9 +679,13 @@ function audioBufferToWav(buffer){
  const length=buffer.length*channels*2;
  const ab=new ArrayBuffer(44+length);
  const view=new DataView(ab);
- const write=(offset,str)=>{
-  for(let i=0;i<str.length;i++)view.setUint8(offset+i,str.charCodeAt(i));
- };
+
+ function write(offset,str){
+  for(let i=0;i<str.length;i++){
+   view.setUint8(offset+i,str.charCodeAt(i));
+  }
+ }
+
  write(0,'RIFF');
  view.setUint32(4,36+length,true);
  write(8,'WAVE');
@@ -506,22 +701,38 @@ function audioBufferToWav(buffer){
  view.setUint32(40,length,true);
 
  let offset=44;
+
  for(let i=0;i<buffer.length;i++){
   for(let c=0;c<channels;c++){
-   let sample=Math.max(-1,Math.min(1,buffer.getChannelData(c)[i]));
-   view.setInt16(offset,sample<0?sample*32768:sample*32767,true);
+   let sample=Math.max(-1,Math.min(
+    1,buffer.getChannelData(c)[i]
+   ));
+
+   view.setInt16(
+    offset,
+    sample<0?sample*32768:sample*32767,
+    true
+   );
+
    offset+=2;
   }
  }
+
  return new Blob([ab],{type:'audio/wav'});
 }
 
 $('exportBtn').onclick=exportMix;
 
-window.addEventListener('pagehide',()=>{
- if(micStream)micStream.getTracks().forEach(t=>t.stop());
-});
-</script>
+// CLEANUP
 
+window.addEventListener('pagehide',()=>{
+ if(recording)stopRecording();
+
+ if(micStream){
+  micStream.getTracks().forEach(track=>track.stop());
+ }
+});
+
+</script>
 </body>
 </html>
