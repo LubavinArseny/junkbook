@@ -6,1050 +6,545 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#09090d">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>JUNKDOIT STUDIO</title>
-
 <style>
-:root{
- --bg:#09090d;--panel:#15131d;--panel2:#211e2c;
- --purple:#a36aff;--purple2:#713bdb;
- --muted:#898393;--line:#302b3b;--green:#57d69a;
-}
+:root{--bg:#09090d;--panel:#15131d;--panel2:#211d2b;--purple:#a36aff;--violet:#713bdb;--line:#302a3a;--muted:#9992a5;--green:#42d6a0}
 *{box-sizing:border-box}
-html,body{
- margin:0;width:100%;height:100%;
- background:var(--bg);color:white;
- font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- overflow:hidden;
-}
-body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 button,input,select{font:inherit}
-button{
- border:0;color:white;cursor:pointer;
- -webkit-tap-highlight-color:transparent;
-}
-button:active{transform:scale(.96)}
-button:disabled{opacity:.35}
-#intro{
- position:fixed;inset:0;z-index:1000;
- background:#09090d;display:flex;
- align-items:center;justify-content:center;
- flex-direction:column;pointer-events:none;
- animation:introOut .7s ease 3.9s forwards;
-}
-.introCard{
- width:150px;height:95px;border:1px solid var(--purple);
- border-radius:15px;position:absolute;
- box-shadow:0 0 30px #713bdb55;
- animation:cardOut 1.6s ease forwards;
-}
-.introLine{
- position:absolute;height:2px;width:0;
- background:#c9a4ff;box-shadow:0 0 16px var(--purple);
- animation:lineDraw 1.3s .4s forwards;
-}
-.introLogo{
- font-size:43px;font-weight:950;letter-spacing:-3px;
- opacity:0;animation:logoIn .8s 1.9s forwards;
-}
-.introLogo span{color:var(--purple)}
-.introSlogan{
- margin-top:10px;font-size:9px;letter-spacing:3px;
- color:var(--purple);opacity:0;
- animation:logoIn .8s 2.5s forwards;
-}
-@keyframes lineDraw{to{width:100%}}
-@keyframes cardOut{0%{opacity:1}100%{opacity:0;transform:scale(.05) rotate(25deg)}}
-@keyframes logoIn{to{opacity:1}}
-@keyframes introOut{to{opacity:0;visibility:hidden}}
-
-header{
- height:60px;padding:0 14px;
- display:flex;align-items:center;justify-content:space-between;
- border-bottom:1px solid var(--line);
-}
-.logo{font-size:23px;font-weight:950;letter-spacing:-1.5px}
-.logo span{color:var(--purple)}
-.headerRight{display:flex;align-items:center;gap:8px}
-.status{font-size:9px;color:var(--green);max-width:95px;text-align:right}
-.language{
- background:var(--panel2);color:white;
- border:1px solid #55406f;border-radius:9px;
- padding:8px 7px;font-size:11px;max-width:112px;
-}
-main{height:calc(100dvh - 60px);display:flex;flex-direction:column}
-.topbar{
- padding:10px 13px 8px;display:flex;
- align-items:center;justify-content:space-between;gap:8px;
-}
-.topbar h2{font-size:17px;margin:0;font-weight:850}
-.btn{
- background:var(--panel2);border-radius:10px;
- padding:10px 12px;font-size:10px;font-weight:800;
- white-space:nowrap;flex-shrink:0;
-}
-.btn.purple{background:var(--purple2)}
+button{border:0;color:white;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.97)}
+header{height:58px;padding:0 13px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font-size:22px;font-weight:950;letter-spacing:-1.5px}
+.brand span{color:var(--purple)}
+.header-right{display:flex;align-items:center;gap:8px}
+select{background:var(--panel2);color:white;border:1px solid #55406f;border-radius:9px;padding:8px;font-size:11px}
+#status{font-size:9px;color:var(--green)}
+main{height:calc(100dvh - 58px);display:flex;flex-direction:column}
+.transport{height:64px;display:flex;align-items:center;justify-content:center;gap:12px;border-bottom:1px solid var(--line);flex-shrink:0}
+.transport button{width:37px;height:37px;border-radius:50%;background:var(--panel2);font-size:16px}
+.transport .rec{background:#b62951;width:45px;height:45px}
+#clock{font-size:16px;font-weight:850;font-variant-numeric:tabular-nums;min-width:65px;text-align:center}
+.tabs{display:flex;gap:5px;padding:9px 10px;overflow-x:auto;border-bottom:1px solid var(--line);flex-shrink:0;scrollbar-width:none}
+.tab{background:var(--panel);padding:10px 12px;border-radius:10px;color:#aaa;font-size:10px;font-weight:800;white-space:nowrap}
+.tab.active{background:var(--violet);color:white}
+.workspace{flex:1;min-height:0;overflow:auto;padding:12px}
+.page{display:none;min-height:100%}
+.page.active{display:block}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
+h2{font-size:18px;margin:0}
+h3{font-size:12px;margin:0 0 10px;color:#c5b4df}
+.btn{background:var(--panel2);padding:10px 12px;border-radius:9px;font-size:10px;font-weight:800}
+.btn.primary{background:var(--violet)}
 .btn.red{background:#a92449}
-.btn.green{background:#176c4c}
-.toolbar{
- display:flex;gap:7px;overflow-x:auto;
- padding:0 13px 10px;scrollbar-width:none;
-}
-.toolbar::-webkit-scrollbar{display:none}
-.transport{
- display:flex;align-items:center;justify-content:center;
- gap:12px;padding:5px 8px 9px;
-}
-.transport button{
- width:38px;height:38px;border-radius:50%;
- background:var(--panel2);font-size:16px;
-}
-.transport .record{
- width:49px;height:49px;background:#b92750;font-size:19px;
-}
-.timer{
- font-size:17px;font-weight:850;
- font-variant-numeric:tabular-nums;min-width:66px;text-align:center;
-}
-.zoom{
- display:flex;align-items:center;gap:9px;
- padding:0 14px 10px;
-}
-.zoom span{font-size:10px;color:var(--muted)}
-.zoom input{flex:1;min-width:0;accent-color:var(--purple)}
-.arrange{
- flex:1;min-height:0;display:flex;flex-direction:column;
- border-top:1px solid var(--line);
-}
-.rulerViewport{
- display:flex;flex-shrink:0;height:30px;background:#111018;
- border-bottom:1px solid var(--line);
-}
-.rulerLabel{
- width:92px;flex-shrink:0;border-right:1px solid var(--line);
-}
-.rulerScroll{overflow:hidden;flex:1}
-.rulerInner{height:100%;position:relative}
-.tick{
- position:absolute;top:0;height:100%;
- border-left:1px solid #51465f;padding:5px 4px;
- color:#a99cb8;font-size:9px;white-space:nowrap;
-}
-.tracksViewport{flex:1;min-height:0;display:flex;overflow:hidden}
-.trackLabels{
- width:92px;flex-shrink:0;overflow:hidden;
- background:#111018;border-right:1px solid var(--line);
-}
-.trackLabel{
- height:92px;border-bottom:1px solid var(--line);
- padding:8px 5px;display:flex;flex-direction:column;
- justify-content:space-between;gap:5px;
-}
-.trackName{
- font-size:10px;font-weight:850;
- overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-}
-.trackActions{display:flex;gap:3px}
-.trackActions button{
- flex:1;background:#292432;border-radius:5px;
- font-size:9px;padding:5px 0;color:#ddd;
-}
-.trackActions button.active{background:var(--purple2)}
-.moveButtons{display:flex;gap:3px}
-.moveButtons button{
- flex:1;background:#292432;border-radius:5px;
- padding:3px;font-size:10px;
-}
-.timelineScroll{
- flex:1;overflow:auto;position:relative;
- overscroll-behavior:contain;
-}
-.timeline{
- position:relative;min-height:100%;
- background-color:#100e16;
- background-image:linear-gradient(to right,#ffffff09 1px,transparent 1px);
-}
-.lane{
- height:92px;position:relative;
- border-bottom:1px solid var(--line);
-}
-.clip{
- position:absolute;top:10px;height:70px;
- border:1px solid #a36aff99;
- background:linear-gradient(135deg,#673bb6,#34234d);
- border-radius:8px;overflow:hidden;
- touch-action:none;user-select:none;
- box-shadow:0 3px 12px #0005;
-}
-.clip.beat{background:linear-gradient(135deg,#236d69,#153b42);border-color:#4bc7b6}
-.clip .clipName{
- position:absolute;top:5px;left:8px;right:7px;
- font-size:9px;font-weight:850;white-space:nowrap;
- overflow:hidden;text-overflow:ellipsis;pointer-events:none;
-}
-.wave{
- position:absolute;left:4px;right:4px;bottom:5px;
- height:38px;display:flex;align-items:center;
- justify-content:space-around;gap:1px;opacity:.8;
- pointer-events:none;overflow:hidden;
-}
-.wave i{
- display:block;flex:1;max-width:3px;
- border-radius:3px;background:#fff;
- min-height:3px;
-}
-.handle{
- position:absolute;top:0;bottom:0;width:12px;
- z-index:3;touch-action:none;
-}
-.handle.left{left:0}
-.handle.right{right:0}
-.playhead{
- position:absolute;top:0;bottom:0;width:2px;
- background:#ff527c;z-index:10;pointer-events:none;
- box-shadow:0 0 8px #ff527c;
-}
-.playhead:before{
- content:"";position:absolute;top:0;left:-5px;
- width:12px;height:9px;background:#ff527c;
- border-radius:2px;
-}
-.empty{
- color:#6f687a;font-size:10px;
- padding:25px 12px;text-align:center;
-}
-.bottomInfo{
- padding:8px 12px;display:flex;
- justify-content:space-between;gap:8px;
- font-size:9px;color:var(--muted);
- border-top:1px solid var(--line);
-}
-#fileInput{display:none}
-.toast{
- position:fixed;left:50%;bottom:35px;
- transform:translateX(-50%) translateY(20px);
- opacity:0;pointer-events:none;
- padding:12px 17px;border-radius:12px;
- background:#292333;border:1px solid #6746a0;
- font-size:11px;z-index:2000;
- transition:.25s;white-space:nowrap;
-}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-@media(max-width:370px){
- .logo{font-size:20px}
- .btn{padding:9px 9px;font-size:9px}
- .trackLabel,.rulerLabel{width:83px}
- .transport{gap:8px}
-}
+.btn.green{background:#176d4c}
+.row{display:flex;align-items:center;gap:8px}
+.wrap{flex-wrap:wrap}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:10px}
+.small{font-size:10px;color:var(--muted)}
+.timeline-wrap{overflow:auto;background:#100e16;border:1px solid var(--line);border-radius:10px;touch-action:pan-x pan-y}
+.ruler{height:27px;position:relative;border-bottom:1px solid var(--line);background:#17131e}
+.ruler span{position:absolute;top:6px;color:#aaa;font-size:9px;border-left:1px solid #51465f;padding-left:4px}
+.track{height:78px;border-bottom:1px solid var(--line);position:relative}
+.track-title{position:absolute;left:6px;top:5px;font-size:9px;color:#b9a4d5;z-index:2;pointer-events:none}
+.clip{position:absolute;top:24px;height:46px;border-radius:7px;background:linear-gradient(120deg,#7542c5,#37244d);border:1px solid #bd93ff;touch-action:none;overflow:hidden;min-width:20px}
+.clip.beat{background:linear-gradient(120deg,#207d76,#16423e);border-color:#5cd5c3}
+.clip.selected{outline:2px solid white}
+.clip b{font-size:9px;position:absolute;top:5px;left:6px;right:5px;white-space:nowrap;overflow:hidden}
+.wave{position:absolute;bottom:4px;left:4px;right:4px;height:18px;display:flex;align-items:center;justify-content:space-around;gap:1px}
+.wave i{background:#fff;opacity:.7;flex:1;max-width:3px;border-radius:3px}
+.handle{position:absolute;top:0;bottom:0;width:9px;touch-action:none}
+.handle.l{left:0}.handle.r{right:0}
+.playhead{position:absolute;top:0;bottom:0;width:2px;background:#ff527c;z-index:5;pointer-events:none}
+.playhead:before{content:"";position:absolute;top:0;left:-4px;width:10px;height:8px;background:#ff527c}
+.tools{display:flex;gap:6px;overflow:auto;padding:10px 0;scrollbar-width:none}
+.tools .btn{flex-shrink:0}
+.track-controls{display:flex;gap:5px;margin-top:8px}
+.track-controls button{background:#30283b;padding:6px 9px;border-radius:6px;font-size:9px}
+.track-controls button.active{background:var(--violet)}
+input[type=range]{accent-color:var(--purple);width:100%;min-width:0}
+.control{margin:12px 0}
+.control label{display:flex;justify-content:space-between;font-size:10px;color:#bcb4c8;margin-bottom:7px}
+input[type=range]{display:block}
+input[type=number]{background:#211d2b;color:white;border:1px solid var(--line);border-radius:7px;padding:8px;width:75px}
+.mixer-channel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:9px}
+.mixer-channel h3{margin:0 0 9px}
+.mixer-channel .row{justify-content:space-between}
+.fx{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:11px}
+.switch{accent-color:var(--purple);width:18px;height:18px}
+.piano{overflow:auto;background:#17131e;border:1px solid var(--line);border-radius:10px;touch-action:pan-x pan-y}
+.piano-grid{position:relative;min-width:700px}
+.piano-row{height:30px;border-bottom:1px solid #37303f;position:relative}
+.piano-row:nth-child(even){background:#211c2b}
+.piano-row span{position:absolute;left:0;top:7px;font-size:9px;color:#b5a9c5}
+.piano-row .keys{position:absolute;left:43px;right:0;top:0;bottom:0;display:grid;grid-template-columns:repeat(16,1fr)}
+.piano-row .keys button{background:transparent;border-left:1px solid #393244}
+.piano-row .keys button:nth-child(4n+1){border-left:1px solid #77678e}
+.piano-row .keys button.on{background:#985ee5}
+.note-info{font-size:10px;color:var(--muted);margin-top:9px}
+.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;background:#292333;border:1px solid #6746a0;border-radius:12px;padding:12px 16px;font-size:11px;z-index:20;transition:.2s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#file{display:none}
+@media(min-width:700px){.workspace{max-width:1100px;width:100%;margin:auto}.track{height:90px}}
 </style>
 </head>
-
 <body>
-
-<div id="intro">
- <div class="introCard"></div>
- <div class="introLine"></div>
- <div class="introLogo">JUNK<span>DOIT</span></div>
- <div class="introSlogan">WRITE DIRTY. SOUND CLEAN.</div>
-</div>
-
 <header>
- <div class="logo">JUNK<span>DOIT</span></div>
- <div class="headerRight">
-  <div class="status" id="status" data-i18n="ready">ГОТОВ К РАБОТЕ</div>
-  <select class="language" id="languageSelect" aria-label="Language">
-   <option value="ru">🇷🇺 Русский</option>
-   <option value="en">🇬🇧 English</option>
-  </select>
+ <div class="brand">JUNK<span>DOIT</span></div>
+ <div class="header-right">
+  <span id="status">ГОТОВ</span>
+  <select id="language"><option value="ru">🇷🇺 RU</option><option value="en">🇬🇧 EN</option></select>
  </div>
 </header>
-
 <main>
- <div class="topbar">
-  <h2 data-i18n="studio">Студия</h2>
-  <button class="btn" id="saveBtn" data-i18n="save">СОХРАНИТЬ</button>
- </div>
-
- <div class="toolbar">
-  <button class="btn purple" id="beatBtn" data-i18n="addBeat">＋ ДОБАВИТЬ БИТ</button>
-  <button class="btn" id="audioBtn" data-i18n="addAudio">＋ ДОБАВИТЬ АУДИО</button>
-  <button class="btn" id="vocalBtn" data-i18n="addVocal">＋ ВОКАЛЬНАЯ ДОРОЖКА</button>
-  <button class="btn" id="splitBtn" data-i18n="split">РАЗРЕЗАТЬ</button>
-  <button class="btn" id="undoBtn" data-i18n="undo">ОТМЕНИТЬ</button>
-  <button class="btn red" id="deleteBtn" data-i18n="delete">УДАЛИТЬ</button>
-  <button class="btn green" id="exportBtn" data-i18n="export">ЭКСПОРТ WAV</button>
- </div>
-
  <div class="transport">
-  <button id="toStartBtn" title="В начало">↤</button>
-  <button id="playBtn" title="Воспроизвести">▶</button>
-  <button id="stopBtn" title="Остановить">■</button>
-  <button class="record" id="recordBtn" title="Запись">●</button>
-  <div class="timer" id="timer">00:00</div>
+  <button id="home" title="В начало">↤</button>
+  <button id="play">▶</button>
+  <button id="stop">■</button>
+  <button id="record" class="rec">●</button>
+  <div id="clock">00:00</div>
  </div>
+ <nav class="tabs">
+  <button class="tab active" data-page="playlist" data-t="playlist">ПЛЕЙЛИСТ</button>
+  <button class="tab" data-page="mixer" data-t="mixer">МИКШЕР</button>
+  <button class="tab" data-page="vocal" data-t="vocal">ОБРАБОТКА</button>
+  <button class="tab" data-page="piano" data-t="piano">PIANO ROLL</button>
+  <button class="tab" data-page="project" data-t="project">ПРОЕКТ</button>
+ </nav>
 
- <div class="zoom">
-  <span data-i18n="zoom">МАСШТАБ</span>
-  <input id="zoomInput" type="range" min="35" max="180" value="75">
-  <span id="zoomValue">75%</span>
- </div>
-
- <section class="arrange">
-  <div class="rulerViewport">
-   <div class="rulerLabel"></div>
-   <div class="rulerScroll" id="rulerScroll">
-    <div class="rulerInner" id="ruler"></div>
+ <div class="workspace">
+  <section class="page active" id="playlist">
+   <div class="section-head"><h2 data-t="arrangement">Аранжировка</h2><span class="small">120 BPM · 4/4</span></div>
+   <div class="tools">
+    <button class="btn primary" id="addBeat" data-t="addBeat">＋ БИТ</button>
+    <button class="btn" id="addAudio" data-t="addAudio">＋ АУДИО</button>
+    <button class="btn" id="addVocal" data-t="addTrack">＋ ДОРОЖКА</button>
+    <button class="btn" id="split" data-t="split">РАЗРЕЗАТЬ</button>
+    <button class="btn" id="copy" data-t="copy">КОПИЯ</button>
+    <button class="btn red" id="delete" data-t="delete">УДАЛИТЬ</button>
    </div>
-  </div>
-  <div class="tracksViewport">
-   <div class="trackLabels" id="trackLabels"></div>
-   <div class="timelineScroll" id="timelineScroll">
-    <div class="timeline" id="timeline">
-     <div class="playhead" id="playhead"></div>
+   <div class="control">
+    <label><span data-t="zoom">Масштаб</span><span id="zoomVal">70%</span></label>
+    <input id="zoom" type="range" min="35" max="160" value="70">
+   </div>
+   <div class="timeline-wrap" id="timelineScroll">
+    <div id="timeline" style="position:relative;width:2100px">
+     <div class="ruler" id="ruler"></div>
+     <div id="lanes"></div>
+     <div class="playhead" id="head"></div>
     </div>
    </div>
-  </div>
- </section>
+   <div class="card" style="margin-top:12px">
+    <div class="small" data-t="selected">Выбранный фрагмент</div>
+    <div id="clipDetails" style="font-size:12px;margin-top:7px">—</div>
+   </div>
+  </section>
 
- <div class="bottomInfo">
-  <span id="trackCount">0 дорожек</span>
-  <span data-i18n="format">Форматы: MP3 / WAV</span>
+  <section class="page" id="mixer">
+   <div class="section-head"><h2 data-t="mixerTitle">Микшер</h2><span class="small">MASTER</span></div>
+   <div id="channels"></div>
+   <div class="card">
+    <h3 data-t="master">Главный канал</h3>
+    <div class="control"><label><span data-t="masterVol">Общая громкость</span><b id="masterVal">100%</b></label><input id="master" type="range" min="0" max="100" value="100"></div>
+   </div>
+  </section>
+
+  <section class="page" id="vocal">
+   <div class="section-head"><h2 data-t="vocalTitle">Обработка вокала</h2></div>
+   <div class="card">
+    <h3 data-t="eq">Эквалайзер</h3>
+    <div class="control"><label><span data-t="low">Низкие частоты</span><b id="lowVal">0 dB</b></label><input id="low" type="range" min="-18" max="18" value="0"></div>
+    <div class="control"><label><span data-t="mid">Средние частоты</span><b id="midVal">0 dB</b></label><input id="mid" type="range" min="-18" max="18" value="0"></div>
+    <div class="control"><label><span data-t="high">Высокие частоты</span><b id="highVal">0 dB</b></label><input id="high" type="range" min="-18" max="18" value="0"></div>
+   </div>
+   <div class="card">
+    <h3 data-t="compressor">Компрессор</h3>
+    <div class="control"><label><span data-t="threshold">Порог</span><b id="thresholdVal">-24 dB</b></label><input id="threshold" type="range" min="-60" max="0" value="-24"></div>
+    <div class="control"><label><span data-t="ratio">Сжатие</span><b id="ratioVal">4:1</b></label><input id="ratio" type="range" min="1" max="16" value="4"></div>
+   </div>
+   <div class="card">
+    <h3 data-t="effects">Эффекты</h3>
+    <div class="fx"><span data-t="reverb">Реверберация</span><input id="reverb" type="checkbox" class="switch"></div>
+    <div class="control"><label><span data-t="reverbMix">Количество реверберации</span><b id="reverbVal">20%</b></label><input id="reverbMix" type="range" min="0" max="100" value="20"></div>
+    <div class="fx"><span data-t="delay">Задержка / Echo</span><input id="delay" type="checkbox" class="switch"></div>
+    <div class="control"><label><span data-t="delayMix">Количество задержки</span><b id="delayVal">15%</b></label><input id="delayMix" type="range" min="0" max="100" value="15"></div>
+   </div>
+   <div class="card">
+    <h3 data-t="pitch">Транспонирование</h3>
+    <div class="control"><label><span data-t="semitones">Полутоны</span><b id="pitchVal">0</b></label><input id="pitch" type="range" min="-12" max="12" value="0"></div>
+    <p class="small" data-t="pitchNote">Изменяет высоту тона воспроизведения. Это не автоматический Auto-Tune.</p>
+   </div>
+  </section>
+
+  <section class="page" id="piano">
+   <div class="section-head"><h2>PIANO ROLL</h2><button class="btn primary" id="clearMidi" data-t="clear">ОЧИСТИТЬ</button></div>
+   <div class="card">
+    <div class="row"><span class="small" data-t="midiInfo">Нажимай на клетки, чтобы создавать ноты</span></div>
+    <div class="control"><label><span>BPM</span><b id="bpmVal">120</b></label><input id="bpm" type="range" min="60" max="180" value="120"></div>
+   </div>
+   <div class="piano"><div class="piano-grid" id="pianoGrid"></div></div>
+   <div class="note-info" id="midiCount">0 MIDI-нот</div>
+  </section>
+
+  <section class="page" id="project">
+   <div class="section-head"><h2 data-t="projectTitle">Проект</h2></div>
+   <div class="card">
+    <h3>JUNKDOIT STUDIO</h3>
+    <p class="small" data-t="projectDesc">Сохраняй работу на устройстве и экспортируй готовое сведение.</p>
+    <div class="row wrap">
+     <button class="btn primary" id="save" data-t="save">СОХРАНИТЬ ПРОЕКТ</button>
+     <button class="btn" id="load" data-t="load">ЗАГРУЗИТЬ ПРОЕКТ</button>
+     <button class="btn green" id="export" data-t="export">ЭКСПОРТ WAV</button>
+    </div>
+   </div>
+   <div class="card">
+    <h3 data-t="formats">Форматы аудио</h3>
+    <p class="small">MP3 / WAV</p>
+    <p class="small" data-t="local">Проект хранится в локальном хранилище браузера.</p>
+   </div>
+  </section>
  </div>
 </main>
-
-<input type="file" id="fileInput" accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav">
+<input type="file" id="file" accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav">
 <div class="toast" id="toast"></div>
 
 <script>
-const I18N = {
- ru:{
-  ready:"ГОТОВ К РАБОТЕ",studio:"Студия",
-  save:"СОХРАНИТЬ",addBeat:"＋ ДОБАВИТЬ БИТ",
-  addAudio:"＋ ДОБАВИТЬ АУДИО",
-  addVocal:"＋ ВОКАЛЬНАЯ ДОРОЖКА",
-  split:"РАЗРЕЗАТЬ",undo:"ОТМЕНИТЬ",
-  delete:"УДАЛИТЬ",export:"ЭКСПОРТ WAV",
-  zoom:"МАСШТАБ",format:"Форматы: MP3 / WAV",
-  play:"Воспроизвести",pause:"Пауза",
-  stop:"Остановить",record:"Запись",
-  beat:"БИТ",vocal:"ВОКАЛ",audio:"АУДИО",
-  mute:"БЕЗ ЗВУКА",solo:"СОЛО",
-  readyTrack:"ГОТОВА",recording:"ЗАПИСЬ",
-  noTracks:"Нет дорожек",trackCount:n=>n+" дорожек",
-  importTitle:"Выбери MP3 или WAV",
-  invalid:"Можно загружать только MP3 и WAV",
-  decodeError:"Не удалось открыть аудиофайл",
-  saved:"Проект сохранён",
-  saveError:"Ошибка сохранения проекта",
-  noClip:"Сначала выбери аудиофрагмент",
-  splitError:"Нельзя разрезать здесь",
-  deleted:"Фрагмент удалён",
-  undone:"Действие отменено",
-  micError:"Не удалось получить доступ к микрофону",
-  micUnsupported:"Запись не поддерживается этим браузером",
-  recordingSaved:"Запись добавлена на дорожку",
-  exportError:"Не удалось создать WAV",
-  exporting:"Создаём WAV...",
-  exported:"WAV готов",
-  noAudio:"Нет аудио для экспорта",
-  beatName:"Бит",vocalName:"Вокал",
-  newVocal:"Вокал",
-  moveUp:"Вверх",moveDown:"Вниз",
-  start:"В начало",empty:"Загрузи бит или аудио, чтобы начать",
-  confirmDelete:"Удалить выбранный фрагмент?",
-  confirmProject:"Заменить текущий проект сохранённым?",
-  language:"Язык"
- },
- en:{
-  ready:"READY TO WORK",studio:"Studio",
-  save:"SAVE PROJECT",addBeat:"＋ ADD BEAT",
-  addAudio:"＋ ADD AUDIO",
-  addVocal:"＋ ADD VOCAL TRACK",
-  split:"SPLIT",undo:"UNDO",
-  delete:"DELETE",export:"EXPORT WAV",
-  zoom:"ZOOM",format:"Formats: MP3 / WAV",
-  play:"Play",pause:"Pause",
-  stop:"Stop",record:"Record",
-  beat:"BEAT",vocal:"VOCALS",audio:"AUDIO",
-  mute:"MUTE",solo:"SOLO",
-  readyTrack:"READY",recording:"RECORDING",
-  noTracks:"No tracks",trackCount:n=>n+" tracks",
-  importTitle:"Choose MP3 or WAV",
-  invalid:"Only MP3 and WAV files are supported",
-  decodeError:"Could not open audio file",
-  saved:"Project saved",
-  saveError:"Could not save project",
-  noClip:"Select an audio clip first",
-  splitError:"Cannot split here",
-  deleted:"Clip deleted",
-  undone:"Action undone",
-  micError:"Could not access microphone",
-  micUnsupported:"Recording is not supported in this browser",
-  recordingSaved:"Recording added to track",
-  exportError:"Could not create WAV",
-  exporting:"Creating WAV...",
-  exported:"WAV is ready",
-  noAudio:"There is no audio to export",
-  beatName:"Beat",vocalName:"Vocals",
-  newVocal:"Vocals",
-  moveUp:"Up",moveDown:"Down",
-  start:"Start",empty:"Import a beat or audio to begin",
-  confirmDelete:"Delete selected clip?",
-  confirmProject:"Replace the current project with the saved one?",
-  language:"Language"
- }
-};
-
-let lang=localStorage.getItem("junkdoit-language")||"ru";
+const dict={
+ru:{
+playlist:"ПЛЕЙЛИСТ",mixer:"МИКШЕР",vocal:"ОБРАБОТКА",piano:"PIANO ROLL",project:"ПРОЕКТ",
+arrangement:"Аранжировка",addBeat:"＋ БИТ",addAudio:"＋ АУДИО",addTrack:"＋ ДОРОЖКА",split:"РАЗРЕЗАТЬ",copy:"КОПИЯ",delete:"УДАЛИТЬ",zoom:"Масштаб",selected:"Выбранный фрагмент",
+mixerTitle:"Микшер",master:"Главный канал",masterVol:"Общая громкость",vocalTitle:"Обработка вокала",eq:"Эквалайзер",low:"Низкие частоты",mid:"Средние частоты",high:"Высокие частоты",compressor:"Компрессор",threshold:"Порог",ratio:"Сжатие",effects:"Эффекты",reverb:"Реверберация",reverbMix:"Количество реверберации",delay:"Задержка / Echo",delayMix:"Количество задержки",pitch:"Транспонирование",semitones:"Полутоны",pitchNote:"Изменяет высоту тона воспроизведения. Это не автоматический Auto-Tune.",clear:"ОЧИСТИТЬ",midiInfo:"Нажимай на клетки, чтобы создавать ноты",projectTitle:"Проект",projectDesc:"Сохраняй работу на устройстве и экспортируй готовое сведение.",save:"СОХРАНИТЬ ПРОЕКТ",load:"ЗАГРУЗИТЬ ПРОЕКТ",export:"ЭКСПОРТ WAV",formats:"Форматы аудио",local:"Проект хранится в локальном хранилище браузера.",
+ready:"ГОТОВ",beat:"БИТ",vocalTrack:"ВОКАЛ",audioTrack:"АУДИО",mute:"MUTE",solo:"SOLO",noClip:"Нет выбранного фрагмента",saved:"Проект сохранён",loaded:"Проект загружен",invalid:"Поддерживаются только MP3 и WAV",decode:"Не удалось открыть файл",mic:"Нет доступа к микрофону",recording:"ЗАПИСЬ",recordSaved:"Запись добавлена",noAudio:"Нет аудио для экспорта",exporting:"Создание WAV...",exported:"WAV готов",splitError:"Нельзя разрезать в этой точке",copied:"Фрагмент скопирован",deleted:"Фрагмент удалён",undone:"Отменено",track:"Дорожка",tracks:"дорожек",pitchVal:"0",language:"Язык",volume:"Громкость",pan:"Панорама",clearConfirm:"Очистить все ноты?"
+},
+en:{
+playlist:"PLAYLIST",mixer:"MIXER",vocal:"VOCAL FX",piano:"PIANO ROLL",project:"PROJECT",
+arrangement:"Arrangement",addBeat:"＋ BEAT",addAudio:"＋ AUDIO",addTrack:"＋ TRACK",split:"SPLIT",copy:"COPY",delete:"DELETE",zoom:"Zoom",selected:"Selected clip",
+mixerTitle:"Mixer",master:"Master channel",masterVol:"Master volume",vocalTitle:"Vocal processing",eq:"Equalizer",low:"Low frequencies",mid:"Mid frequencies",high:"High frequencies",compressor:"Compressor",threshold:"Threshold",ratio:"Ratio",effects:"Effects",reverb:"Reverb",reverbMix:"Reverb amount",delay:"Delay / Echo",delayMix:"Delay amount",pitch:"Transpose",semitones:"Semitones",pitchNote:"Changes playback pitch. This is not automatic Auto-Tune.",clear:"CLEAR",midiInfo:"Tap cells to create notes",projectTitle:"Project",projectDesc:"Save your work on this device and export the final mix.",save:"SAVE PROJECT",load:"LOAD PROJECT",export:"EXPORT WAV",formats:"Audio formats",local:"Project is stored in this browser's local storage.",
+ready:"READY",beat:"BEAT",vocalTrack:"VOCALS",audioTrack:"AUDIO",mute:"MUTE",solo:"SOLO",noClip:"No clip selected",saved:"Project saved",loaded:"Project loaded",invalid:"Only MP3 and WAV are supported",decode:"Could not open file",mic:"Microphone access denied",recording:"RECORDING",recordSaved:"Recording added",noAudio:"No audio to export",exporting:"Rendering WAV...",exported:"WAV ready",splitError:"Cannot split here",copied:"Clip copied",deleted:"Clip deleted",undone:"Undone",track:"Track",tracks:"tracks",pitchVal:"0",language:"Language",volume:"Volume",pan:"Pan",clearConfirm:"Clear all notes?"
+}};
+let lang=localStorage.getItem("jd-lang")||"ru";
 const $=id=>document.getElementById(id);
-const tr=(key,...args)=>{
- const v=I18N[lang][key];
- return typeof v==="function"?v(...args):(v||key);
-};
-
-function applyLanguage(){
+const t=k=>dict[lang][k]||k;
+function say(k){toast(t(k))}
+function applyLang(){
  document.documentElement.lang=lang;
- document.querySelectorAll("[data-i18n]").forEach(el=>{
-  el.textContent=tr(el.dataset.i18n);
- });
- $("languageSelect").value=lang;
- $("playBtn").title=tr("play");
- $("stopBtn").title=tr("stop");
- $("recordBtn").title=tr("record");
- render();
+ document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
+ $("language").value=lang;render();
 }
-$("languageSelect").addEventListener("change",e=>{
- lang=e.target.value;
- localStorage.setItem("junkdoit-language",lang);
- applyLanguage();
-});
+$("language").value=lang;
+$("language").onchange=e=>{lang=e.target.value;localStorage.setItem("jd-lang",lang);applyLang()};
 
-let audioCtx=null;
-let tracks=[];
-let clips=[];
-let selectedClip=null;
-let pendingImport="beat";
-let pxPerSec=75;
-let playPosition=0;
-let isPlaying=false;
-let recorder=null;
-let recordingStream=null;
-let recordingStart=0;
-let animationFrame=null;
-let activeSources=[];
-let undoStack=[];
-let clipId=0;
-let trackId=0;
-let projectDuration=180;
+let ctx=null,masterGain=null,eqLow,eqMid,eqHigh,compressor,reverbGain,delayGain,delayNode;
+let tracks=[],clips=[],selected=null,clipNo=0,trackNo=0,position=0,playing=false,raf=null,sources=[];
+let px=70,stream=null,recorder=null,recChunks=[],recordStart=0,midi=[];
+let duration=90,projectBpm=120;
 
-const timeline=$("timeline");
-const timelineScroll=$("timelineScroll");
-
-async function audioReady(){
- if(!audioCtx){
-  const AC=window.AudioContext||window.webkitAudioContext;
-  if(!AC)throw new Error("AudioContext unavailable");
-  audioCtx=new AC();
- }
- if(audioCtx.state==="suspended")await audioCtx.resume();
- return audioCtx;
-}
-
-function toast(message){
- const el=$("toast");
- el.textContent=message;
- el.classList.add("show");
- clearTimeout(toast.timer);
- toast.timer=setTimeout(()=>el.classList.remove("show"),2200);
-}
-function setStatus(message){$("status").textContent=message}
-function fmtTime(sec){
- sec=Math.max(0,Math.floor(sec||0));
- return String(Math.floor(sec/60)).padStart(2,"0")+":"+
- String(sec%60).padStart(2,"0");
-}
-function getDuration(){
- let max=30;
- clips.forEach(c=>max=Math.max(max,c.start+c.duration+5));
- return Math.max(max,projectDuration);
-}
-function snapshot(){
- undoStack.push({
-  tracks:tracks.map(t=>({...t})),
-  clips:clips.map(c=>({...c}))
- });
- if(undoStack.length>30)undoStack.shift();
-}
-function addTrack(type,name){
- const t={id:++trackId,type,name,muted:false,solo:false};
- tracks.push(t);
- render();
- return t;
-}
-function ensureTrack(type){
- let t=tracks.find(x=>x.type===type);
- if(!t)t=addTrack(type,type==="beat"?tr("beatName"):tr("newVocal"));
- return t;
-}
-
-function waveform(buffer){
- const bars=54;
- const data=buffer.getChannelData(0);
- let html="";
- for(let i=0;i<bars;i++){
-  const start=Math.floor(i/bars*data.length);
-  const end=Math.max(start+1,Math.floor((i+1)/bars*data.length));
-  let peak=0;
-  for(let j=start;j<end;j+=Math.max(1,Math.floor((end-start)/80))){
-   peak=Math.max(peak,Math.abs(data[j]));
+async function audio(){
+ if(!ctx){
+  ctx=new (window.AudioContext||window.webkitAudioContext)();
+  masterGain=ctx.createGain();
+  eqLow=ctx.createBiquadFilter();eqLow.type="lowshelf";eqLow.frequency.value=180;
+  eqMid=ctx.createBiquadFilter();eqMid.type="peaking";eqMid.frequency.value=1200;eqMid.Q.value=1;
+  eqHigh=ctx.createBiquadFilter();eqHigh.type="highshelf";eqHigh.frequency.value=6000;
+  compressor=ctx.createDynamicsCompressor();
+  reverbGain=ctx.createGain();reverbGain.gain.value=0;
+  delayNode=ctx.createDelay(2);delayNode.delayTime.value=.32;
+  delayGain=ctx.createGain();delayGain.gain.value=0;
+  const feedback=ctx.createGain();feedback.gain.value=.28;
+  eqLow.connect(eqMid);eqMid.connect(eqHigh);eqHigh.connect(compressor);
+  compressor.connect(masterGain);masterGain.connect(ctx.destination);
+  // Auxiliary delay path
+  compressor.connect(delayNode);delayNode.connect(delayGain);
+  delayGain.connect(masterGain);delayGain.connect(feedback);feedback.connect(delayNode);
+  // Simple generated reverb impulse
+  const impulse=ctx.createBuffer(2,ctx.sampleRate*1.6,ctx.sampleRate);
+  for(let ch=0;ch<2;ch++){
+   const d=impulse.getChannelData(ch);
+   for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2);
   }
-  const h=Math.max(3,Math.round(peak*35));
-  html+="<i style='height:"+h+"px'></i>";
+  const convolver=ctx.createConvolver();convolver.buffer=impulse;
+  compressor.connect(convolver);convolver.connect(reverbGain);reverbGain.connect(masterGain);
  }
- return html;
+ if(ctx.state==="suspended")await ctx.resume();
+ return ctx;
 }
-
+function toast(msg){
+ const el=$("toast");el.textContent=msg;el.classList.add("show");
+ clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2200);
+}
+function fmt(n){n=Math.floor(Math.max(0,n));return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
+function snap(){return {tracks:tracks.map(x=>({...x})),clips:clips.map(x=>({...x}))}}
+let undo=[];
+function saveUndo(){undo.push(snap());if(undo.length>25)undo.shift()}
+function addTrack(type){
+ const names={beat:t("beat"),vocal:t("vocalTrack"),audio:t("audioTrack")};
+ const tr={id:++trackNo,type,name:names[type]+" "+(tracks.filter(x=>x.type===type).length+1),volume:1,pan:0,muted:false,solo:false};
+ tracks.push(tr);render();return tr;
+}
+function waveform(b){
+ let out="";const d=b.getChannelData(0);
+ for(let i=0;i<45;i++){
+  const a=Math.floor(i/45*d.length),z=Math.min(d.length,Math.floor((i+1)/45*d.length));
+  let p=0;for(let j=a;j<z;j+=Math.max(1,Math.floor((z-a)/50)))p=Math.max(p,Math.abs(d[j]));
+  out+="<i style='height:"+Math.max(2,p*18)+"px'></i>";
+ }return out;
+}
+function addClip(buffer,name,type,track,start,blob){
+ const c={id:++clipNo,buffer,name,type,trackId:track.id,start,offset:0,duration:buffer.duration,blob,wave:waveform(buffer)};
+ clips.push(c);duration=Math.max(duration,start+c.duration+10);selected=c.id;render();
+}
 function render(){
- $("trackLabels").innerHTML="";
- const oldHead=$("playhead");
- timeline.innerHTML="";
- timeline.appendChild(oldHead);
-
- const width=getDuration()*pxPerSec;
- timeline.style.width=width+"px";
- timeline.style.minHeight=(tracks.length*92)+"px";
-
- tracks.forEach((track,index)=>{
-  const label=document.createElement("div");
-  label.className="trackLabel";
-  const name=document.createElement("div");
-  name.className="trackName";
-  name.textContent=track.name;
-  const actions=document.createElement("div");
-  actions.className="trackActions";
-
-  const mute=document.createElement("button");
-  mute.textContent=tr("mute");
-  mute.classList.toggle("active",track.muted);
-  mute.onclick=()=>{track.muted=!track.muted;render()};
-
-  const solo=document.createElement("button");
-  solo.textContent=tr("solo");
-  solo.classList.toggle("active",track.solo);
-  solo.onclick=()=>{track.solo=!track.solo;render()};
-
-  actions.append(mute,solo);
-
-  const moves=document.createElement("div");
-  moves.className="moveButtons";
-  const up=document.createElement("button");
-  up.textContent="↑";
-  up.title=tr("moveUp");
-  up.disabled=index===0;
-  up.onclick=()=>{
-   snapshot();
-   [tracks[index-1],tracks[index]]=[tracks[index],tracks[index-1]];
-   render();
-  };
-  const down=document.createElement("button");
-  down.textContent="↓";
-  down.title=tr("moveDown");
-  down.disabled=index===tracks.length-1;
-  down.onclick=()=>{
-   snapshot();
-   [tracks[index+1],tracks[index]]=[tracks[index],tracks[index+1]];
-   render();
-  };
-  moves.append(up,down);
-  label.append(name,actions,moves);
-  $("trackLabels").appendChild(label);
-
-  const lane=document.createElement("div");
-  lane.className="lane";
-  lane.dataset.trackId=track.id;
-  timeline.appendChild(lane);
- });
-
- clips.forEach(clip=>{
-  const trackIndex=tracks.findIndex(t=>t.id===clip.trackId);
-  if(trackIndex<0)return;
-  const lane=timeline.children[trackIndex+1];
-  if(!lane)return;
-
-  const el=document.createElement("div");
-  el.className="clip"+(clip.type==="beat"?" beat":"");
-  el.style.left=(clip.start*pxPerSec)+"px";
-  el.style.width=Math.max(18,clip.duration*pxPerSec)+"px";
-  el.style.borderColor=selectedClip===clip.id?"#fff":"";
-  el.dataset.clipId=clip.id;
-
-  const name=document.createElement("div");
-  name.className="clipName";
-  name.textContent=clip.name;
-  const wave=document.createElement("div");
-  wave.className="wave";
-  wave.innerHTML=clip.wave||"";
-  const left=document.createElement("div");
-  left.className="handle left";
-  const right=document.createElement("div");
-  right.className="handle right";
-  el.append(name,wave,left,right);
-  lane.appendChild(el);
-
-  el.addEventListener("click",e=>{
-   e.stopPropagation();
-   selectedClip=clip.id;
-   render();
-  });
-
-  el.addEventListener("pointerdown",e=>{
-   if(e.target.classList.contains("handle"))return;
-   e.preventDefault();
-   e.stopPropagation();
-   selectedClip=clip.id;
-   const startX=e.clientX;
-   const originalStart=clip.start;
-   const id=clip.id;
-   el.setPointerCapture(e.pointerId);
-   const move=ev=>{
-    const current=clips.find(c=>c.id===id);
-    if(!current)return;
-    current.start=Math.max(0,originalStart+(ev.clientX-startX)/pxPerSec);
-    el.style.left=(current.start*pxPerSec)+"px";
-    updatePlayhead();
+ const timeline=$("timeline"),lanes=$("lanes"),ruler=$("ruler");
+ timeline.style.width=(duration*px)+"px";
+ lanes.innerHTML="";ruler.innerHTML="";
+ for(let s=0;s<=duration;s+=5){const x=document.createElement("span");x.style.left=s*px+"px";x.textContent=fmt(s);ruler.appendChild(x)}
+ tracks.forEach(tr=>{
+  const lane=document.createElement("div");lane.className="track";lane.style.width=(duration*px)+"px";
+  const title=document.createElement("div");title.className="track-title";title.textContent=tr.name;lane.appendChild(title);
+  clips.filter(c=>c.trackId===tr.id).forEach(c=>{
+   const el=document.createElement("div");el.className="clip "+(c.type==="beat"?"beat ":"")+(selected===c.id?"selected":"");
+   el.style.left=c.start*px+"px";el.style.width=Math.max(20,c.duration*px)+"px";
+   const b=document.createElement("b");b.textContent=c.name;
+   const wave=document.createElement("div");wave.className="wave";wave.innerHTML=c.wave;
+   const l=document.createElement("div");l.className="handle l";
+   const r=document.createElement("div");r.className="handle r";
+   el.append(b,wave,l,r);lane.appendChild(el);
+   el.onclick=e=>{e.stopPropagation();selected=c.id;render()};
+   el.onpointerdown=e=>{
+    if(e.target.classList.contains("handle"))return;
+    e.preventDefault();e.stopPropagation();saveUndo();selected=c.id;
+    const sx=e.clientX,ss=c.start;el.setPointerCapture(e.pointerId);
+    const move=ev=>{c.start=Math.max(0,ss+(ev.clientX-sx)/px);el.style.left=c.start*px+"px";};
+    const end=()=>{el.removeEventListener("pointermove",move);el.removeEventListener("pointerup",end);render()};
+    el.addEventListener("pointermove",move);el.addEventListener("pointerup",end);
    };
-   const end=()=>{
-    el.removeEventListener("pointermove",move);
-    el.removeEventListener("pointerup",end);
-    el.removeEventListener("pointercancel",end);
-    render();
-   };
-   snapshot();
-   el.addEventListener("pointermove",move);
-   el.addEventListener("pointerup",end);
-   el.addEventListener("pointercancel",end);
-  });
-
-  [left,right].forEach((handle,side)=>{
-   handle.addEventListener("pointerdown",e=>{
-    e.preventDefault();e.stopPropagation();
-    snapshot();
-    const startX=e.clientX;
-    const original={start:clip.start,offset:clip.offset,duration:clip.duration};
-    handle.setPointerCapture(e.pointerId);
+   [l,r].forEach((h,i)=>h.onpointerdown=e=>{
+    e.preventDefault();e.stopPropagation();saveUndo();
+    const sx=e.clientX,old={start:c.start,offset:c.offset,duration:c.duration};
+    h.setPointerCapture(e.pointerId);
     const move=ev=>{
-     const dx=(ev.clientX-startX)/pxPerSec;
-     if(side===0){
-      const delta=Math.max(-original.offset,Math.min(dx,original.duration-0.1));
-      clip.start=original.start+delta;
-      clip.offset=original.offset+delta;
-      clip.duration=original.duration-delta;
-     }else{
-      clip.duration=Math.max(.1,Math.min(original.duration+dx,
-       clip.buffer.duration-clip.offset));
-     }
-     el.style.left=(clip.start*pxPerSec)+"px";
-     el.style.width=Math.max(18,clip.duration*pxPerSec)+"px";
+     const dx=(ev.clientX-sx)/px;
+     if(i===0){const d=Math.max(-old.offset,Math.min(dx,old.duration-.1));c.start=old.start+d;c.offset=old.offset+d;c.duration=old.duration-d}
+     else c.duration=Math.max(.1,Math.min(old.duration+dx,c.buffer.duration-c.offset));
+     el.style.left=c.start*px+"px";el.style.width=Math.max(20,c.duration*px)+"px";
     };
-    const end=()=>{
-     handle.removeEventListener("pointermove",move);
-     handle.removeEventListener("pointerup",end);
-     handle.removeEventListener("pointercancel",end);
-     render();
-    };
-    handle.addEventListener("pointermove",move);
-    handle.addEventListener("pointerup",end);
-    handle.addEventListener("pointercancel",end);
+    const end=()=>{h.removeEventListener("pointermove",move);h.removeEventListener("pointerup",end);render()};
+    h.addEventListener("pointermove",move);h.addEventListener("pointerup",end);
    });
   });
+  lanes.appendChild(lane);
  });
-
- if(!tracks.length){
-  const empty=document.createElement("div");
-  empty.className="empty";
-  empty.textContent=tr("empty");
-  timeline.appendChild(empty);
- }
- $("trackCount").textContent=tr("trackCount",tracks.length);
- updatePlayhead();
- drawRuler();
+ $("head").style.left=position*px+"px";
+ $("clipDetails").textContent=clips.find(c=>c.id===selected)?.name||t("noClip");
+ renderMixer();
 }
-
-function drawRuler(){
- const ruler=$("ruler");
- ruler.innerHTML="";
- const duration=getDuration();
- ruler.style.width=(duration*pxPerSec)+"px";
- for(let sec=0;sec<=duration;sec+=5){
-  const tick=document.createElement("div");
-  tick.className="tick";
-  tick.style.left=(sec*pxPerSec)+"px";
-  tick.textContent=fmtTime(sec);
-  ruler.appendChild(tick);
- }
+function renderMixer(){
+ const box=$("channels");box.innerHTML="";
+ tracks.forEach(tr=>{
+  const card=document.createElement("div");card.className="mixer-channel";
+  const title=document.createElement("h3");title.textContent=tr.name;
+  const row=document.createElement("div");row.className="row";
+  const vol=document.createElement("div");vol.style.flex="1";
+  vol.innerHTML="<div class='small'>"+t("volume")+"</div>";
+  const v=document.createElement("input");v.type="range";v.min=0;v.max=150;v.value=tr.volume*100;
+  v.oninput=()=>{tr.volume=Number(v.value)/100;vl.textContent=v.value+"%"};
+  const vl=document.createElement("b");vl.className="small";vl.textContent=v.value+"%";
+  vol.append(v,vl);
+  const pan=document.createElement("div");pan.style.width="35%";pan.innerHTML="<div class='small'>"+t("pan")+"</div>";
+  const p=document.createElement("input");p.type="range";p.min=-100;p.max=100;p.value=tr.pan*100;p.oninput=()=>tr.pan=Number(p.value)/100;
+  pan.append(p);row.append(vol,pan);
+  const buttons=document.createElement("div");buttons.className="track-controls";
+  ["mute","solo"].forEach(k=>{const b=document.createElement("button");b.textContent=t(k);b.classList.toggle("active",tr[k]);b.onclick=()=>{tr[k]=!tr[k];renderMixer()};buttons.append(b)});
+  card.append(title,row,buttons);box.append(card);
+ });
 }
-function updatePlayhead(){
- const head=$("playhead");
- head.style.left=(playPosition*pxPerSec)+"px";
- $("timer").textContent=fmtTime(playPosition);
-}
-timelineScroll.addEventListener("scroll",()=>{
- $("rulerScroll").scrollLeft=timelineScroll.scrollLeft;
-});
-timeline.addEventListener("pointerdown",e=>{
+function updateHead(){ $("head").style.left=position*px+"px";$("clock").textContent=fmt(position)}
+$("timeline").addEventListener("pointerdown",e=>{
  if(e.target.closest(".clip"))return;
- const rect=timeline.getBoundingClientRect();
- const x=e.clientX-rect.left+timelineScroll.scrollLeft;
- playPosition=Math.max(0,x/pxPerSec);
- updatePlayhead();
+ const r=$("timeline").getBoundingClientRect();
+ position=Math.max(0,(e.clientX-r.left+$("timelineScroll").scrollLeft)/px);updateHead();
 });
-
-function openImport(type){
- pendingImport=type;
- $("fileInput").value="";
- $("fileInput").click();
-}
-$("beatBtn").onclick=()=>openImport("beat");
-$("audioBtn").onclick=()=>openImport("audio");
-
-$("fileInput").addEventListener("change",async e=>{
- const file=e.target.files[0];
- if(!file)return;
- const ext=file.name.split(".").pop().toLowerCase();
- if(!["mp3","wav"].includes(ext)){
-  toast(tr("invalid"));return;
- }
+$("zoom").oninput=e=>{px=Number(e.target.value);$("zoomVal").textContent=px+"%";render()};
+$("addBeat").onclick=()=>pick("beat");
+$("addAudio").onclick=()=>pick("audio");
+$("addVocal").onclick=()=>{saveUndo();addTrack("vocal")};
+let importType="beat";
+function pick(type){importType=type;$("file").value="";$("file").click()}
+$("file").onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ if(!/\.(mp3|wav)$/i.test(file.name)){toast(t("invalid"));return}
  try{
-  await audioReady();
-  const buffer=await audioCtx.decodeAudioData(await file.arrayBuffer());
-  snapshot();
-  let track;
-  if(pendingImport==="beat"){
-   track=ensureTrack("beat");
-  }else{
-   track=tracks.find(t=>t.type==="vocal")||addTrack("vocal",tr("newVocal"));
-  }
-  const clip={
-   id:++clipId,trackId:track.id,type:track.type,
-   name:file.name,buffer,blob:file,
-   start:pendingImport==="beat"?0:playPosition,
-   offset:0,duration:buffer.duration,
-   wave:waveform(buffer)
-  };
-  clips.push(clip);
-  selectedClip=clip.id;
-  projectDuration=Math.max(projectDuration,clip.start+clip.duration+5);
-  render();
-  toast(file.name);
- }catch(err){
-  console.error(err);
-  toast(tr("decodeError"));
- }
+  await audio();const buf=await ctx.decodeAudioData(await file.arrayBuffer());saveUndo();
+  let track=tracks.find(x=>x.type===importType);
+  if(!track)track=addTrack(importType);
+  addClip(buf,file.name,importType,track,importType==="beat"?0:position,file);
+ }catch(err){console.error(err);toast(t("decode"))}
+};
+$("split").onclick=()=>{
+ const c=clips.find(x=>x.id===selected);if(!c){toast(t("noClip"));return}
+ const d=position-c.start;if(d<.1||d>c.duration-.1){toast(t("splitError"));return}
+ saveUndo();const second={...c,id:++clipNo,start:position,offset:c.offset+d,duration:c.duration-d};c.duration=d;clips.push(second);selected=second.id;render();
+};
+$("copy").onclick=()=>{
+ const c=clips.find(x=>x.id===selected);if(!c){toast(t("noClip"));return}
+ saveUndo();clips.push({...c,id:++clipNo,start:c.start+c.duration+.1});selected=clipNo;render();toast(t("copied"));
+};
+$("delete").onclick=()=>{
+ if(!selected)return;saveUndo();clips=clips.filter(x=>x.id!==selected);selected=null;render();toast(t("deleted"));
+};
+$("home").onclick=()=>{position=0;updateHead()};
+$("master").oninput=e=>{if(masterGain)masterGain.gain.value=e.target.value/100;$("masterVal").textContent=e.target.value+"%"};
+["low","mid","high","threshold","ratio"].forEach(id=>$(id).oninput=e=>{
+ const val=Number(e.target.value);
+ if(id==="low"&&eqLow)eqLow.gain.value=val;
+ if(id==="mid"&&eqMid)eqMid.gain.value=val;
+ if(id==="high"&&eqHigh)eqHigh.gain.value=val;
+ if(id==="threshold"&&compressor)compressor.threshold.value=val;
+ if(id==="ratio"&&compressor)compressor.ratio.value=val;
+ $(id+"Val").textContent=id==="ratio"?val+":1":val+" dB";
 });
+$("reverb").onchange=e=>{if(reverbGain)reverbGain.gain.value=e.target.checked?Number($("reverbMix").value)/100*.6:0};
+$("reverbMix").oninput=e=>{ $("reverbVal").textContent=e.target.value+"%";if(reverbGain&&$("reverb").checked)reverbGain.gain.value=e.target.value/100*.6};
+$("delay").onchange=e=>{if(delayGain)delayGain.gain.value=e.target.checked?Number($("delayMix").value)/100*.55:0};
+$("delayMix").oninput=e=>{ $("delayVal").textContent=e.target.value+"%";if(delayGain&&$("delay").checked)delayGain.gain.value=e.target.value/100*.55};
+$("pitch").oninput=e=>$("pitchVal").textContent=e.target.value;
 
-$("vocalBtn").onclick=()=>{
- snapshot();
- const t=addTrack("vocal",tr("newVocal")+" "+(tracks.filter(x=>x.type==="vocal").length+1));
- selectedClip=null;
- toast(t.name);
-};
-
-$("splitBtn").onclick=()=>{
- const clip=clips.find(c=>c.id===selectedClip);
- if(!clip){toast(tr("noClip"));return}
- const relative=playPosition-clip.start;
- if(relative<=0.05||relative>=clip.duration-0.05){
-  toast(tr("splitError"));return;
- }
- snapshot();
- const second={
-  ...clip,id:++clipId,
-  start:playPosition,
-  offset:clip.offset+relative,
-  duration:clip.duration-relative
- };
- clip.duration=relative;
- clips.push(second);
- selectedClip=second.id;
- render();
-};
-
-$("deleteBtn").onclick=()=>{
- if(!selectedClip){toast(tr("noClip"));return}
- if(!confirm(tr("confirmDelete")))return;
- snapshot();
- clips=clips.filter(c=>c.id!==selectedClip);
- selectedClip=null;
- render();
- toast(tr("deleted"));
-};
-
-$("undoBtn").onclick=()=>{
- const previous=undoStack.pop();
- if(!previous){toast(tr("undone"));return}
- tracks=previous.tracks;
- clips=previous.clips;
- selectedClip=null;
- render();
- toast(tr("undone"));
-};
-
-$("zoomInput").addEventListener("input",e=>{
- pxPerSec=Number(e.target.value);
- $("zoomValue").textContent=pxPerSec+"%";
- render();
-});
-
-function stopPlayback(){
- isPlaying=false;
- activeSources.forEach(s=>{try{s.stop()}catch(e){}});
- activeSources=[];
- if(animationFrame)cancelAnimationFrame(animationFrame);
- animationFrame=null;
- $("playBtn").textContent="▶";
+async function stop(){
+ playing=false;sources.forEach(s=>{try{s.stop()}catch(e){}});sources=[];
+ if(raf)cancelAnimationFrame(raf);raf=null;$("play").textContent="▶";
 }
 async function play(){
- if(isPlaying){stopPlayback();return}
- if(!clips.length){toast(tr("noAudio"));return}
- try{
-  await audioReady();
-  stopPlayback();
-  const startAt=playPosition;
-  const started=audioCtx.currentTime;
-  const anySolo=tracks.some(t=>t.solo);
-  activeSources=[];
-  clips.forEach(c=>{
-   const track=tracks.find(t=>t.id===c.trackId);
-   if(!track||track.muted||(anySolo&&!track.solo))return;
-   const clipEnd=c.start+c.duration;
-   if(clipEnd<=startAt)return;
-   const source=audioCtx.createBufferSource();
-   const gain=audioCtx.createGain();
-   source.buffer=c.buffer;
-   source.connect(gain);
-   gain.connect(audioCtx.destination);
-   const delay=Math.max(0,c.start-startAt);
-   const offset=c.offset+Math.max(0,startAt-c.start);
-   const duration=Math.max(0,c.duration-Math.max(0,startAt-c.start));
-   if(duration<=0)return;
-   source.start(started+delay,offset,duration);
-   activeSources.push(source);
-  });
-  isPlaying=true;
-  $("playBtn").textContent="Ⅱ";
-  const frame=()=>{
-   if(!isPlaying)return;
-   playPosition=startAt+(audioCtx.currentTime-started);
-   updatePlayhead();
-   if(playPosition>=getDuration()){
-    stopPlayback();playPosition=0;updatePlayhead();return;
-   }
-   animationFrame=requestAnimationFrame(frame);
-  };
-  frame();
- }catch(err){console.error(err);toast(tr("decodeError"))}
+ if(playing){stop();return}
+ if(!clips.length)return;
+ await audio();stop();
+ const start=position,when=ctx.currentTime,solo=tracks.some(x=>x.solo);
+ sources=[];
+ clips.forEach(c=>{
+  const tr=tracks.find(x=>x.id===c.trackId);
+  if(!tr||tr.muted||(solo&&!tr.solo)||c.start+c.duration<=start)return;
+  const src=ctx.createBufferSource(),gain=ctx.createGain(),pan=ctx.createStereoPanner();
+  src.buffer=c.buffer;
+  const semis=Number($("pitch").value);
+  if(c.type!=="beat")src.detune.value=semis*100;
+  gain.gain.value=tr.volume;
+  pan.pan.value=tr.pan;
+  src.connect(gain);gain.connect(pan);pan.connect(eqLow);
+  const delay=Math.max(0,c.start-start),offset=c.offset+Math.max(0,start-c.start);
+  const len=Math.min(c.duration-Math.max(0,start-c.start),c.buffer.duration-offset);
+  if(len>0){src.start(when+delay,offset,len);sources.push(src)}
+ });
+ playing=true;$("play").textContent="Ⅱ";
+ function tick(){if(!playing)return;position=start+(ctx.currentTime-when);updateHead();if(position>duration){stop();position=0;updateHead();return}raf=requestAnimationFrame(tick)}
+ tick();
 }
-$("playBtn").onclick=play;
-$("stopBtn").onclick=()=>{
- stopPlayback();playPosition=0;updatePlayhead();
-};
-$("toStartBtn").onclick=()=>{
- playPosition=0;updatePlayhead();
-};
-
-async function startRecording(){
- if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){
-  toast(tr("micUnsupported"));return;
- }
+$("play").onclick=play;
+$("stop").onclick=()=>{stop();position=0;updateHead()};
+$("record").onclick=async()=>{
+ if(recorder&&recorder.state!=="inactive"){recorder.stop();return}
  try{
-  await audioReady();
-  recordingStream=await navigator.mediaDevices.getUserMedia({audio:true});
-  const mimeTypes=["audio/mp4","audio/webm;codecs=opus","audio/webm"];
-  const mime=mimeTypes.find(t=>MediaRecorder.isTypeSupported(t));
-  recorder=mime?new MediaRecorder(recordingStream,{mimeType:mime}):new MediaRecorder(recordingStream);
-  const chunks=[];
-  recordingStart=playPosition;
-  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  await audio();stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  recorder=new MediaRecorder(stream);
+  recChunks=[];recordStart=position;
+  recorder.ondataavailable=e=>{if(e.data.size)recChunks.push(e.data)};
   recorder.onstop=async()=>{
-   recordingStream.getTracks().forEach(t=>t.stop());
-   recordingStream=null;
+   stream.getTracks().forEach(x=>x.stop());
    try{
-    const blob=new Blob(chunks,{type:recorder.mimeType||"audio/mp4"});
-    const buffer=await audioCtx.decodeAudioData(await blob.arrayBuffer());
-    snapshot();
-    const track=addTrack("vocal",tr("newVocal")+" "+(tracks.filter(t=>t.type==="vocal").length+1));
-    const clip={
-     id:++clipId,trackId:track.id,type:"vocal",
-     name:tr("vocal")+" "+clipId,buffer,blob,
-     start:recordingStart,offset:0,duration:buffer.duration,
-     wave:waveform(buffer)
-    };
-    clips.push(clip);
-    selectedClip=clip.id;
-    projectDuration=Math.max(projectDuration,clip.start+clip.duration+5);
-    render();
-    toast(tr("recordingSaved"));
-   }catch(err){
-    console.error(err);
-    toast(tr("decodeError"));
-   }
-   setStatus(tr("ready"));
-   $("recordBtn").textContent="●";
+    const blob=new Blob(recChunks,{type:recorder.mimeType||"audio/webm"});
+    const buf=await ctx.decodeAudioData(await blob.arrayBuffer());
+    let tr=addTrack("vocal");addClip(buf,"Vocal take", "vocal",tr,recordStart,blob);toast(t("recordSaved"));
+   }catch(e){toast(t("decode"))}
+   $("record").textContent="●";$("status").textContent=t("ready");
   };
-  recorder.start();
-  setStatus(tr("recording"));
-  $("recordBtn").textContent="■";
-  if(clips.length)await play();
- }catch(err){
-  console.error(err);
-  toast(tr("micError"));
- }
-}
-function stopRecording(){
- if(recorder&&recorder.state!=="inactive")recorder.stop();
- stopPlayback();
-}
-$("recordBtn").onclick=()=>{
- if(recorder&&recorder.state!=="inactive")stopRecording();
- else startRecording();
+  recorder.start();$("record").textContent="■";$("status").textContent=t("recording");play();
+ }catch(e){console.error(e);toast(t("mic"))}
 };
-
-function audioBufferToWav(buffer){
- const channels=buffer.numberOfChannels;
- const sampleRate=buffer.sampleRate;
- const frames=buffer.length;
- const bytesPerSample=2;
- const dataSize=frames*channels*bytesPerSample;
- const ab=new ArrayBuffer(44+dataSize);
- const view=new DataView(ab);
- function writeString(offset,str){
-  for(let i=0;i<str.length;i++)view.setUint8(offset+i,str.charCodeAt(i));
- }
- writeString(0,"RIFF");
- view.setUint32(4,36+dataSize,true);
- writeString(8,"WAVE");
- writeString(12,"fmt ");
- view.setUint32(16,16,true);
- view.setUint16(20,1,true);
- view.setUint16(22,channels,true);
- view.setUint32(24,sampleRate,true);
- view.setUint32(28,sampleRate*channels*bytesPerSample,true);
- view.setUint16(32,channels*bytesPerSample,true);
- view.setUint16(34,16,true);
- writeString(36,"data");
- view.setUint32(40,dataSize,true);
- let offset=44;
- const data=Array.from({length:channels},(_,i)=>buffer.getChannelData(i));
- for(let i=0;i<frames;i++){
-  for(let ch=0;ch<channels;ch++){
-   let sample=Math.max(-1,Math.min(1,data[ch][i]));
-   view.setInt16(offset,sample<0?sample*32768:sample*32767,true);
-   offset+=2;
-  }
- }
+function wav(buffer){
+ const ch=2,n=buffer.length,rate=buffer.sampleRate,size=n*ch*2,ab=new ArrayBuffer(44+size),v=new DataView(ab);
+ const str=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+ str(0,"RIFF");v.setUint32(4,36+size,true);str(8,"WAVE");str(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,ch,true);v.setUint32(24,rate,true);v.setUint32(28,rate*4,true);v.setUint16(32,4,true);v.setUint16(34,16,true);str(36,"data");v.setUint32(40,size,true);
+ let o=44;for(let i=0;i<n;i++)for(let c=0;c<2;c++){let s=Math.max(-1,Math.min(1,buffer.getChannelData(Math.min(c,buffer.numberOfChannels-1))[i]));v.setInt16(o,s<0?s*32768:s*32767,true);o+=2}
  return new Blob([ab],{type:"audio/wav"});
 }
-
-$("exportBtn").onclick=async()=>{
- if(!clips.length){toast(tr("noAudio"));return}
+$("export").onclick=async()=>{
+ if(!clips.length){toast(t("noAudio"));return}
  try{
-  toast(tr("exporting"));
-  const sampleRate=44100;
-  const duration=Math.min(900,getDuration()+1);
-  const frames=Math.ceil(duration*sampleRate);
-  const Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext;
-  if(!Offline)throw new Error("OfflineAudioContext unavailable");
-  const offline=new Offline(2,frames,sampleRate);
-  const anySolo=tracks.some(t=>t.solo);
+  toast(t("exporting"));const rate=44100,secs=Math.min(600,duration+1);
+  const off=new OfflineAudioContext(2,Math.ceil(rate*secs),rate);
+  const solo=tracks.some(x=>x.solo);
   clips.forEach(c=>{
-   const track=tracks.find(t=>t.id===c.trackId);
-   if(!track||track.muted||(anySolo&&!track.solo))return;
-   const source=offline.createBufferSource();
-   source.buffer=c.buffer;
-   const gain=offline.createGain();
-   source.connect(gain);
-   gain.connect(offline.destination);
-   const start=Math.max(0,c.start);
-   const offset=c.offset;
-   const length=Math.min(c.duration,c.buffer.duration-offset,duration-start);
-   if(length>0)source.start(start,offset,length);
+   const tr=tracks.find(x=>x.id===c.trackId);
+   if(!tr||tr.muted||(solo&&!tr.solo))return;
+   const s=off.createBufferSource(),g=off.createGain(),p=off.createStereoPanner();
+   s.buffer=c.buffer;g.gain.value=tr.volume;p.pan.value=tr.pan;s.connect(g);g.connect(p);p.connect(off.destination);
+   const len=Math.min(c.duration,c.buffer.duration-c.offset,secs-c.start);
+   if(len>0)s.start(c.start,c.offset,len);
   });
-  const rendered=await offline.startRendering();
-  const wav=audioBufferToWav(rendered);
-  const url=URL.createObjectURL(wav);
-  const a=document.createElement("a");
-  a.href=url;a.download="JUNKDOIT-MIX.wav";
-  a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),10000);
-  toast(tr("exported"));
- }catch(err){
-  console.error(err);toast(tr("exportError"));
- }
+  const result=await off.startRendering(),blob=wav(result),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="JUNKDOIT-MIX.wav";a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);toast(t("exported"));
+ }catch(e){console.error(e);toast(t("decode"))}
 };
 
+// Piano Roll: интерактивная сетка MIDI-нот.
+const noteNames=["C5","B4","A#4","A4","G#4","G4","F#4","F4","E4","D#4","D4","C#4","C4","B3","A#3","A3"];
+function buildPiano(){
+ const grid=$("pianoGrid");grid.innerHTML="";
+ noteNames.forEach((name,row)=>{
+  const line=document.createElement("div");line.className="piano-row";
+  const label=document.createElement("span");label.textContent=name;line.append(label);
+  const keys=document.createElement("div");keys.className="keys";
+  for(let col=0;col<16;col++){
+   const b=document.createElement("button");
+   b.classList.toggle("on",midi.some(n=>n.row===row&&n.col===col));
+   b.onclick=()=>{
+    const found=midi.findIndex(n=>n.row===row&&n.col===col);
+    if(found>=0)midi.splice(found,1);else midi.push({row,col});
+    buildPiano();
+   };
+   keys.append(b);
+  }
+  line.append(keys);grid.append(line);
+ });
+ $("midiCount").textContent=midi.length+" MIDI";
+}
+$("clearMidi").onclick=()=>{if(confirm(t("clearConfirm"))){midi=[];buildPiano()}};
+$("bpm").oninput=e=>{$("bpmVal").textContent=e.target.value;projectBpm=Number(e.target.value)};
+
+document.querySelectorAll(".tab").forEach(btn=>btn.onclick=()=>{
+ document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===btn));
+ document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===btn.dataset.page));
+});
 function openDB(){
  return new Promise((resolve,reject)=>{
-  const request=indexedDB.open("JUNKDOIT_STUDIO_DB",1);
-  request.onupgradeneeded=()=>{
-   request.result.createObjectStore("projects");
-  };
-  request.onsuccess=()=>resolve(request.result);
-  request.onerror=()=>reject(request.error);
+  const req=indexedDB.open("JUNKDOIT_STUDIO_V3",1);
+  req.onupgradeneeded=()=>req.result.createObjectStore("data");
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
  });
 }
-async function saveProject(){
+$("save").onclick=async()=>{
  try{
   const db=await openDB();
-  const project={
-   tracks:tracks.map(t=>({...t})),
-   clips:clips.map(c=>({
-    id:c.id,trackId:c.trackId,type:c.type,name:c.name,
-    start:c.start,offset:c.offset,duration:c.duration,
-    blob:c.blob
-   })),
-   playPosition,projectDuration,clipId,trackId
-  };
-  await new Promise((resolve,reject)=>{
-   const tx=db.transaction("projects","readwrite");
-   tx.objectStore("projects").put(project,"current");
-   tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
-  });
-  db.close();toast(tr("saved"));
- }catch(err){console.error(err);toast(tr("saveError"))}
-}
-async function restoreProject(){
+  const data={tracks,clips:clips.map(c=>({id:c.id,trackId:c.trackId,type:c.type,name:c.name,start:c.start,offset:c.offset,duration:c.duration,blob:c.blob})),midi,position,duration,clipNo,trackNo,projectBpm};
+  await new Promise((res,rej)=>{const tx=db.transaction("data","readwrite");tx.objectStore("data").put(data,"project");tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});
+  db.close();toast(t("saved"));
+ }catch(e){console.error(e);toast(t("decode"))}
+};
+$("load").onclick=async()=>{
  try{
   const db=await openDB();
-  const project=await new Promise((resolve,reject)=>{
-   const tx=db.transaction("projects","readonly");
-   const req=tx.objectStore("projects").get("current");
-   req.onsuccess=()=>resolve(req.result);
-   req.onerror=()=>reject(req.error);
-  });
-  db.close();
-  if(!project||!project.tracks?.length)return;
-  if(!confirm(tr("confirmProject")))return;
-  await audioReady();
-  const restored=[];
-  for(const c of project.clips||[]){
+  const data=await new Promise((res,rej)=>{const tx=db.transaction("data");const r=tx.objectStore("data").get("project");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+  db.close();if(!data)return;
+  await audio();tracks=data.tracks||[];clips=[];
+  for(const c of data.clips||[]){
    if(!c.blob)continue;
-   const buffer=await audioCtx.decodeAudioData(await c.blob.arrayBuffer());
-   restored.push({...c,buffer,wave:waveform(buffer)});
+   const buf=await ctx.decodeAudioData(await c.blob.arrayBuffer());
+   clips.push({...c,buffer:buf,wave:waveform(buf)});
   }
-  tracks=project.tracks;
-  clips=restored;
-  playPosition=project.playPosition||0;
-  projectDuration=project.projectDuration||180;
-  clipId=project.clipId||0;
-  trackId=project.trackId||0;
-  selectedClip=null;
-  render();
- }catch(err){console.error(err);toast(tr("decodeError"))}
-}
-$("saveBtn").onclick=saveProject;
-
-applyLanguage();
-render();
+  midi=data.midi||[];position=data.position||0;duration=data.duration||90;clipNo=data.clipNo||0;trackNo=data.trackNo||0;projectBpm=data.projectBpm||120;
+  buildPiano();render();toast(t("loaded"));
+ }catch(e){console.error(e);toast(t("decode"))}
+};
+$("master").value=100;
+buildPiano();applyLang();render();
 </script>
 </body>
 </html>
